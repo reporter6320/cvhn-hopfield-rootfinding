@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,float,caption}
+\graphicspath{{../output/}}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\newcommand{\E}{\mathcal{E}}
+\title{Simulating Root Finding with a Complex-Valued Hopfield Network\\[2pt]
+\large Reproduction of Section~4 of ``Complex-Valued Hopfield Networks: Theory and Applications''\\
+and of ``New Section --- When Can a Complex-Valued Hopfield Network Get Stuck?''}
+\author{}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We implement the continuous complex-valued Hopfield network (CVHN) that the paper uses to find the
+real and complex roots of nonlinear equations, and we reproduce every numerical claim about it in the
+paper and in the new section. The one-neuron network on $p(z)=z^3-2z^2+4z-8$ reaches $2$, $2i$ and
+$-2i$ from the three starts given in the paper, and the three-neuron Vieta network recovers all three
+roots in one run; all roots agree with \texttt{numpy.roots} to better than $10^{-8}$ (one neuron) and
+$10^{-12}$ (Vieta). The ghost false roots of the real network, the $1/\lambda$ slowdown table
+($t=19/11$, $174/95$, $1600/800$), the trap-test table, the period-2 cycles at $1.05$ and $1.2$ times the
+critical step, and the absence of complex eigenvalues for Hermitian weights all reproduce. Two
+refinements: the real network on the Mishra--Kalra cubic returns $0.2037$ only for starts below
+$x=1.4226$ (larger starts stop at a second ghost at $x=2.5774$), and the paper's slowdown formula
+$\ln(10^8)/(16\lambda)$ is replaced by $\ln(4\lambda/10^{-8})/(16\lambda)$, which matches all three
+measured times to within 2\%.
+\end{abstract}
+
+\section{Model}
+For $f(z)=0$ with $z\in\mathbb{C}^n$, the paper writes $f(z)=A\varphi(z)-b$ with a vector of monomials
+$\varphi$, and minimizes the squared residual
+\begin{equation}
+\E(z)=\tfrac12\lVert f(z)\rVert^2=\tfrac12\varphi^H W\varphi-\operatorname{Re}(\varphi^H\theta)+c,
+\qquad W=A^HA,\quad \theta=A^Hb .
+\end{equation}
+The network follows the Wirtinger steepest-descent flow
+\begin{equation}
+\tau\frac{dz}{dt}=-\eta\,J_f(z)^H f(z)=-\eta\,J_\varphi(z)^H\big(W\varphi(z)-\theta\big),
+\end{equation}
+with $\tau=\eta=1$. For one polynomial and one neuron this is $\dot z=-\overline{p'(z)}\,p(z)$.
+The \emph{Vieta network} uses $N$ neurons for a degree-$N$ polynomial and the energy
+$\E=\tfrac12\sum_k|e_k(z_1,\dots,z_N)-c_k|^2$, $c_k=(-1)^k a_{N-k}/a_N$; for the paper's cubic
+$c=(2,4,8)$, which confirms the erratum noted in the new section ($a_{N-k}$, not $a_{Nk}$).
+The code builds $W$ and $\theta$ explicitly (class \texttt{ResidualCVHN}); for the cubic with
+$\varphi=(z^3,z^2,z,1)$ and $A=(1,-2,4,-8)$, $W$ is the Hermitian rank-one matrix $A^TA$, and the
+matrix-form energy and velocity agree with the direct formulas to $4\times10^{-15}$.
+
+\paragraph{Numerics.} The complex flows are split into real and imaginary parts and integrated with
+SciPy's LSODA (stiff/non-stiff switching) at $\text{rtol}=10^{-10}$, $\text{atol}=10^{-14}$. Timings use the
+new section's rule: stop when $|p|<10^{-8}$. Batch runs stop at $\E<10^{-24}$ or after
+$2\times10^5$ right-hand-side evaluations. Every root is compared with \texttt{numpy.roots}.
+Everything is produced by \texttt{cvhn\_rootfinding.py} (seed 2026, about 9 minutes on one core).
+
+\section{The paper's example (Section 4)}
+\begin{table}[H]\centering
+\caption{One neuron, $\dot z=-\overline{p'(z)}p(z)$, $p(z)=(z-2)(z^2+4)$.}
+\begin{tabular}{llllr}\toprule
+Start & Paper says & Reached & \texttt{numpy.roots} error & time to $|p|<10^{-8}$\\\midrule
+$1.5+0.1i$ & $2$ & $2$ & $1.3\times10^{-9}$ & 0.32\\
+$0.3+1.5i$ & $2i$ & $2i$ & $8.8\times10^{-10}$ & 0.17\\
+$0.3-1.5i$ & $-2i$ & $-2i$ & $8.8\times10^{-10}$ & 0.17\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig1_single_neuron.png}
+\caption{Left: trajectories of the one-neuron network over $\log_{10}\E$. Right: the energy falls
+monotonically (exponentially near a simple root).}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.55\textwidth]{fig2_basins.png}
+\caption{Basins of attraction of the one-neuron flow on $[-4,4]^2$. Because
+$-\overline{p'}p=|p'|^2\cdot(-p/p')$, the gradient flow and the continuous Newton flow have the same
+trajectories, so the basins are computed with the latter. Every grid start converges to a root
+(0\% unconverged), as the theorem of the new section predicts.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig3_vieta.png}
+\caption{Three-neuron Vieta network, one run from a random complex start: the neurons settle at
+$2$, $2i$, $-2i$ (max error vs.\ \texttt{numpy.roots} $7.9\times10^{-13}$, $\E<10^{-24}$ at $t=15.1$).
+With the bounded split-tanh activation $z=R\,[\tanh(\operatorname{Re}u/R)+i\tanh(\operatorname{Im}u/R)]$,
+$R=9$ (Cauchy radius, rule 2), the same roots are reached at $t=16.4$.}
+\end{figure}
+
+\section{When can the network get stuck? (new section)}
+\subsection{Real networks and ghosts}
+\paragraph{Mishra--Kalra cubic} $x^3-6x^2+11x-2$: roots $0.20368$ and $2.89816\pm1.19167i$.
+The real network ($x\in\mathbb{R}$) reaches $0.20368$ from starts $-2,-1,0,0.5,1,1.4$, but from
+$1.5,2,3,4,5$ it stops at $x=2.57735=2+1/\sqrt3$, where $p'=0$, $p=3.615$ and $\E=6.53$: a second ghost
+(Fig.~\ref{fig:mk}). So ``every start returned 0.2037'' holds only for starts left of the local maximum of
+$\E$ at $x=1.42265$. The complex network reaches $0.20368$ from $-1+0.5i$ and $2.89816\pm1.19167i$
+from $3\pm i$, $5+0.1i$ and $1.5+0.01i$ (errors $\le1.5\times10^{-9}$).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\textwidth]{fig4_mishra_kalra_real_line.png}
+\caption{$\E$ on the real line for the Mishra--Kalra cubic. The real network rolls into
+the ghost at $2.5774$ from any start $x>1.4226$.}\label{fig:mk}
+\end{figure}
+
+\paragraph{Ghosts of $p_\lambda(z)=(z-2)(z^2+\lambda)$ and slowdown.}
+The real network started at $x=-1$ stops at the predicted ghost
+$x_1=(2-\sqrt{4-3\lambda})/3$ to 13 digits. The complex network is never trapped:
+\begin{table}[H]\centering
+\caption{Time to $|p|<10^{-8}$, $\eta=1$. Paper values in brackets.}
+\begin{tabular}{llllll}\toprule
+$\lambda$ & real network stops at & start $-1+0.001i$ & start $0.5+3i$ & $\frac{\ln 10^8}{16\lambda}$ & $\frac{\ln(4\lambda/10^{-8})}{16\lambda}$\\\midrule
+0.1 & 0.02549 (0.026) & 18.7 (19) & 10.7 (11) & 11.5 & 10.9\\
+0.01 & 0.002505 (0.0025) & 173.7 (174) & 94.7 (95) & 115.1 & 95.0\\
+0.001 & 0.0002500 (0.0003) & 1601.6 (1600) & 800.9 (800) & 1151.3 & 806.0\\\bottomrule
+\end{tabular}\end{table}
+Every complex run converged to $+i\sqrt\lambda$ (error $<10^{-7}$). The paper's formula matches only
+at $\lambda=0.1$: the slow, linear phase does not start at $|p|\approx1$ but when $|z-r|\approx\sqrt\lambda$,
+i.e.\ $|p|\approx|p'(r)|\sqrt\lambda\approx4\lambda$, which gives the refined formula in the last column.
+At $\lambda=0$ (double root at $0$) the distance decays as $t^{-0.503}$ (fit), versus the predicted
+$(16t)^{-1/2}$.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig5_slowdown.png}
+\caption{Left: time to converge versus $\lambda$ from the far start, with the paper's and the refined
+estimate. Right: algebraic convergence at the repeated root.}
+\end{figure}
+
+\subsection{Trap tests}
+\begin{table}[H]\centering
+\caption{``Numerical evidence'' table of the new section, rerun. A run fails if it ends away from a
+solution (root error $>10^{-3}$ relative to \texttt{numpy.roots}, or residual $>10^{-4}$).}
+\begin{tabular}{lrrr}\toprule
+Test & Runs & Ended away (ours) & Paper\\\midrule
+Vieta, random complex coefficients, $N=3,5,8,12$ & 800 & 0 & 0\\
+2 random quadratics in 2 complex unknowns ($W=A^HA$) & 1500 & 0 & 0\\
+Vieta, real coefficients, complex starts, $N=4$ & 200 & 0$^a$ & 0\\
+Vieta, real coefficients, real starts, $N=4$ & 200 & 193$^b$ & 191\\
+Degenerate system, start near $x+y=0$ & 1 & 1 ($\E=0.5$) & 1\\
+Vieta, $N=4$, all neurons equal & 1 & 1 (saddle$^c$) & 1\\
+Same start $+10^{-6}$ random shift & 1 & 0 (error $6\times10^{-13}$) & 0\\\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize $^a$ One run was at the roots to $<10^{-3}$ but had not yet reached
+$\E<10^{-16}$ within the evaluation budget (close roots): slow, not trapped.
+$^b$ Exactly the 7 of 200 polynomials with four real roots were solved; real starts with real
+coefficients stay real. The count depends on the random draw (paper: 191).
+$^c$ Neurons stay equal; flow stops at $\E=5.58$ with $\lVert\nabla\E\rVert=7\times10^{-16}$.
+\end{table}
+
+\subsection{Step size and period-2 cycles}
+On $\{|p|\le30\}$, the largest Hessian eigenvalue of $\E$ is
+$L=\max(|p'|^2+|p\,p''|)=1802.3$ (paper: $\approx1802$); the local threshold at the root $2$ is
+$2/|p'(2)|^2=0.03125$, $28.2$ times larger than $2/L$.
+\begin{table}[H]\centering
+\caption{Discrete network $z_{k+1}=z_k-h\,\overline{p'(z_k)}p(z_k)$.}
+\begin{tabular}{lll}\toprule
+Step $h$ & Ours & Paper\\\midrule
+$0.9\times2/L$ and $2/L$, 296 starts & 296/296 converge, $\E$ never increases & same\\
+$0.98\times0.03125$ & converges to $2$ & same\\
+$1.05\times0.03125$ & period-2 cycle $1.952\pm0.304i$ & same\\
+$1.2\times0.03125$ & period-2 cycle $1.828\pm0.549i$ & same\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\textwidth]{fig6_step_size_bifurcation.png}
+\caption{Late iterates near the root 2 as the step grows: the root loses stability exactly at
+$h=2/|p'(2)|^2$ through a flip bifurcation. Beyond about $1.22\times$ the period-2 orbit itself breaks
+up (not discussed in the paper).}
+\end{figure}
+
+\subsection{No Hopf bifurcations}
+For 2000 random Hermitian $W$ ($n=2$--$6$, $R\in[0.2,5]$, random state $u$) per activation, the real
+Jacobian $-I/R+W_RD$ had no eigenvalue with nonzero imaginary part (max $|\operatorname{Im}\lambda|=0$
+for both split-tanh and amplitude--phase). A random non-Hermitian $W$ gave complex pairs such as
+$-1.335\pm1.897i$.
+
+\section{Conclusion}
+The simulation confirms the paper's method: with Hermitian $W=A^HA$ and $\theta=A^Hb$, the
+continuous CVHN finds real and complex roots, the Vieta network finds all roots in one run, and in
+square, non-degenerate systems the complex network was never trapped in 2,500 random runs, while the
+real network stops at ghosts. The two corrections worth carrying into the paper are the second ghost
+of the Mishra--Kalra cubic and the refined slowdown estimate $\ln(4\lambda/10^{-8})/(16\lambda)$.
+
+\end{document}

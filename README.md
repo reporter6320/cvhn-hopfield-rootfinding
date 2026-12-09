@@ -1,0 +1,82 @@
+# Root finding with a complex-valued Hopfield network
+
+A single Python script that simulates a complex-valued Hopfield network (CVHN) used as a
+polynomial root finder, and checks every root it returns against `numpy.roots`.
+
+It reproduces:
+
+1. **Section 4 of "Complex-Valued Hopfield Networks: Theory and Applications"**: the
+   squared-residual energy with W = AᴴA and θ = Aᴴb, the one-neuron runs, and the 3-neuron
+   Vieta network on p(z) = z³ − 2z² + 4z − 8 = (z − 2)(z² + 4).
+2. **The numerical claims of "New Section: When Can a Complex-Valued Hopfield Network Get Stuck?"**:
+   the Mishra–Kalra cubic, ghost false roots of (z − 2)(z² + λ), the slowdown table, the
+   trap-test table, the step-size / period-2 table, and the no-Hopf eigenvalue check.
+
+The papers themselves are not included in this repository.
+
+A summary of the numbers is in [`results.md`](results.md), and a full write-up is in
+[`report/cvhn_rootfinding_report.pdf`](report/cvhn_rootfinding_report.pdf)
+(LaTeX source: [`report/cvhn_rootfinding_report.tex`](report/cvhn_rootfinding_report.tex)).
+
+## Quick start
+
+Needs Python 3.9 or newer.
+
+```bash
+git clone https://codeberg.org/Nanometer3281/cvhn-hopfield-rootfinding.git
+cd cvhn-hopfield-rootfinding
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+python3 cvhn_rootfinding.py --quick --out my_run    # about 2 minutes, fewer random trials
+python3 cvhn_rootfinding.py --out my_run            # full run, about 9 minutes
+```
+
+Options:
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `--out DIR` | `output` | where figures and `results.json` are written |
+| `--quick` | off | fewer random runs in the trap tests and the no-Hopf check |
+| `--seed N` | `2026` | random seed (the committed results use 2026) |
+
+The script prints the time for each of the 7 experiments and then all results as JSON.
+Running with `--out output` overwrites the reference results committed in `output/`;
+use another folder (for example `my_run`) to compare your run against them.
+
+## Model
+
+- A system of polynomial equations is written as f(z) = A φ(z) − b, where φ(z) is a vector of
+  monomials. Energy E = ½‖f‖² = ½ φᴴWφ − Re(φᴴθ) + c, with **W = AᴴA** (Hermitian) and **θ = Aᴴb**.
+- Continuous dynamics dz/dt = −η Jᴴ f = −η J_φᴴ (Wφ − θ), with η = τ = 1.
+  For one neuron this is dz/dt = −conj(p′(z)) p(z).
+- Vieta network: N neurons, E = ½ Σ |e_k(z) − c_k|², where e_k are the elementary symmetric
+  polynomials and c_k = (−1)ᵏ a_{N−k}/a_N. At E = 0 the neurons are the N roots.
+- Integrated with SciPy LSODA (rtol 1e-10). A run stops when |p| < 1e-8.
+
+## What each experiment and figure shows
+
+| # | Experiment | Figure | What it shows |
+|---|---|---|---|
+| 1 | One neuron on (z − 2)(z² + 4) | [`fig1_single_neuron.png`](output/fig1_single_neuron.png) | Trajectories from the paper's three starts reach 2, 2i and −2i; energy decays to 0. |
+| 1 | Basins of attraction | [`fig2_basins.png`](output/fig2_basins.png) | Which root each start point in the complex plane flows to. |
+| 2 | Vieta network, 3 neurons | [`fig3_vieta.png`](output/fig3_vieta.png) | All three roots found at once from one random start (error ~1e-12), also with a bounded split-tanh activation. |
+| 3 | Mishra–Kalra cubic x³ − 6x² + 11x − 2 | [`fig4_mishra_kalra_real_line.png`](output/fig4_mishra_kalra_real_line.png) | The real-valued network gets stuck at false minima (including one at x ≈ 2.5774); the complex network finds all three roots. |
+| 4 | Ghosts and slowdown, (z − 2)(z² + λ) | [`fig5_slowdown.png`](output/fig5_slowdown.png) | Real network stops at a ghost near 0; the complex network escapes but slows as λ → 0. Compares measured times with ln(1e8)/(16λ) and a refined estimate. Repeated root: distance ∝ t^−1/2. |
+| 5 | Trap tests | (table in `results.json`) | Random Vieta and two-equation systems: how many runs end away from a solution, with real vs complex starts, plus degenerate and saddle cases. |
+| 6 | Step size of the discrete network | [`fig6_step_size_bifurcation.png`](output/fig6_step_size_bifurcation.png) | Convergence below 2/L; period-2 cycles appear just above 2/\|p′(2)\|². |
+| 7 | No Hopf bifurcation | (numbers in `results.json`) | For random Hermitian W the Jacobian has only real eigenvalues; a non-Hermitian W gives complex pairs. |
+
+## Files
+
+```
+cvhn_rootfinding.py   the simulation (all 7 experiments)
+requirements.txt      numpy, scipy, matplotlib
+results.md            results tables, compared with the values in the papers
+output/               reference run: 6 figures + results.json (seed 2026, full run)
+report/               write-up in LaTeX and PDF
+```
+
+To rebuild the PDF: `cd report && pdflatex cvhn_rootfinding_report.tex`
+(figures are read from `../output/`).

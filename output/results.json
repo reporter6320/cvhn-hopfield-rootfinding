@@ -1,0 +1,385 @@
+{
+  "exp1_single_neuron": {
+    "rows": [
+      {
+        "start": "1.5+0.1i",
+        "root": "2",
+        "numpy_root": "2",
+        "error": 1.2500017001204823e-09,
+        "t_to_tol": 0.32452957586113296
+      },
+      {
+        "start": "0.3+1.5i",
+        "root": "2i",
+        "numpy_root": "2i",
+        "error": 8.838824162319223e-10,
+        "t_to_tol": 0.17012220385555402
+      },
+      {
+        "start": "0.3-1.5i",
+        "root": "-2i",
+        "numpy_root": "-2i",
+        "error": 8.838824162319223e-10,
+        "t_to_tol": 0.17012220385555402
+      }
+    ],
+    "numpy_roots": [
+      "2",
+      "2i",
+      "-2i"
+    ],
+    "matrix_form_check": {
+      "W_hermitian": true,
+      "W": [
+        [
+          1,
+          -2,
+          4,
+          -8
+        ],
+        [
+          -2,
+          4,
+          -8,
+          16
+        ],
+        [
+          4,
+          -8,
+          16,
+          -32
+        ],
+        [
+          -8,
+          16,
+          -32,
+          64
+        ]
+      ],
+      "energy_matrix_vs_direct": 3.552713678800501e-15,
+      "velocity_matrix_vs_direct": 1.7763568394002505e-15
+    },
+    "basin_fraction_unconverged": 0.0
+  },
+  "exp2_vieta": {
+    "targets": [
+      "2",
+      "4",
+      "8"
+    ],
+    "start": [
+      "-0.7931+1.3958i",
+      "0.2406+0.6383i",
+      "-1.8963-0.292i"
+    ],
+    "roots": [
+      "-2i",
+      "2i",
+      "2"
+    ],
+    "numpy_roots": [
+      "-2i",
+      "2i",
+      "2"
+    ],
+    "max_error": 7.892707995971822e-13,
+    "t_to_E_below_1e24": 15.108005420889825,
+    "tanh_activation": {
+      "cauchy_radius": 9.0,
+      "max_error": 7.867220832070941e-13,
+      "t": 16.42115631708266
+    }
+  },
+  "exp3_mishra_kalra": {
+    "numpy_roots": [
+      "2.89816+1.19167i",
+      "2.89816-1.19167i",
+      "0.20368"
+    ],
+    "real_critical_points": [
+      2.57735,
+      1.42265
+    ],
+    "ghost": 2.57735,
+    "E_at_ghost": 6.534473356235073,
+    "real_network": [
+      {
+        "start": -2.0,
+        "final": 0.20368,
+        "p_final": 4.440892098500626e-16,
+        "is_root": true
+      },
+      {
+        "start": -1.0,
+        "final": 0.20368,
+        "p_final": 0.0,
+        "is_root": true
+      },
+      {
+        "start": 0.0,
+        "final": 0.20368,
+        "p_final": 2.220446049250313e-16,
+        "is_root": true
+      },
+      {
+        "start": 0.5,
+        "final": 0.20368,
+        "p_final": 2.220446049250313e-16,
+        "is_root": true
+      },
+      {
+        "start": 1.0,
+        "final": 0.20368,
+        "p_final": 2.220446049250313e-16,
+        "is_root": true
+      },
+      {
+        "start": 1.4,
+        "final": 0.20368,
+        "p_final": 2.220446049250313e-16,
+        "is_root": true
+      },
+      {
+        "start": 1.5,
+        "final": 2.57735,
+        "p_final": 3.615099820540249,
+        "is_root": false
+      },
+      {
+        "start": 2.0,
+        "final": 2.57735,
+        "p_final": 3.615099820540249,
+        "is_root": false
+      },
+      {
+        "start": 3.0,
+        "final": 2.57735,
+        "p_final": 3.615099820540249,
+        "is_root": false
+      },
+      {
+        "start": 4.0,
+        "final": 2.57735,
+        "p_final": 3.615099820540248,
+        "is_root": false
+      },
+      {
+        "start": 5.0,
+        "final": 2.57735,
+        "p_final": 3.61509982054025,
+        "is_root": false
+      }
+    ],
+    "complex_network": [
+      {
+        "start": "-1+0.5i",
+        "root": "0.20368",
+        "error_vs_numpy": 1.1520316610887882e-09,
+        "t": 0.2594994485547004
+      },
+      {
+        "start": "3+1i",
+        "root": "2.89816+1.19167i",
+        "error_vs_numpy": 1.424115901432519e-09,
+        "t": 0.38756582918357096
+      },
+      {
+        "start": "3-1i",
+        "root": "2.89816-1.19167i",
+        "error_vs_numpy": 1.424115901432519e-09,
+        "t": 0.38756582918357096
+      },
+      {
+        "start": "5+0.1i",
+        "root": "2.89816+1.19167i",
+        "error_vs_numpy": 1.424116568929191e-09,
+        "t": 0.5552663628986796
+      },
+      {
+        "start": "1.5+0.01i",
+        "root": "2.89816+1.19167i",
+        "error_vs_numpy": 1.4241166405538799e-09,
+        "t": 1.1796342495072003
+      }
+    ]
+  },
+  "exp4_ghost_slowdown": {
+    "rows": [
+      {
+        "lam": 0.1,
+        "ghost_formula": 0.02548719794428848,
+        "real_final": 0.02548719794428851,
+        "real_p": 0.19873391830974835,
+        "near_ghost_t": 18.708868374420177,
+        "near_ghost_root": "0.31623i",
+        "near_ghost_err": 7.808688240193749e-09,
+        "far_t": 10.69655942121651,
+        "far_root": "0.31623i",
+        "far_err": 7.808688130703545e-09,
+        "predicted_t": 11.512925464970229,
+        "predicted_t_refined": 10.940243757548881
+      },
+      {
+        "lam": 0.01,
+        "ghost_formula": 0.0025047051609574655,
+        "real_final": 0.0025047051609574955,
+        "real_p": 0.01998748433088917,
+        "near_ghost_t": 173.69002067389243,
+        "near_ghost_root": "0.1i",
+        "near_ghost_err": 2.4968811590517863e-08,
+        "far_t": 94.70410561384918,
+        "far_root": "0.1i",
+        "far_err": 2.49688081338864e-08,
+        "predicted_t": 115.12925464970229,
+        "predicted_t_refined": 95.01128074427602
+      },
+      {
+        "lam": 0.001,
+        "ghost_formula": 0.00025004689258634194,
+        "real_final": 0.0002500468925863691,
+        "real_p": 0.0019998749843706037,
+        "near_ghost_t": 1601.6273308976406,
+        "near_ghost_root": "0.03162i",
+        "near_ghost_err": 7.904716008704807e-08,
+        "far_t": 800.8658823300073,
+        "far_root": "0.03162i",
+        "far_err": 7.904704964203361e-08,
+        "predicted_t": 1151.2925464970228,
+        "predicted_t_refined": 806.2012391306324
+      }
+    ],
+    "repeated_root_loglog_slope": -0.5029095685628854,
+    "sweep": {
+      "lam": [
+        0.00031622776601683794,
+        0.0005573831635270148,
+        0.0009824437458374248,
+        0.0017316556668620835,
+        0.003052216843234688,
+        0.005379838403443687,
+        0.009482504924681097,
+        0.016713866273203284,
+        0.02945986614480109,
+        0.051925969675911725,
+        0.09152473108773893,
+        0.16132152086836968,
+        0.2843453653017093,
+        0.5011872336272722
+      ],
+      "t_far": [
+        2301.9211530613284,
+        1370.3103296455677,
+        814.0321560505935,
+        482.65070689575083,
+        285.6558254224345,
+        168.76636783645606,
+        99.52166169404607,
+        58.55966298982386,
+        34.35811367424768,
+        20.07471562588645,
+        11.65434729144228,
+        6.698261433766383,
+        3.7899391731148415,
+        2.0938221968299984
+      ]
+    }
+  },
+  "exp5_trap_tests": [
+    {
+      "test": "Vieta network, random complex coefficients, N = 3, 5, 8, 12",
+      "runs": 800,
+      "failed": 0,
+      "slow": 0
+    },
+    {
+      "test": "Random systems of 2 quadratic equations in 2 complex unknowns (W = A^H A, theta = A^H b)",
+      "runs": 1500,
+      "failed": 0,
+      "slow": 0
+    },
+    {
+      "test": "Vieta network, real coefficients, complex starts, N = 4",
+      "runs": 200,
+      "failed": 0,
+      "slow": 1,
+      "polys_with_all_roots_real": 15
+    },
+    {
+      "test": "Vieta network, real coefficients, real starts, N = 4",
+      "runs": 200,
+      "failed": 193,
+      "slow": 0,
+      "polys_with_all_roots_real": 7
+    },
+    {
+      "test": "Degenerate system, start near x + y = 0",
+      "runs": 1,
+      "failed": 1,
+      "final_E": 0.5,
+      "final_x_plus_y": "0"
+    },
+    {
+      "test": "Vieta network, N = 4, all neurons started equal",
+      "runs": 1,
+      "failed": 1,
+      "final_E": 5.582179086937282,
+      "grad_norm": 7.304455976766769e-16,
+      "neuron_spread": 0.0
+    },
+    {
+      "test": "Same start plus a random shift of size 1e-6",
+      "runs": 1,
+      "failed": 0,
+      "final_E": 1.0001595150087738e-24,
+      "max_root_error_vs_numpy": 5.860743158013079e-13
+    }
+  ],
+  "exp6_step_size": {
+    "L": 1802.3403384600488,
+    "local_threshold": 0.03125,
+    "ratio": 28.161567788438262,
+    "rows": [
+      {
+        "h": "0.9 x 2/L = 9.987e-04",
+        "outcome": "296/296 converged; energy never increased: True"
+      },
+      {
+        "h": "1.0 x 2/L = 1.110e-03",
+        "outcome": "296/296 converged; energy never increased: True"
+      },
+      {
+        "h": "0.98 x 2/|p'(2)|^2 = 0.03062",
+        "outcome": "converges to the root 2"
+      },
+      {
+        "h": "1.05 x 2/|p'(2)|^2 = 0.03281",
+        "outcome": "period-2 cycle between 1.952-0.304i and 1.952+0.304i"
+      },
+      {
+        "h": "1.2 x 2/|p'(2)|^2 = 0.03750",
+        "outcome": "period-2 cycle between 1.828-0.549i and 1.828+0.549i"
+      }
+    ]
+  },
+  "exp7_no_hopf": {
+    "split": {
+      "cases": 2000,
+      "max_abs_imag_eigenvalue": 0.0
+    },
+    "amplitude-phase": {
+      "cases": 2000,
+      "max_abs_imag_eigenvalue": 0.0
+    },
+    "non_hermitian_example": [
+      "-1.335+1.897i",
+      "-1.335-1.897i",
+      "-1.962+0.655i",
+      "-1.962-0.655i"
+    ]
+  },
+  "meta": {
+    "seed": 2026,
+    "quick": false,
+    "numpy": "2.5.3"
+  }
+}

@@ -9,7 +9,7 @@
 \large Reproduction of Section~4 of ``Complex-Valued Hopfield Networks: Theory and Applications''\\
 and of ``New Section --- When Can a Complex-Valued Hopfield Network Get Stuck?''}
 \author{}
-\date{8 December 2026 (scaling study and preconditioned network added 10 December 2026)}
+\date{8 December 2026 (scaling study, preconditioned network and remaining analyses added 10 December 2026)}
 \begin{document}
 \maketitle
 
@@ -449,6 +449,70 @@ $2\times10^{-10}$, as proved. In full coordinates a ghost cannot even be held: r
 symmetry and the neurons run to the roots.
 \end{enumerate}
 
+\section{Remaining analyses}\label{sec:extras}
+Script \texttt{cvhn\_extras.py}; proofs in Sections~8, 9 and~11 of the convergence note.
+
+\subsection{Comparison with standard solvers}
+All methods are judged by the same test against 60-digit reference roots (error at most
+$\max(10^{-6},10^3\epsilon\kappa)$ for every root).
+\begin{table}[H]\centering\small
+\begin{tabular}{lcccccc}\hline
+family & numpy.roots & Aberth & Durand--Kerner & W network & one neuron & gradient net\\\hline
+random complex & 38/38 & 38/38 & 38/38 & 38/38 & 38/38 & 32/38\\
+random real & 38/38 & 38/38 & 38/38 & 38/38 & 37/38 & 32/38\\
+Wilkinson & 8/8 & 8/8 & 8/8 & 4/8 & 6/8 & 2/8\\
+cluster & 29/38 & 38/38 & 32/38 & 27/38 & 31/38 & 1/38\\
+roots of unity & 16/16 & 16/16 & 16/16 & 16/16 & 14/16 & 10/16\\
+\hline all & 129/138 & 138/138 & 132/138 & 123/138 & 126/138 & 77/138\\
+\hline\end{tabular}
+\caption{Polynomials solved, same 138 polynomials as Section~\ref{sec:scaling}.}
+\end{table}
+Aberth is the only method that solves every polynomial; numpy.roots (companion eigenvalues) fails on
+clusters from $N=50$ and Durand--Kerner overflows at $N\ge75$. At $N=100$ Aberth takes about 6\,ms, while
+simulating the Weierstrass network takes 1 to 10\,s. That gap is a cost of simulation; on analog hardware
+the network time ($t\approx30$ to $95$, independent of $N$) is what counts. On a CPU the networks are not
+competitive; their case is parallel analog hardware.
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig11_compare.png}
+\caption{Fraction solved (top) and median wall clock (bottom) per family.}
+\end{figure}
+
+\subsection{Discrete time}
+Near a simple root the discrete networks are stable iff: $0<h<2/\sigma_{\max}(J)^2$ (gradient network,
+sharp in all 14 tests; it then needs about $\tfrac12\mathrm{cond}(J)^2\ln(1/\epsilon)$ steps);
+$0<h<2$ (Weierstrass network, whose linearisation is $(1-h)I$ for every polynomial; $h=1$ is
+Durand--Kerner, with quadratic convergence); $h<2/\max_r|p'(r)|^2$ (one neuron, as small as
+$10^{-150}$ for random $N\ge20$). From circle starts the discrete Weierstrass network converged in 42/42
+cases at $h=0.5$, 41/42 at $h=1$ and $1.5$, 39/42 at $h=1.9$, and 0/42 at $h=2.1$.
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig12_step.png}
+\caption{Left: largest locally stable step. Right: discrete Weierstrass network against $h$.}
+\end{figure}
+
+\subsection{Noise and weight precision}
+With white noise $\sigma$ on the state, the error settles at $\sigma\sqrt{N/2}$ for the Weierstrass
+network, for any polynomial, and at $\sigma\sqrt{\tfrac12\operatorname{tr}(J^HJ)^{-1}}$ for the gradient
+network, which reaches $10^{6}$ to $10^{21}\sigma$ on clusters; simulations agree within 10\%. Weight
+precision is different: every network converges to the roots of the stored polynomial, so $b$-bit
+coefficients move each root by about $\kappa2^{-b}$ (measured ratio: median 0.14, maximum 0.40 on random
+polynomials). Random polynomials need about 24 bits for $10^{-6}$ accuracy. Preconditioning removes
+conditioning from the dynamics and from state noise, but not from the weights.
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig13_quant.png}
+\caption{Root error against coefficient bits (left) and against the first-order prediction at 16 bits (right).}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig14_noise.png}
+\caption{Predicted noise floors (left) and simulation against prediction (right).}
+\end{figure}
+
+\subsection{Degenerate ghosts}
+Ghosts with a triple cluster and $\beta_2=0$ exist and can be built on purpose ($N=5,6,8$): the
+Hessian has four zero and no negative eigenvalues, so they are not strict saddles. The polynomials that
+have such a ghost form a set of measure zero (Theorem~17 of the convergence note, by a
+dimension count), so for almost every polynomial the Vieta network reaches the roots from almost every
+start. At the built examples, all 1350 starts at distances $0.01$, $0.1$ and $1$ reached the roots.
+
 \section{Conclusion}
 The simulation confirms the paper's method: with Hermitian $W=A^HA$ and $\theta=A^Hb$, the
 continuous CVHN finds real and complex roots, the Vieta network finds all roots in one run, and in
@@ -462,5 +526,9 @@ its Jacobian, which blows up for clustered or Wilkinson-type roots long before t
 become hard to compute. Preconditioning removes that limit: the continuous Weierstrass network,
 the $\mu\to0$ limit of a Levenberg--Marquardt Hopfield network, decays exactly as $\E_0e^{-2t}$ and
 solved every random polynomial up to degree 100 about 500 times faster than the gradient network.
+It also tolerates any step $0<h<2$ in discrete time and has a noise floor $\sigma\sqrt{N/2}$ independent of
+the polynomial. What no network removes is the sensitivity of the roots to the weights: coefficient
+precision, not dynamics, is the limit for ill-conditioned polynomials. On a CPU, Aberth's method remains
+faster and more robust.
 
 \end{document}

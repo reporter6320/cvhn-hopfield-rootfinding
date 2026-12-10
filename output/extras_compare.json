@@ -1,0 +1,6216 @@
+{
+ "summary": [
+  {
+   "family": "random complex",
+   "N": 5,
+   "polys": 6,
+   "numpy_solved": 6,
+   "numpy_err": 1.2908188343924213e-15,
+   "numpy_wall": 0.000851037499998597,
+   "aberth_solved": 6,
+   "aberth_err": 1.192017309535811e-16,
+   "aberth_wall": 0.0004448444999951562,
+   "durand_kerner_solved": 6,
+   "durand_kerner_err": 1.1283905075720761e-16,
+   "durand_kerner_wall": 0.0004593725000034965,
+   "W_network_solved": 6,
+   "W_network_err": 4.7304882230491095e-15,
+   "W_network_wall": 0.04436046000000715,
+   "one_neuron_solved": 6,
+   "one_neuron_err": 1.262159452484564e-15,
+   "one_neuron_wall": 0.11076648099970043,
+   "grad_network_solved": 6,
+   "grad_network_err": 2.051992101463394e-12,
+   "grad_network_wall": 0.2873167689999718
+  },
+  {
+   "family": "random complex",
+   "N": 10,
+   "polys": 6,
+   "numpy_solved": 6,
+   "numpy_err": 2.1081649449512486e-15,
+   "numpy_wall": 0.000172286500003338,
+   "aberth_solved": 6,
+   "aberth_err": 1.791223044429595e-16,
+   "aberth_wall": 0.0004824365000075659,
+   "durand_kerner_solved": 6,
+   "durand_kerner_err": 1.0499326750064093e-16,
+   "durand_kerner_wall": 0.0005042515000042158,
+   "W_network_solved": 6,
+   "W_network_err": 7.831190866057153e-15,
+   "W_network_wall": 0.07000862449990564,
+   "one_neuron_solved": 6,
+   "one_neuron_err": 2.028344286927983e-15,
+   "one_neuron_wall": 0.2561627390000467,
+   "grad_network_solved": 6,
+   "grad_network_err": 1.739845155613574e-12,
+   "grad_network_wall": 0.6701649480000924
+  },
+  {
+   "family": "random complex",
+   "N": 15,
+   "polys": 6,
+   "numpy_solved": 6,
+   "numpy_err": 2.8440140832111856e-15,
+   "numpy_wall": 0.00023681800000474595,
+   "aberth_solved": 6,
+   "aberth_err": 1.215131568144499e-16,
+   "aberth_wall": 0.0007178350000032196,
+   "durand_kerner_solved": 6,
+   "durand_kerner_err": 1.1102230246251565e-16,
+   "durand_kerner_wall": 0.001017255500002534,
+   "W_network_solved": 6,
+   "W_network_err": 1.3907189004475535e-14,
+   "W_network_wall": 0.10194490150001911,
+   "one_neuron_solved": 6,
+   "one_neuron_err": 2.926393135584416e-15,
+   "one_neuron_wall": 0.4260792155000672,
+   "grad_network_solved": 6,
+   "grad_network_err": 2.0600843208001673e-12,
+   "grad_network_wall": 1.720619609500318
+  },
+  {
+   "family": "random complex",
+   "N": 20,
+   "polys": 6,
+   "numpy_solved": 6,
+   "numpy_err": 2.9402536581004164e-15,
+   "numpy_wall": 0.00039160899999046705,
+   "aberth_solved": 6,
+   "aberth_err": 1.1757450506243965e-16,
+   "aberth_wall": 0.0006452994999932571,
+   "durand_kerner_solved": 6,
+   "durand_kerner_err": 1.1757450506243965e-16,
+   "durand_kerner_wall": 0.0007278000000070506,
+   "W_network_solved": 6,
+   "W_network_err": 2.437713095544248e-14,
+   "W_network_wall": 0.14190656049981953,
+   "one_neuron_solved": 6,
+   "one_neuron_err": 2.920204736612444e-15,
+   "one_neuron_wall": 0.8932302320004055,
+   "grad_network_solved": 6,
+   "grad_network_err": 2.5925855149390464e-12,
+   "grad_network_wall": 3.511949862000165
+  },
+  {
+   "family": "random complex",
+   "N": 30,
+   "polys": 4,
+   "numpy_solved": 4,
+   "numpy_err": 4.214061444095256e-15,
+   "numpy_wall": 0.0006049990000036587,
+   "aberth_solved": 4,
+   "aberth_err": 1.1443916996305594e-16,
+   "aberth_wall": 0.0012648264999910452,
+   "durand_kerner_solved": 4,
+   "durand_kerner_err": 1.131627361229256e-16,
+   "durand_kerner_wall": 0.0015331869999926084,
+   "W_network_solved": 4,
+   "W_network_err": 3.1410169631403716e-14,
+   "W_network_wall": 0.21639050599992515,
+   "one_neuron_solved": 4,
+   "one_neuron_err": 4.213766263750128e-15,
+   "one_neuron_wall": 1.6165623514998515,
+   "grad_network_solved": 4,
+   "grad_network_err": 1.9278270559152944e-12,
+   "grad_network_wall": 9.684888952500387
+  },
+  {
+   "family": "random complex",
+   "N": 50,
+   "polys": 4,
+   "numpy_solved": 4,
+   "numpy_err": 4.321909115730007e-15,
+   "numpy_wall": 0.001819400000002247,
+   "aberth_solved": 4,
+   "aberth_err": 1.1283905075720761e-16,
+   "aberth_wall": 0.0019485930000087137,
+   "durand_kerner_solved": 4,
+   "durand_kerner_err": 1.1414379190032248e-16,
+   "durand_kerner_wall": 0.0039012649999961013,
+   "W_network_solved": 4,
+   "W_network_err": 4.990896040655504e-14,
+   "W_network_wall": 0.4813402004999716,
+   "one_neuron_solved": 4,
+   "one_neuron_err": 4.3141756577270584e-15,
+   "one_neuron_wall": 3.8462233254999774,
+   "grad_network_solved": 4,
+   "grad_network_err": 4.159231225142907e-12,
+   "grad_network_wall": 43.39226057249971
+  },
+  {
+   "family": "random complex",
+   "N": 75,
+   "polys": 3,
+   "numpy_solved": 3,
+   "numpy_err": 5.761405017658704e-15,
+   "numpy_wall": 0.004083317999999281,
+   "aberth_solved": 3,
+   "aberth_err": 1.4342623331274368e-16,
+   "aberth_wall": 0.004571945999998661,
+   "durand_kerner_solved": 3,
+   "durand_kerner_err": 1.4342623331274368e-16,
+   "durand_kerner_wall": 0.008705576000011206,
+   "W_network_solved": 3,
+   "W_network_err": 1.048884194652561e-13,
+   "W_network_wall": 1.8945580229997177,
+   "one_neuron_solved": 3,
+   "one_neuron_err": 5.862145783217126e-15,
+   "one_neuron_wall": 8.446256628999436,
+   "grad_network_solved": 0,
+   "grad_network_err": 0.9435573310880363,
+   "grad_network_wall": 120.32091348499944
+  },
+  {
+   "family": "random complex",
+   "N": 100,
+   "polys": 3,
+   "numpy_solved": 3,
+   "numpy_err": 7.964647340635872e-15,
+   "numpy_wall": 0.013406255000006695,
+   "aberth_solved": 3,
+   "aberth_err": 2.1768666503108876e-16,
+   "aberth_wall": 0.005693100000002005,
+   "durand_kerner_solved": 3,
+   "durand_kerner_err": 2.1768666503108876e-16,
+   "durand_kerner_wall": 0.012609980000007681,
+   "W_network_solved": 3,
+   "W_network_err": 2.4891048877216e-13,
+   "W_network_wall": 2.390342778000104,
+   "one_neuron_solved": 3,
+   "one_neuron_err": 8.108356870742752e-15,
+   "one_neuron_wall": 32.41887678199964,
+   "grad_network_solved": 0,
+   "grad_network_err": 0.9571233335383633,
+   "grad_network_wall": 120.60883619600008
+  },
+  {
+   "family": "random real",
+   "N": 5,
+   "polys": 6,
+   "numpy_solved": 6,
+   "numpy_err": 1.4712783236696413e-15,
+   "numpy_wall": 0.00012668299999063493,
+   "aberth_solved": 6,
+   "aberth_err": 5.551115123125783e-17,
+   "aberth_wall": 0.0003758860000147024,
+   "durand_kerner_solved": 6,
+   "durand_kerner_err": 1.1102230246251565e-16,
+   "durand_kerner_wall": 0.0004491455000135147,
+   "W_network_solved": 6,
+   "W_network_err": 5.136350069402905e-15,
+   "W_network_wall": 0.05928244699998686,
+   "one_neuron_solved": 6,
+   "one_neuron_err": 1.4712783237328701e-15,
+   "one_neuron_wall": 0.4649967504997221,
+   "grad_network_solved": 6,
+   "grad_network_err": 1.2929609946852633e-12,
+   "grad_network_wall": 1.0879939319997902
+  },
+  {
+   "family": "random real",
+   "N": 10,
+   "polys": 6,
+   "numpy_solved": 6,
+   "numpy_err": 2.394590541947669e-15,
+   "numpy_wall": 0.0001723510000033457,
+   "aberth_solved": 6,
+   "aberth_err": 1.1102230246251565e-16,
+   "aberth_wall": 0.0006346194999906629,
+   "durand_kerner_solved": 6,
+   "durand_kerner_err": 1.1102230246251565e-16,
+   "durand_kerner_wall": 0.0007835185000146794,
+   "W_network_solved": 6,
+   "W_network_err": 1.1779179644424027e-14,
+   "W_network_wall": 0.1097060759998385,
+   "one_neuron_solved": 6,
+   "one_neuron_err": 2.4337568808703712e-15,
+   "one_neuron_wall": 0.7372559769996769,
+   "grad_network_solved": 6,
+   "grad_network_err": 3.0127179630021432e-12,
+   "grad_network_wall": 8.00876651199951
+  },
+  {
+   "family": "random real",
+   "N": 15,
+   "polys": 6,
+   "numpy_solved": 6,
+   "numpy_err": 2.3463729559637732e-15,
+   "numpy_wall": 0.00026448250000044027,
+   "aberth_solved": 6,
+   "aberth_err": 1.1369808948006582e-16,
+   "aberth_wall": 0.0007504209999922296,
+   "durand_kerner_solved": 6,
+   "durand_kerner_err": 1.11226036982141e-16,
+   "durand_kerner_wall": 0.0012933540000119592,
+   "W_network_solved": 6,
+   "W_network_err": 1.6847035207123574e-14,
+   "W_network_wall": 0.10040917149990491,
+   "one_neuron_solved": 6,
+   "one_neuron_err": 2.4285714492817383e-15,
+   "one_neuron_wall": 0.6344848235003155,
+   "grad_network_solved": 6,
+   "grad_network_err": 2.3352717252596396e-12,
+   "grad_network_wall": 4.72564220150025
+  },
+  {
+   "family": "random real",
+   "N": 20,
+   "polys": 6,
+   "numpy_solved": 6,
+   "numpy_err": 2.2063340723651775e-15,
+   "numpy_wall": 0.0003853604999903837,
+   "aberth_solved": 6,
+   "aberth_err": 1.2732388277732975e-16,
+   "aberth_wall": 0.0009611720000037849,
+   "durand_kerner_solved": 6,
+   "durand_kerner_err": 1.4888271584029483e-16,
+   "durand_kerner_wall": 0.0014057115000127851,
+   "W_network_solved": 6,
+   "W_network_err": 1.8340856704675955e-14,
+   "W_network_wall": 0.15967400799991083,
+   "one_neuron_solved": 6,
+   "one_neuron_err": 2.182089529608695e-15,
+   "one_neuron_wall": 0.8335830114997407,
+   "grad_network_solved": 6,
+   "grad_network_err": 2.294527465881045e-12,
+   "grad_network_wall": 10.235532168499958
+  },
+  {
+   "family": "random real",
+   "N": 30,
+   "polys": 4,
+   "numpy_solved": 4,
+   "numpy_err": 4.774984393499032e-15,
+   "numpy_wall": 0.000595427500002188,
+   "aberth_solved": 4,
+   "aberth_err": 1.428898841753654e-16,
+   "aberth_wall": 0.001024201500001709,
+   "durand_kerner_solved": 4,
+   "durand_kerner_err": 1.1145430237265545e-16,
+   "durand_kerner_wall": 0.003032251000007591,
+   "W_network_solved": 4,
+   "W_network_err": 4.7012182376869296e-14,
+   "W_network_wall": 0.2456526964999739,
+   "one_neuron_solved": 4,
+   "one_neuron_err": 4.74478898044147e-15,
+   "one_neuron_wall": 1.5985884309998255,
+   "grad_network_solved": 4,
+   "grad_network_err": 7.318352248357631e-09,
+   "grad_network_wall": 71.48953511850004
+  },
+  {
+   "family": "random real",
+   "N": 50,
+   "polys": 4,
+   "numpy_solved": 4,
+   "numpy_err": 4.135039915466617e-15,
+   "numpy_wall": 0.001782325000007745,
+   "aberth_solved": 4,
+   "aberth_err": 1.9165297878400284e-16,
+   "aberth_wall": 0.0023324145000032104,
+   "durand_kerner_solved": 4,
+   "durand_kerner_err": 1.1102230246251565e-16,
+   "durand_kerner_wall": 0.0028071564999976317,
+   "W_network_solved": 4,
+   "W_network_err": 4.0420550308350646e-14,
+   "W_network_wall": 0.2691247435002424,
+   "one_neuron_solved": 4,
+   "one_neuron_err": 4.169621096582315e-15,
+   "one_neuron_wall": 3.218916631000411,
+   "grad_network_solved": 4,
+   "grad_network_err": 1.0783091455648404e-07,
+   "grad_network_wall": 120.10273939099989
+  },
+  {
+   "family": "random real",
+   "N": 75,
+   "polys": 3,
+   "numpy_solved": 3,
+   "numpy_err": 5.542311669841502e-15,
+   "numpy_wall": 0.004479876999994303,
+   "aberth_solved": 3,
+   "aberth_err": 1.1102230246251565e-16,
+   "aberth_wall": 0.004851299999984349,
+   "durand_kerner_solved": 3,
+   "durand_kerner_err": 1.1123893155135927e-16,
+   "durand_kerner_wall": 0.01310763300000417,
+   "W_network_solved": 3,
+   "W_network_err": 7.02609945113245e-14,
+   "W_network_wall": 0.7374839539997993,
+   "one_neuron_solved": 3,
+   "one_neuron_err": 5.352118232742627e-15,
+   "one_neuron_wall": 10.934994797999934,
+   "grad_network_solved": 0,
+   "grad_network_err": 0.9408149967822065,
+   "grad_network_wall": 120.55267377500059
+  },
+  {
+   "family": "random real",
+   "N": 100,
+   "polys": 3,
+   "numpy_solved": 3,
+   "numpy_err": 7.257326737521649e-15,
+   "numpy_wall": 0.01358542899998838,
+   "aberth_solved": 3,
+   "aberth_err": 1.1188630228279524e-16,
+   "aberth_wall": 0.006391917000001968,
+   "durand_kerner_solved": 3,
+   "durand_kerner_err": 1.236848850218463e-16,
+   "durand_kerner_wall": 0.010419936000005237,
+   "W_network_solved": 3,
+   "W_network_err": 1.6142002526001113e-13,
+   "W_network_wall": 0.8039433320000171,
+   "one_neuron_solved": 2,
+   "one_neuron_err": 7.731808680624462e-15,
+   "one_neuron_wall": 49.528833816999395,
+   "grad_network_solved": 0,
+   "grad_network_err": 0.9946580578752542,
+   "grad_network_wall": 121.39503301999957
+  },
+  {
+   "family": "Wilkinson",
+   "N": 5,
+   "polys": 2,
+   "numpy_solved": 2,
+   "numpy_err": 6.97268750351227e-14,
+   "numpy_wall": 0.00015160249999723874,
+   "aberth_solved": 2,
+   "aberth_err": 9.414691248821327e-15,
+   "aberth_wall": 0.0007415205000000924,
+   "durand_kerner_solved": 2,
+   "durand_kerner_err": 9.592326932761353e-15,
+   "durand_kerner_wall": 0.1022735955000087,
+   "W_network_solved": 2,
+   "W_network_err": 5.371043048787571e-13,
+   "W_network_wall": 0.08240918049978063,
+   "one_neuron_solved": 2,
+   "one_neuron_err": 6.957397620984315e-15,
+   "one_neuron_wall": 1.368931840499954,
+   "grad_network_solved": 2,
+   "grad_network_err": 4.231670117068831e-09,
+   "grad_network_wall": 17.940227017500092
+  },
+  {
+   "family": "Wilkinson",
+   "N": 10,
+   "polys": 2,
+   "numpy_solved": 2,
+   "numpy_err": 5.6346764855440415e-11,
+   "numpy_wall": 0.00020030050001196287,
+   "aberth_solved": 2,
+   "aberth_err": 5.182191184108628e-11,
+   "aberth_wall": 0.17258009049999146,
+   "durand_kerner_solved": 2,
+   "durand_kerner_err": 2.1534241056997418e-11,
+   "durand_kerner_wall": 0.11431260199999826,
+   "W_network_solved": 2,
+   "W_network_err": 7.424083570128914e-11,
+   "W_network_wall": 1.0033445975000177,
+   "one_neuron_solved": 2,
+   "one_neuron_err": 3.2604772889529213e-11,
+   "one_neuron_wall": 2.7460346365000987,
+   "grad_network_solved": 0,
+   "grad_network_err": 4.592615423544224,
+   "grad_network_wall": 120.02465365750004
+  },
+  {
+   "family": "Wilkinson",
+   "N": 15,
+   "polys": 2,
+   "numpy_solved": 2,
+   "numpy_err": 6.324492263236449e-07,
+   "numpy_wall": 0.0002366719999997713,
+   "aberth_solved": 2,
+   "aberth_err": 1.3156388038263836e-07,
+   "aberth_wall": 0.3170208745000025,
+   "durand_kerner_solved": 2,
+   "durand_kerner_err": 2.843475770801392e-07,
+   "durand_kerner_wall": 0.22561643099999174,
+   "W_network_solved": 0,
+   "W_network_err": 0.1118095386777986,
+   "W_network_wall": 15.910685531000127,
+   "one_neuron_solved": 2,
+   "one_neuron_err": 1.058108382274969e-07,
+   "one_neuron_wall": 9.806461147500158,
+   "grad_network_solved": 0,
+   "grad_network_err": 20.546964511399175,
+   "grad_network_wall": 120.02062363300001
+  },
+  {
+   "family": "Wilkinson",
+   "N": 20,
+   "polys": 2,
+   "numpy_solved": 2,
+   "numpy_err": 0.00141375706618012,
+   "numpy_wall": 0.00037713150000229234,
+   "aberth_solved": 2,
+   "aberth_err": 0.001061256611664992,
+   "aberth_wall": 0.5860965494999988,
+   "durand_kerner_solved": 2,
+   "durand_kerner_err": 0.0009102879851027471,
+   "durand_kerner_wall": 0.35044327399998565,
+   "W_network_solved": 0,
+   "W_network_err": 0.4176063198619861,
+   "W_network_wall": 18.042354626999895,
+   "one_neuron_solved": 0,
+   "one_neuron_err": Infinity,
+   "one_neuron_wall": 62.41378134000024,
+   "grad_network_solved": 0,
+   "grad_network_err": 25.48291060446744,
+   "grad_network_wall": 120.03628755949967
+  },
+  {
+   "family": "cluster",
+   "N": 5,
+   "polys": 6,
+   "numpy_solved": 6,
+   "numpy_err": 4.9279978863193934e-11,
+   "numpy_wall": 0.00015151850001871026,
+   "aberth_solved": 6,
+   "aberth_err": 1.82397539270203e-11,
+   "aberth_wall": 0.12319649500000196,
+   "durand_kerner_solved": 6,
+   "durand_kerner_err": 2.1662431588317858e-11,
+   "durand_kerner_wall": 0.06754071299999964,
+   "W_network_solved": 6,
+   "W_network_err": 1.6290039732704992e-11,
+   "W_network_wall": 0.8123554224994223,
+   "one_neuron_solved": 6,
+   "one_neuron_err": 1.9058738709090714e-11,
+   "one_neuron_wall": 0.3717731870001444,
+   "grad_network_solved": 1,
+   "grad_network_err": 0.00030620237968685866,
+   "grad_network_wall": 84.72415495099949
+  },
+  {
+   "family": "cluster",
+   "N": 10,
+   "polys": 6,
+   "numpy_solved": 6,
+   "numpy_err": 2.280831522993594e-10,
+   "numpy_wall": 0.00021152899999776764,
+   "aberth_solved": 6,
+   "aberth_err": 8.437276315621346e-11,
+   "aberth_wall": 0.15582817150000494,
+   "durand_kerner_solved": 6,
+   "durand_kerner_err": 8.93015315573825e-11,
+   "durand_kerner_wall": 0.11313083550000158,
+   "W_network_solved": 6,
+   "W_network_err": 9.998228793832092e-11,
+   "W_network_wall": 13.269003715000053,
+   "one_neuron_solved": 6,
+   "one_neuron_err": 7.847452275626151e-11,
+   "one_neuron_wall": 0.8089153380001335,
+   "grad_network_solved": 0,
+   "grad_network_err": 0.0030227891750150013,
+   "grad_network_wall": 96.22922363250018
+  },
+  {
+   "family": "cluster",
+   "N": 15,
+   "polys": 6,
+   "numpy_solved": 6,
+   "numpy_err": 5.250395240232733e-10,
+   "numpy_wall": 0.000290744999986714,
+   "aberth_solved": 6,
+   "aberth_err": 1.6552290656499114e-10,
+   "aberth_wall": 0.18759853750000843,
+   "durand_kerner_solved": 6,
+   "durand_kerner_err": 1.644560707539821e-10,
+   "durand_kerner_wall": 0.12136046599999872,
+   "W_network_solved": 6,
+   "W_network_err": 1.5093985990723851e-09,
+   "W_network_wall": 14.804543703000036,
+   "one_neuron_solved": 6,
+   "one_neuron_err": 1.315891879898342e-10,
+   "one_neuron_wall": 0.5977488940002331,
+   "grad_network_solved": 0,
+   "grad_network_err": 0.014137952677511657,
+   "grad_network_wall": 93.75316382850042
+  },
+  {
+   "family": "cluster",
+   "N": 20,
+   "polys": 6,
+   "numpy_solved": 6,
+   "numpy_err": 6.403601755175287e-10,
+   "numpy_wall": 0.0003420429999891894,
+   "aberth_solved": 6,
+   "aberth_err": 4.106184163354562e-11,
+   "aberth_wall": 0.20126624450000463,
+   "durand_kerner_solved": 6,
+   "durand_kerner_err": 3.7421842307941934e-11,
+   "durand_kerner_wall": 0.130823809000006,
+   "W_network_solved": 4,
+   "W_network_err": 2.3373392242592853e-09,
+   "W_network_wall": 17.626174335499854,
+   "one_neuron_solved": 6,
+   "one_neuron_err": 3.4800487117928434e-11,
+   "one_neuron_wall": 0.9948760980005318,
+   "grad_network_solved": 0,
+   "grad_network_err": 0.027617415646184622,
+   "grad_network_wall": 120.01479524399974
+  },
+  {
+   "family": "cluster",
+   "N": 30,
+   "polys": 4,
+   "numpy_solved": 4,
+   "numpy_err": 3.890980699741622e-07,
+   "numpy_wall": 0.0006546875000026375,
+   "aberth_solved": 4,
+   "aberth_err": 5.711894839959225e-09,
+   "aberth_wall": 0.35427840300000923,
+   "durand_kerner_solved": 4,
+   "durand_kerner_err": 5.846069402611653e-09,
+   "durand_kerner_wall": 0.21127946149999843,
+   "W_network_solved": 2,
+   "W_network_err": 0.00013347392114307978,
+   "W_network_wall": 22.023751327500122,
+   "one_neuron_solved": 3,
+   "one_neuron_err": 4.877583724334497e-09,
+   "one_neuron_wall": 4.5343006015000356,
+   "grad_network_solved": 0,
+   "grad_network_err": 0.27473322713478876,
+   "grad_network_wall": 120.042175563
+  },
+  {
+   "family": "cluster",
+   "N": 50,
+   "polys": 4,
+   "numpy_solved": 1,
+   "numpy_err": 0.0011171765056731799,
+   "numpy_wall": 0.0018016734999974915,
+   "aberth_solved": 4,
+   "aberth_err": 1.3084613583520937e-07,
+   "aberth_wall": 0.6177750500000059,
+   "durand_kerner_solved": 4,
+   "durand_kerner_err": 1.4192410746593208e-07,
+   "durand_kerner_wall": 0.3581766525000063,
+   "W_network_solved": 1,
+   "W_network_err": 0.0013961354832736222,
+   "W_network_wall": 33.00877943850037,
+   "one_neuron_solved": 2,
+   "one_neuron_err": Infinity,
+   "one_neuron_wall": 35.54998126349983,
+   "grad_network_solved": 0,
+   "grad_network_err": 0.5325275810274952,
+   "grad_network_wall": 120.12608880949938
+  },
+  {
+   "family": "cluster",
+   "N": 75,
+   "polys": 3,
+   "numpy_solved": 0,
+   "numpy_err": 0.01837774191064405,
+   "numpy_wall": 0.0040566940000132945,
+   "aberth_solved": 3,
+   "aberth_err": 5.022848047989464e-06,
+   "aberth_wall": 0.8758594239999979,
+   "durand_kerner_solved": 0,
+   "durand_kerner_err": 2043147.2377643995,
+   "durand_kerner_wall": 0.00040990099998339247,
+   "W_network_solved": 1,
+   "W_network_err": 0.0004890491860488712,
+   "W_network_wall": 60.05272734200025,
+   "one_neuron_solved": 2,
+   "one_neuron_err": 6.045372061466785e-06,
+   "one_neuron_wall": 22.404516556999624,
+   "grad_network_solved": 0,
+   "grad_network_err": 0.7197806479874931,
+   "grad_network_wall": 120.71074401900023
+  },
+  {
+   "family": "cluster",
+   "N": 100,
+   "polys": 3,
+   "numpy_solved": 0,
+   "numpy_err": 0.2667564633798078,
+   "numpy_wall": 0.01188016099999345,
+   "aberth_solved": 3,
+   "aberth_err": 5.1748461115175304e-08,
+   "aberth_wall": 1.1033106309999994,
+   "durand_kerner_solved": 0,
+   "durand_kerner_err": 40331803.781656064,
+   "durand_kerner_wall": 0.0007524139999759427,
+   "W_network_solved": 1,
+   "W_network_err": 0.0037099835421120176,
+   "W_network_wall": 60.144126096000036,
+   "one_neuron_solved": 0,
+   "one_neuron_err": Infinity,
+   "one_neuron_wall": 60.11857441800021,
+   "grad_network_solved": 0,
+   "grad_network_err": 0.6922082695687447,
+   "grad_network_wall": 121.3825506789999
+  },
+  {
+   "family": "roots of unity",
+   "N": 5,
+   "polys": 2,
+   "numpy_solved": 2,
+   "numpy_err": 7.850462293418876e-16,
+   "numpy_wall": 0.00014877099999921484,
+   "aberth_solved": 2,
+   "aberth_err": 2.0014830212433607e-16,
+   "aberth_wall": 0.0003050314999910597,
+   "durand_kerner_solved": 2,
+   "durand_kerner_err": 2.482534153247273e-16,
+   "durand_kerner_wall": 0.00032984599999963393,
+   "W_network_solved": 2,
+   "W_network_err": 1.698314660101103e-15,
+   "W_network_wall": 0.11233723150053265,
+   "one_neuron_solved": 2,
+   "one_neuron_err": 2.220446049250313e-16,
+   "one_neuron_wall": 0.5321224644999347,
+   "grad_network_solved": 2,
+   "grad_network_err": 2.3318183329053413e-13,
+   "grad_network_wall": 0.6094718535000538
+  },
+  {
+   "family": "roots of unity",
+   "N": 10,
+   "polys": 2,
+   "numpy_solved": 2,
+   "numpy_err": 9.420554752102651e-16,
+   "numpy_wall": 0.00020412199999952918,
+   "aberth_solved": 2,
+   "aberth_err": 2.482534153247273e-16,
+   "aberth_wall": 0.0003874584999863373,
+   "durand_kerner_solved": 2,
+   "durand_kerner_err": 2.482534153247273e-16,
+   "durand_kerner_wall": 0.00040173100001084094,
+   "W_network_solved": 2,
+   "W_network_err": 1.790180836524724e-15,
+   "W_network_wall": 0.21595078550035396,
+   "one_neuron_solved": 2,
+   "one_neuron_err": 3.3306690738754696e-16,
+   "one_neuron_wall": 1.1954942755000957,
+   "grad_network_solved": 2,
+   "grad_network_err": 1.6234311497321472e-13,
+   "grad_network_wall": 3.7999419685002067
+  },
+  {
+   "family": "roots of unity",
+   "N": 15,
+   "polys": 2,
+   "numpy_solved": 2,
+   "numpy_err": 1.5895974606912446e-15,
+   "numpy_wall": 0.0002678234999820006,
+   "aberth_solved": 2,
+   "aberth_err": 7.632783294297949e-16,
+   "aberth_wall": 0.00043863500000895783,
+   "durand_kerner_solved": 2,
+   "durand_kerner_err": 7.713104172907409e-16,
+   "durand_kerner_wall": 0.0004643040000047449,
+   "W_network_solved": 2,
+   "W_network_err": 2.575143099812927e-15,
+   "W_network_wall": 0.22183060850011316,
+   "one_neuron_solved": 2,
+   "one_neuron_err": 7.632783294297949e-16,
+   "one_neuron_wall": 2.0171621475001302,
+   "grad_network_solved": 2,
+   "grad_network_err": 1.5905045613106994e-13,
+   "grad_network_wall": 10.437822840000536
+  },
+  {
+   "family": "roots of unity",
+   "N": 20,
+   "polys": 2,
+   "numpy_solved": 2,
+   "numpy_err": 2.4101047098148877e-15,
+   "numpy_wall": 0.0003036794999928816,
+   "aberth_solved": 2,
+   "aberth_err": 7.108895957933346e-16,
+   "aberth_wall": 0.0006192219999974213,
+   "durand_kerner_solved": 2,
+   "durand_kerner_err": 7.108895957933346e-16,
+   "durand_kerner_wall": 0.0005805934999898454,
+   "W_network_solved": 2,
+   "W_network_err": 3.554447978966673e-15,
+   "W_network_wall": 0.30486612049980977,
+   "one_neuron_solved": 2,
+   "one_neuron_err": 7.850462293418874e-16,
+   "one_neuron_wall": 5.603880669500086,
+   "grad_network_solved": 2,
+   "grad_network_err": 1.1377012284857088e-13,
+   "grad_network_wall": 34.61891026150033
+  },
+  {
+   "family": "roots of unity",
+   "N": 30,
+   "polys": 2,
+   "numpy_solved": 2,
+   "numpy_err": 2.531698018113677e-15,
+   "numpy_wall": 0.002648724000010816,
+   "aberth_solved": 2,
+   "aberth_err": 7.632783294297949e-16,
+   "aberth_wall": 0.0007822129999937033,
+   "durand_kerner_solved": 2,
+   "durand_kerner_err": 7.632783294297949e-16,
+   "durand_kerner_wall": 0.0011504354999942734,
+   "W_network_solved": 2,
+   "W_network_err": 3.876650170191073e-15,
+   "W_network_wall": 0.4191091415000301,
+   "one_neuron_solved": 2,
+   "one_neuron_err": 7.563394355258877e-16,
+   "one_neuron_wall": 8.738447080499554,
+   "grad_network_solved": 2,
+   "grad_network_err": 1.1763043495265767e-13,
+   "grad_network_wall": 89.01651665499958
+  },
+  {
+   "family": "roots of unity",
+   "N": 50,
+   "polys": 2,
+   "numpy_solved": 2,
+   "numpy_err": 2.4511220841122083e-15,
+   "numpy_wall": 0.00150291449999429,
+   "aberth_solved": 2,
+   "aberth_err": 8.968100940422724e-16,
+   "aberth_wall": 0.0011757609999847318,
+   "durand_kerner_solved": 2,
+   "durand_kerner_err": 8.968100940422724e-16,
+   "durand_kerner_wall": 0.0012969404999978451,
+   "W_network_solved": 2,
+   "W_network_err": 3.528343968566428e-15,
+   "W_network_wall": 0.6228853489997164,
+   "one_neuron_solved": 2,
+   "one_neuron_err": 9.193899945968725e-16,
+   "one_neuron_wall": 8.280850169999667,
+   "grad_network_solved": 0,
+   "grad_network_err": 0.8954626610555094,
+   "grad_network_wall": 120.2981866844998
+  },
+  {
+   "family": "roots of unity",
+   "N": 75,
+   "polys": 2,
+   "numpy_solved": 2,
+   "numpy_err": 3.159750121719031e-15,
+   "numpy_wall": 0.0034403184999973746,
+   "aberth_solved": 2,
+   "aberth_err": 8.005932084973443e-16,
+   "aberth_wall": 0.002073985499990272,
+   "durand_kerner_solved": 2,
+   "durand_kerner_err": 8.005932084973443e-16,
+   "durand_kerner_wall": 0.002090762500003507,
+   "W_network_solved": 2,
+   "W_network_err": 4.1213057840373734e-15,
+   "W_network_wall": 1.0233209525003986,
+   "one_neuron_solved": 2,
+   "one_neuron_err": 7.557414021453395e-16,
+   "one_neuron_wall": 21.85482962549986,
+   "grad_network_solved": 0,
+   "grad_network_err": 0.9970004154855913,
+   "grad_network_wall": 121.2660538819996
+  },
+  {
+   "family": "roots of unity",
+   "N": 100,
+   "polys": 2,
+   "numpy_solved": 2,
+   "numpy_err": 6.5653524581199634e-15,
+   "numpy_wall": 0.016088947000000076,
+   "aberth_solved": 2,
+   "aberth_err": 8.968100940422724e-16,
+   "aberth_wall": 0.0019710975000037934,
+   "durand_kerner_solved": 2,
+   "durand_kerner_err": 8.968100940422724e-16,
+   "durand_kerner_wall": 0.002266009500019095,
+   "W_network_solved": 2,
+   "W_network_err": 7.411934057832477e-15,
+   "W_network_wall": 10.35366951349988,
+   "one_neuron_solved": 0,
+   "one_neuron_err": Infinity,
+   "one_neuron_wall": 60.66639870149993,
+   "grad_network_solved": 0,
+   "grad_network_err": 0.9411664216486353,
+   "grad_network_wall": 120.4557370435
+  }
+ ],
+ "runs": [
+  {
+   "family": "random complex",
+   "N": 5,
+   "seed": 1000,
+   "kappa_max": 1.8192619224800406,
+   "numpy": {
+    "err": 2.5311252795507613e-15,
+    "solved": true,
+    "wall": 0.001006240000009484,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1123893155135927e-16,
+    "solved": true,
+    "wall": 0.000551341000004868,
+    "its": 13
+   },
+   "aberth": {
+    "err": 1.2738115944464653e-16,
+    "solved": true,
+    "wall": 0.00043426499999554835,
+    "its": 7
+   },
+   "W_network": {
+    "err": 6.248229973429997e-15,
+    "solved": true,
+    "wall": 0.05528431399989131
+   },
+   "one_neuron": {
+    "err": 2.3662643524633747e-15,
+    "solved": true,
+    "wall": 0.15739136000047438
+   },
+   "grad_network": {
+    "err": 2.809090152680851e-12,
+    "solved": true,
+    "wall": 0.3173765840001579
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 5,
+   "seed": 1001,
+   "kappa_max": 1.2923827959417251,
+   "numpy": {
+    "err": 1.1742516489945838e-15,
+    "solved": true,
+    "wall": 0.0012270269999987704,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 5.551115123125783e-17,
+    "solved": true,
+    "wall": 0.00044597600000884086,
+    "its": 11
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.000581737000004523,
+    "its": 10
+   },
+   "W_network": {
+    "err": 2.0471501066083613e-15,
+    "solved": true,
+    "wall": 0.04737562199989043
+   },
+   "one_neuron": {
+    "err": 1.1711449159758044e-15,
+    "solved": true,
+    "wall": 0.11941629800003284
+   },
+   "grad_network": {
+    "err": 1.1253423915078992e-12,
+    "solved": true,
+    "wall": 0.25725695399978576
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 5,
+   "seed": 1002,
+   "kappa_max": 4.3040251688991935,
+   "numpy": {
+    "err": 9.59365540293863e-16,
+    "solved": true,
+    "wall": 0.0020141910000006646,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.5700924586837752e-16,
+    "solved": true,
+    "wall": 0.0004099150000058671,
+    "its": 8
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.000455423999994764,
+    "its": 6
+   },
+   "W_network": {
+    "err": 3.0748588263815994e-15,
+    "solved": true,
+    "wall": 0.0327186670001538
+   },
+   "one_neuron": {
+    "err": 9.543747185731136e-16,
+    "solved": true,
+    "wall": 0.13840114600043307
+   },
+   "grad_network": {
+    "err": 3.688358363187906e-12,
+    "solved": true,
+    "wall": 0.32506507800007967
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 5,
+   "seed": 1003,
+   "kappa_max": 0.9718200636278648,
+   "numpy": {
+    "err": 8.157463325916084e-16,
+    "solved": true,
+    "wall": 0.0005211490000078811,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1443916996305594e-16,
+    "solved": true,
+    "wall": 0.0003693359999772383,
+    "its": 7
+   },
+   "aberth": {
+    "err": 1.9095177317511626e-16,
+    "solved": true,
+    "wall": 0.0003584309999951074,
+    "its": 5
+   },
+   "W_network": {
+    "err": 3.2127464726682217e-15,
+    "solved": true,
+    "wall": 0.028441735999876983
+   },
+   "one_neuron": {
+    "err": 8.002337506051213e-16,
+    "solved": true,
+    "wall": 0.10211666399936803
+   },
+   "grad_network": {
+    "err": 6.579657425552237e-13,
+    "solved": true,
+    "wall": 0.17654297799981578
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 5,
+   "seed": 1004,
+   "kappa_max": 2.1695560154792086,
+   "numpy": {
+    "err": 1.4073860197902588e-15,
+    "solved": true,
+    "wall": 0.0002170879999994213,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 9.133530093145438e-17,
+    "solved": true,
+    "wall": 0.00047276899999815214,
+    "its": 15
+   },
+   "aberth": {
+    "err": 9.133530093145438e-17,
+    "solved": true,
+    "wall": 0.00024085499998705018,
+    "its": 7
+   },
+   "W_network": {
+    "err": 7.858990499901434e-15,
+    "solved": true,
+    "wall": 0.07916718000024048
+   },
+   "one_neuron": {
+    "err": 1.3531739889933235e-15,
+    "solved": true,
+    "wall": 0.10194277899972803
+   },
+   "grad_network": {
+    "err": 8.995039990250186e-12,
+    "solved": true,
+    "wall": 0.838950814000782
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 5,
+   "seed": 1005,
+   "kappa_max": 2.4062508921616703,
+   "numpy": {
+    "err": 1.7100678429692722e-15,
+    "solved": true,
+    "wall": 0.00069583499998771,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.6642593968017737e-16,
+    "solved": true,
+    "wall": 0.0004733160000114367,
+    "its": 13
+   },
+   "aberth": {
+    "err": 1.7022321775531374e-16,
+    "solved": true,
+    "wall": 0.0004706730000236803,
+    "its": 7
+   },
+   "W_network": {
+    "err": 6.666536292069355e-15,
+    "solved": true,
+    "wall": 0.041345298000123876
+   },
+   "one_neuron": {
+    "err": 1.716587549445839e-15,
+    "solved": true,
+    "wall": 0.08257056699949317
+   },
+   "grad_network": {
+    "err": 1.2948940502459373e-12,
+    "solved": true,
+    "wall": 0.20506993700018938
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 10,
+   "seed": 1006,
+   "kappa_max": 2.2923503524751787,
+   "numpy": {
+    "err": 2.9652806486254653e-15,
+    "solved": true,
+    "wall": 0.00023862000000463013,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1188630228279524e-16,
+    "solved": true,
+    "wall": 0.00048053800000502633,
+    "its": 12
+   },
+   "aberth": {
+    "err": 1.8101936319562605e-16,
+    "solved": true,
+    "wall": 0.0003997830000059821,
+    "its": 7
+   },
+   "W_network": {
+    "err": 2.3774557066584208e-14,
+    "solved": true,
+    "wall": 0.09642513799963126
+   },
+   "one_neuron": {
+    "err": 2.85475775654988e-15,
+    "solved": true,
+    "wall": 0.24787104500046553
+   },
+   "grad_network": {
+    "err": 1.7366278294988134e-12,
+    "solved": true,
+    "wall": 0.9120764879999115
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 10,
+   "seed": 1007,
+   "kappa_max": 1.5368231784610158,
+   "numpy": {
+    "err": 1.3771762581139384e-15,
+    "solved": true,
+    "wall": 0.00016011099998536338,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 9.896423253876623e-17,
+    "solved": true,
+    "wall": 0.0007244479999997111,
+    "its": 16
+   },
+   "aberth": {
+    "err": 9.896423253876623e-17,
+    "solved": true,
+    "wall": 0.0006804150000050413,
+    "its": 11
+   },
+   "W_network": {
+    "err": 3.094126477654944e-15,
+    "solved": true,
+    "wall": 0.06760399299992059
+   },
+   "one_neuron": {
+    "err": 1.5721846910438513e-15,
+    "solved": true,
+    "wall": 0.22329815500052064
+   },
+   "grad_network": {
+    "err": 2.0159466832737588e-12,
+    "solved": true,
+    "wall": 0.710947034000128
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 10,
+   "seed": 1008,
+   "kappa_max": 1.367257769265314,
+   "numpy": {
+    "err": 1.68123237083502e-15,
+    "solved": true,
+    "wall": 0.00017157100000986247,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.9171132993218069e-16,
+    "solved": true,
+    "wall": 0.0005815640000150779,
+    "its": 13
+   },
+   "aberth": {
+    "err": 2.1773137392213679e-16,
+    "solved": true,
+    "wall": 0.0006550310000079662,
+    "its": 9
+   },
+   "W_network": {
+    "err": 7.579426449228466e-15,
+    "solved": true,
+    "wall": 0.0606391330002225
+   },
+   "one_neuron": {
+    "err": 1.6812323708350216e-15,
+    "solved": true,
+    "wall": 0.2535140099998898
+   },
+   "grad_network": {
+    "err": 1.4679510780254355e-12,
+    "solved": true,
+    "wall": 0.9065230779997364
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 10,
+   "seed": 1009,
+   "kappa_max": 1.3023082631180043,
+   "numpy": {
+    "err": 2.1035751183310577e-15,
+    "solved": true,
+    "wall": 0.0002004540000086763,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.00041861799999765026,
+    "its": 8
+   },
+   "aberth": {
+    "err": 1.7722524569029295e-16,
+    "solved": true,
+    "wall": 0.0005109570000172425,
+    "its": 7
+   },
+   "W_network": {
+    "err": 4.183598693262723e-15,
+    "solved": true,
+    "wall": 0.04318510500024786
+   },
+   "one_neuron": {
+    "err": 2.034927795323213e-15,
+    "solved": true,
+    "wall": 0.2588114680002036
+   },
+   "grad_network": {
+    "err": 1.302419572125901e-12,
+    "solved": true,
+    "wall": 0.5339568089993918
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 10,
+   "seed": 1010,
+   "kappa_max": 1.688729721932296,
+   "numpy": {
+    "err": 2.1127547715714395e-15,
+    "solved": true,
+    "wall": 0.00015759000001480672,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.7755575615628914e-17,
+    "solved": true,
+    "wall": 0.00033997899998894354,
+    "its": 11
+   },
+   "aberth": {
+    "err": 1.9465983718450218e-16,
+    "solved": true,
+    "wall": 0.00028410699999881217,
+    "its": 6
+   },
+   "W_network": {
+    "err": 8.082955282885841e-15,
+    "solved": true,
+    "wall": 0.07241325599989068
+   },
+   "one_neuron": {
+    "err": 2.021760778532753e-15,
+    "solved": true,
+    "wall": 0.2753514490004818
+   },
+   "grad_network": {
+    "err": 1.7430624817283344e-12,
+    "solved": true,
+    "wall": 0.48371598300036567
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 10,
+   "seed": 1011,
+   "kappa_max": 3.3378442147106435,
+   "numpy": {
+    "err": 2.3141888400491335e-15,
+    "solved": true,
+    "wall": 0.00017300199999681354,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.745468590701357e-18,
+    "solved": true,
+    "wall": 0.0005279650000034053,
+    "its": 11
+   },
+   "aberth": {
+    "err": 1.0101387476879588e-16,
+    "solved": true,
+    "wall": 0.00045391599999788923,
+    "its": 7
+   },
+   "W_network": {
+    "err": 1.3780158630834014e-14,
+    "solved": true,
+    "wall": 0.10973402800027543
+   },
+   "one_neuron": {
+    "err": 2.314188840049136e-15,
+    "solved": true,
+    "wall": 0.2922664329998952
+   },
+   "grad_network": {
+    "err": 3.0666069225393827e-12,
+    "solved": true,
+    "wall": 0.6293828620000568
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 15,
+   "seed": 1012,
+   "kappa_max": 1.5652668547752453,
+   "numpy": {
+    "err": 2.39471271813707e-15,
+    "solved": true,
+    "wall": 0.00023961499999813896,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 5.944980298326806e-17,
+    "solved": true,
+    "wall": 0.0011552889999961735,
+    "its": 22
+   },
+   "aberth": {
+    "err": 1.1889960596653611e-16,
+    "solved": true,
+    "wall": 0.0010336769999810258,
+    "its": 13
+   },
+   "W_network": {
+    "err": 1.541573627778279e-14,
+    "solved": true,
+    "wall": 0.16404521899994506
+   },
+   "one_neuron": {
+    "err": 2.39471271813707e-15,
+    "solved": true,
+    "wall": 0.40536088600038056
+   },
+   "grad_network": {
+    "err": 2.0101396588302875e-12,
+    "solved": true,
+    "wall": 1.5140348650002124
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 15,
+   "seed": 1013,
+   "kappa_max": 2.4910827263046293,
+   "numpy": {
+    "err": 2.952893081899203e-15,
+    "solved": true,
+    "wall": 0.0002509939999981725,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0006359989999964455,
+    "its": 11
+   },
+   "aberth": {
+    "err": 1.2412670766236366e-16,
+    "solved": true,
+    "wall": 0.0008484470000098554,
+    "its": 10
+   },
+   "W_network": {
+    "err": 1.239864173116828e-14,
+    "solved": true,
+    "wall": 0.10218991100009589
+   },
+   "one_neuron": {
+    "err": 2.9528930818991944e-15,
+    "solved": true,
+    "wall": 0.4515319910005928
+   },
+   "grad_network": {
+    "err": 2.110028982770047e-12,
+    "solved": true,
+    "wall": 2.0064839209999263
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 15,
+   "seed": 1014,
+   "kappa_max": 2.092164741399981,
+   "numpy": {
+    "err": 2.9057317281871776e-15,
+    "solved": true,
+    "wall": 0.00020542800001521755,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0011369409999986146,
+    "its": 23
+   },
+   "aberth": {
+    "err": 1.0487177300851748e-16,
+    "solved": true,
+    "wall": 0.0006460430000174711,
+    "its": 10
+   },
+   "W_network": {
+    "err": 3.0109615412642244e-14,
+    "solved": true,
+    "wall": 0.10169989199994234
+   },
+   "one_neuron": {
+    "err": 2.8998931892696368e-15,
+    "solved": true,
+    "wall": 0.3963532819998363
+   },
+   "grad_network": {
+    "err": 3.082089650573422e-12,
+    "solved": true,
+    "wall": 1.752203042000474
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 15,
+   "seed": 1015,
+   "kappa_max": 1.315830057019009,
+   "numpy": {
+    "err": 3.565983878295414e-15,
+    "solved": true,
+    "wall": 0.00025441400001113834,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0005134319999910986,
+    "its": 9
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0005252189999964685,
+    "its": 6
+   },
+   "W_network": {
+    "err": 1.1602928121701567e-14,
+    "solved": true,
+    "wall": 0.06709938100038926
+   },
+   "one_neuron": {
+    "err": 3.565983878295426e-15,
+    "solved": true,
+    "wall": 0.40643815800012817
+   },
+   "grad_network": {
+    "err": 1.5178994785253106e-12,
+    "solved": true,
+    "wall": 1.2216438269997525
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 15,
+   "seed": 1016,
+   "kappa_max": 1.982109772270644,
+   "numpy": {
+    "err": 2.7822964382351932e-15,
+    "solved": true,
+    "wall": 0.00021463699999912933,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.058553425897807e-16,
+    "solved": true,
+    "wall": 0.0009372890000065581,
+    "its": 14
+   },
+   "aberth": {
+    "err": 2.058553425897807e-16,
+    "solved": true,
+    "wall": 0.0007896269999889682,
+    "its": 9
+   },
+   "W_network": {
+    "err": 1.059099112315243e-14,
+    "solved": true,
+    "wall": 0.06317386399996394
+   },
+   "one_neuron": {
+    "err": 2.9804820863568178e-15,
+    "solved": true,
+    "wall": 0.4457202730000063
+   },
+   "grad_network": {
+    "err": 1.6958118597600867e-12,
+    "solved": true,
+    "wall": 1.7528760579998561
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 15,
+   "seed": 1017,
+   "kappa_max": 2.823467522103435,
+   "numpy": {
+    "err": 2.1055330523543258e-15,
+    "solved": true,
+    "wall": 0.00023402100001135295,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.045120841548975e-16,
+    "solved": true,
+    "wall": 0.00109722199999851,
+    "its": 20
+   },
+   "aberth": {
+    "err": 2.0467880850729592e-16,
+    "solved": true,
+    "wall": 0.0006415259999812406,
+    "its": 7
+   },
+   "W_network": {
+    "err": 2.243697577939778e-14,
+    "solved": true,
+    "wall": 0.15005080999981146
+   },
+   "one_neuron": {
+    "err": 2.1927877824217536e-15,
+    "solved": true,
+    "wall": 0.5116554969999925
+   },
+   "grad_network": {
+    "err": 5.524381595956428e-12,
+    "solved": true,
+    "wall": 1.6890361770001618
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 20,
+   "seed": 1018,
+   "kappa_max": 1.7483212627536289,
+   "numpy": {
+    "err": 5.1892374790721934e-15,
+    "solved": true,
+    "wall": 0.00031322099999897546,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.964860011175336e-16,
+    "solved": true,
+    "wall": 0.0006495240000106151,
+    "its": 16
+   },
+   "aberth": {
+    "err": 1.964860011175336e-16,
+    "solved": true,
+    "wall": 0.0005368540000176836,
+    "its": 8
+   },
+   "W_network": {
+    "err": 3.0460589983118924e-14,
+    "solved": true,
+    "wall": 0.12951154100028361
+   },
+   "one_neuron": {
+    "err": 5.366020199541675e-15,
+    "solved": true,
+    "wall": 0.9067923110005722
+   },
+   "grad_network": {
+    "err": 2.2887283318538064e-12,
+    "solved": true,
+    "wall": 3.51250543200058
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 20,
+   "seed": 1019,
+   "kappa_max": 0.9985763645968515,
+   "numpy": {
+    "err": 2.75533185407161e-15,
+    "solved": true,
+    "wall": 0.0003992480000079013,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.000556596999985004,
+    "its": 10
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0005529240000043956,
+    "its": 7
+   },
+   "W_network": {
+    "err": 1.3028707019548043e-14,
+    "solved": true,
+    "wall": 0.1180763110000953
+   },
+   "one_neuron": {
+    "err": 2.5769124005002856e-15,
+    "solved": true,
+    "wall": 0.8377015249998294
+   },
+   "grad_network": {
+    "err": 1.346375496560769e-12,
+    "solved": true,
+    "wall": 3.1287682669999413
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 20,
+   "seed": 1020,
+   "kappa_max": 1.793932603615645,
+   "numpy": {
+    "err": 4.0174232458046625e-15,
+    "solved": true,
+    "wall": 0.0003990749999900345,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0009296139999719344,
+    "its": 14
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0005842869999810318,
+    "its": 6
+   },
+   "W_network": {
+    "err": 1.1170024418826607e-14,
+    "solved": true,
+    "wall": 0.13557420600000114
+   },
+   "one_neuron": {
+    "err": 4.019545107447188e-15,
+    "solved": true,
+    "wall": 0.6873994810002841
+   },
+   "grad_network": {
+    "err": 2.896442698024286e-12,
+    "solved": true,
+    "wall": 3.51139429199975
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 20,
+   "seed": 1021,
+   "kappa_max": 1.7626076615473159,
+   "numpy": {
+    "err": 1.941993812454881e-15,
+    "solved": true,
+    "wall": 0.00043071199999644705,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0008060760000034861,
+    "its": 16
+   },
+   "aberth": {
+    "err": 5.664476480668373e-17,
+    "solved": true,
+    "wall": 0.0007280119999961698,
+    "its": 11
+   },
+   "W_network": {
+    "err": 1.997295398019965e-14,
+    "solved": true,
+    "wall": 0.19599778800011336
+   },
+   "one_neuron": {
+    "err": 1.8400737805546414e-15,
+    "solved": true,
+    "wall": 0.9023622780005098
+   },
+   "grad_network": {
+    "err": 2.2239312933698474e-12,
+    "solved": true,
+    "wall": 3.145498705999671
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 20,
+   "seed": 1022,
+   "kappa_max": 2.2969880261438727,
+   "numpy": {
+    "err": 2.9338505396982856e-15,
+    "solved": true,
+    "wall": 0.00026095999999142805,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.2412670766236366e-16,
+    "solved": true,
+    "wall": 0.0009079169999779424,
+    "its": 22
+   },
+   "aberth": {
+    "err": 1.2412670766236366e-16,
+    "solved": true,
+    "wall": 0.0007063120000054823,
+    "its": 11
+   },
+   "W_network": {
+    "err": 2.878130793068531e-14,
+    "solved": true,
+    "wall": 0.14823891499963793
+   },
+   "one_neuron": {
+    "err": 2.916836232793058e-15,
+    "solved": true,
+    "wall": 0.8840981860003012
+   },
+   "grad_network": {
+    "err": 4.170094060472043e-12,
+    "solved": true,
+    "wall": 4.174394441999539
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 20,
+   "seed": 1023,
+   "kappa_max": 4.484235675892798,
+   "numpy": {
+    "err": 2.946656776502547e-15,
+    "solved": true,
+    "wall": 0.0003841429999908996,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.4438499087736363e-16,
+    "solved": true,
+    "wall": 0.0006481609999866578,
+    "its": 10
+   },
+   "aberth": {
+    "err": 1.9662340850378333e-16,
+    "solved": true,
+    "wall": 0.0007077759999845057,
+    "its": 7
+   },
+   "W_network": {
+    "err": 4.2602071142672306e-14,
+    "solved": true,
+    "wall": 0.20063851199984128
+   },
+   "one_neuron": {
+    "err": 2.9235732404318297e-15,
+    "solved": true,
+    "wall": 1.1260741899995992
+   },
+   "grad_network": {
+    "err": 4.7246973344221275e-12,
+    "solved": true,
+    "wall": 3.515282637999917
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 30,
+   "seed": 1024,
+   "kappa_max": 1.3457562094426367,
+   "numpy": {
+    "err": 5.505103177399271e-15,
+    "solved": true,
+    "wall": 0.000507544000015514,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1443916996305594e-16,
+    "solved": true,
+    "wall": 0.0016590379999854576,
+    "its": 26
+   },
+   "aberth": {
+    "err": 1.4163516940583088e-16,
+    "solved": true,
+    "wall": 0.0007644330000005084,
+    "its": 8
+   },
+   "W_network": {
+    "err": 2.903463243805537e-14,
+    "solved": true,
+    "wall": 0.229621988999952
+   },
+   "one_neuron": {
+    "err": 5.505103177399241e-15,
+    "solved": true,
+    "wall": 1.5705778949995874
+   },
+   "grad_network": {
+    "err": 2.1660211039761432e-12,
+    "solved": true,
+    "wall": 9.508019237000553
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 30,
+   "seed": 1025,
+   "kappa_max": 1.3749190196610175,
+   "numpy": {
+    "err": 4.5390724849092875e-15,
+    "solved": true,
+    "wall": 0.000539373000009391,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.2412670766236366e-16,
+    "solved": true,
+    "wall": 0.0020510360000116634,
+    "its": 17
+   },
+   "aberth": {
+    "err": 1.1443916996305594e-16,
+    "solved": true,
+    "wall": 0.0014251179999860142,
+    "its": 10
+   },
+   "W_network": {
+    "err": 1.6821344400177196e-14,
+    "solved": true,
+    "wall": 0.1930038609998519
+   },
+   "one_neuron": {
+    "err": 4.538482124219032e-15,
+    "solved": true,
+    "wall": 1.4358083979996081
+   },
+   "grad_network": {
+    "err": 1.346861849349403e-12,
+    "solved": true,
+    "wall": 8.229988858999604
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 30,
+   "seed": 1026,
+   "kappa_max": 1.2978465075417347,
+   "numpy": {
+    "err": 3.053530666825985e-15,
+    "solved": true,
+    "wall": 0.0006706249999979264,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1188630228279524e-16,
+    "solved": true,
+    "wall": 0.0008201100000064798,
+    "its": 10
+   },
+   "aberth": {
+    "err": 1.1443916996305594e-16,
+    "solved": true,
+    "wall": 0.0011045349999960763,
+    "its": 8
+   },
+   "W_network": {
+    "err": 3.3785706824752067e-14,
+    "solved": true,
+    "wall": 0.2031590229998983
+   },
+   "one_neuron": {
+    "err": 3.0553108230634007e-15,
+    "solved": true,
+    "wall": 1.684388558000137
+   },
+   "grad_network": {
+    "err": 1.6896330078544455e-12,
+    "solved": true,
+    "wall": 9.86175866800022
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 30,
+   "seed": 1027,
+   "kappa_max": 2.106864838678218,
+   "numpy": {
+    "err": 3.889050403281223e-15,
+    "solved": true,
+    "wall": 0.0007288580000022193,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0014073359999997592,
+    "its": 25
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.001599268999996184,
+    "its": 9
+   },
+   "W_network": {
+    "err": 3.816738080822574e-14,
+    "solved": true,
+    "wall": 0.2428217329998006
+   },
+   "one_neuron": {
+    "err": 3.889050403281223e-15,
+    "solved": true,
+    "wall": 1.6625468080001156
+   },
+   "grad_network": {
+    "err": 4.366266677325507e-12,
+    "solved": true,
+    "wall": 11.727031215999887
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 50,
+   "seed": 1028,
+   "kappa_max": 2.8303234857851,
+   "numpy": {
+    "err": 3.1683939982200413e-15,
+    "solved": true,
+    "wall": 0.001370420999990074,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1384841383758903e-16,
+    "solved": true,
+    "wall": 0.0032174760000032165,
+    "its": 34
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0013034229999959734,
+    "its": 9
+   },
+   "W_network": {
+    "err": 1.0651642397334094e-13,
+    "solved": true,
+    "wall": 0.6371572480002214
+   },
+   "one_neuron": {
+    "err": 3.1650547448789145e-15,
+    "solved": true,
+    "wall": 3.984061770000153
+   },
+   "grad_network": {
+    "err": 1.110254979989796e-11,
+    "solved": true,
+    "wall": 70.96290605600007
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 50,
+   "seed": 1029,
+   "kappa_max": 2.175624875270736,
+   "numpy": {
+    "err": 5.526900887478263e-15,
+    "solved": true,
+    "wall": 0.0018564320000109547,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.007298973000018805,
+    "its": 53
+   },
+   "aberth": {
+    "err": 2.0996427453553695e-16,
+    "solved": true,
+    "wall": 0.002019180000019105,
+    "its": 8
+   },
+   "W_network": {
+    "err": 5.801976926459083e-14,
+    "solved": true,
+    "wall": 0.6016474980001476
+   },
+   "one_neuron": {
+    "err": 5.658584575096882e-15,
+    "solved": true,
+    "wall": 3.6432734560003155
+   },
+   "grad_network": {
+    "err": 4.952149191762904e-12,
+    "solved": true,
+    "wall": 32.29921445299988
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 50,
+   "seed": 1030,
+   "kappa_max": 1.5666323840183611,
+   "numpy": {
+    "err": 4.898535886621756e-15,
+    "solved": true,
+    "wall": 0.0017823679999935393,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.0321278862493177e-16,
+    "solved": true,
+    "wall": 0.0018835310000042682,
+    "its": 15
+   },
+   "aberth": {
+    "err": 1.1123893155135927e-16,
+    "solved": true,
+    "wall": 0.0018780059999983223,
+    "its": 8
+   },
+   "W_network": {
+    "err": 4.179815154851925e-14,
+    "solved": true,
+    "wall": 0.2485628340000403
+   },
+   "one_neuron": {
+    "err": 4.8985358866217356e-15,
+    "solved": true,
+    "wall": 4.122644390999994
+   },
+   "grad_network": {
+    "err": 3.3663132585229102e-12,
+    "solved": true,
+    "wall": 54.48530669199954
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 50,
+   "seed": 1031,
+   "kappa_max": 1.3212070559233973,
+   "numpy": {
+    "err": 3.7452823448382594e-15,
+    "solved": true,
+    "wall": 0.0019370150000099784,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1443916996305594e-16,
+    "solved": true,
+    "wall": 0.004585053999988986,
+    "its": 34
+   },
+   "aberth": {
+    "err": 1.1443916996305594e-16,
+    "solved": true,
+    "wall": 0.0024895800000024337,
+    "its": 10
+   },
+   "W_network": {
+    "err": 3.0724003521987386e-14,
+    "solved": true,
+    "wall": 0.3610329029997956
+   },
+   "one_neuron": {
+    "err": 3.729815428832381e-15,
+    "solved": true,
+    "wall": 3.7083848809998017
+   },
+   "grad_network": {
+    "err": 2.1555193953692403e-12,
+    "solved": true,
+    "wall": 26.82677839600001
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 75,
+   "seed": 1032,
+   "kappa_max": 1.6719292830153434,
+   "numpy": {
+    "err": 5.761405017658704e-15,
+    "solved": true,
+    "wall": 0.003157787000020562,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.4342623331274368e-16,
+    "solved": true,
+    "wall": 0.008705576000011206,
+    "its": 37
+   },
+   "aberth": {
+    "err": 1.4342623331274368e-16,
+    "solved": true,
+    "wall": 0.004571945999998661,
+    "its": 11
+   },
+   "W_network": {
+    "err": 1.2010649736336478e-13,
+    "solved": true,
+    "wall": 0.6429553009998017
+   },
+   "one_neuron": {
+    "err": 5.862145783217126e-15,
+    "solved": true,
+    "wall": 8.334997201999613
+   },
+   "grad_network": {
+    "err": 0.9145790285421561,
+    "solved": false,
+    "wall": 120.94875078199948
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 75,
+   "seed": 1033,
+   "kappa_max": 1.8023142574984143,
+   "numpy": {
+    "err": 5.835965728292117e-15,
+    "solved": true,
+    "wall": 0.004150363999997353,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.2412670766236366e-16,
+    "solved": true,
+    "wall": 0.010777318000009473,
+    "its": 49
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.004588444000006575,
+    "its": 11
+   },
+   "W_network": {
+    "err": 1.048884194652561e-13,
+    "solved": true,
+    "wall": 1.8945580229997177
+   },
+   "one_neuron": {
+    "err": 5.9589576036121915e-15,
+    "solved": true,
+    "wall": 8.446256628999436
+   },
+   "grad_network": {
+    "err": 0.9644917102478692,
+    "solved": false,
+    "wall": 120.04144410700064
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 75,
+   "seed": 1034,
+   "kappa_max": 1.9697772166489995,
+   "numpy": {
+    "err": 4.5264899793095865e-15,
+    "solved": true,
+    "wall": 0.004083317999999281,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.119965751581185e-16,
+    "solved": true,
+    "wall": 0.00674556600000642,
+    "its": 38
+   },
+   "aberth": {
+    "err": 2.030280638962911e-16,
+    "solved": true,
+    "wall": 0.0032343420000131573,
+    "its": 11
+   },
+   "W_network": {
+    "err": 4.5853756600988544e-14,
+    "solved": true,
+    "wall": 2.309886140999879
+   },
+   "one_neuron": {
+    "err": 4.526311904158534e-15,
+    "solved": true,
+    "wall": 18.504659811000238
+   },
+   "grad_network": {
+    "err": 0.9435573310880363,
+    "solved": false,
+    "wall": 120.32091348499944
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 100,
+   "seed": 1035,
+   "kappa_max": 1.981152199514674,
+   "numpy": {
+    "err": 7.964647340635872e-15,
+    "solved": true,
+    "wall": 0.018822768999996242,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1443916996305594e-16,
+    "solved": true,
+    "wall": 0.015506737999999132,
+    "its": 49
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.005342541999993955,
+    "its": 10
+   },
+   "W_network": {
+    "err": 2.4891048877216e-13,
+    "solved": true,
+    "wall": 2.390342778000104
+   },
+   "one_neuron": {
+    "err": 8.108356870742752e-15,
+    "solved": true,
+    "wall": 41.311985227999685
+   },
+   "grad_network": {
+    "err": 0.9514241630320954,
+    "solved": false,
+    "wall": 120.77495561599972
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 100,
+   "seed": 1036,
+   "kappa_max": 2.488509728861457,
+   "numpy": {
+    "err": 7.428729970869596e-15,
+    "solved": true,
+    "wall": 0.009573683000013489,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.1768666503108876e-16,
+    "solved": true,
+    "wall": 0.005199016999995365,
+    "its": 20
+   },
+   "aberth": {
+    "err": 2.1768666503108876e-16,
+    "solved": true,
+    "wall": 0.005693100000002005,
+    "its": 14
+   },
+   "W_network": {
+    "err": 1.6826551094449431e-13,
+    "solved": true,
+    "wall": 2.0850736240004153
+   },
+   "one_neuron": {
+    "err": 7.529815129725692e-15,
+    "solved": true,
+    "wall": 32.41887678199964
+   },
+   "grad_network": {
+    "err": 1.0632263253825,
+    "solved": false,
+    "wall": 120.40510776500014
+   }
+  },
+  {
+   "family": "random complex",
+   "N": 100,
+   "seed": 1037,
+   "kappa_max": 5.471941263894322,
+   "numpy": {
+    "err": 8.794795509533033e-15,
+    "solved": true,
+    "wall": 0.013406255000006695,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.204291968807865e-16,
+    "solved": true,
+    "wall": 0.012609980000007681,
+    "its": 42
+   },
+   "aberth": {
+    "err": 2.204291968807865e-16,
+    "solved": true,
+    "wall": 0.00578923500000883,
+    "its": 11
+   },
+   "W_network": {
+    "err": 5.345730470255187e-13,
+    "solved": true,
+    "wall": 3.694363229999908
+   },
+   "one_neuron": {
+    "err": 8.917793449480273e-15,
+    "solved": true,
+    "wall": 29.882343225000113
+   },
+   "grad_network": {
+    "err": 0.9571233335383633,
+    "solved": false,
+    "wall": 120.60883619600008
+   }
+  },
+  {
+   "family": "random real",
+   "N": 5,
+   "seed": 1038,
+   "kappa_max": 1.9749062518011047,
+   "numpy": {
+    "err": 2.1428220978925186e-15,
+    "solved": true,
+    "wall": 0.00018187399999192166,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.000667810999999574,
+    "its": 16
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0003761890000077983,
+    "its": 6
+   },
+   "W_network": {
+    "err": 1.0822550777336731e-14,
+    "solved": true,
+    "wall": 0.05397515300001032
+   },
+   "one_neuron": {
+    "err": 2.252198627484789e-15,
+    "solved": true,
+    "wall": 0.5863009820004663
+   },
+   "grad_network": {
+    "err": 1.1240152748088607e-12,
+    "solved": true,
+    "wall": 2.9267263800002183
+   }
+  },
+  {
+   "family": "random real",
+   "N": 5,
+   "seed": 1039,
+   "kappa_max": 1.4092665123881098,
+   "numpy": {
+    "err": 1.310527842077086e-15,
+    "solved": true,
+    "wall": 0.00013161699999386656,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 5.551115123125783e-17,
+    "solved": true,
+    "wall": 0.00034455799999477676,
+    "its": 8
+   },
+   "aberth": {
+    "err": 5.551115123125783e-17,
+    "solved": true,
+    "wall": 0.0003162539999834735,
+    "its": 5
+   },
+   "W_network": {
+    "err": 4.835173103572055e-15,
+    "solved": true,
+    "wall": 0.03738145900024392
+   },
+   "one_neuron": {
+    "err": 1.3105278421744837e-15,
+    "solved": true,
+    "wall": 0.45617263699932664
+   },
+   "grad_network": {
+    "err": 1.0509356505084744e-12,
+    "solved": true,
+    "wall": 0.8369395829995483
+   }
+  },
+  {
+   "family": "random real",
+   "N": 5,
+   "seed": 1040,
+   "kappa_max": 1.1386363148154606,
+   "numpy": {
+    "err": 3.302385515880171e-15,
+    "solved": true,
+    "wall": 0.00014208700000040153,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0004506310000067515,
+    "its": 11
+   },
+   "aberth": {
+    "err": 2.8784269263581293e-40,
+    "solved": true,
+    "wall": 0.00031827999998768064,
+    "its": 5
+   },
+   "W_network": {
+    "err": 5.437527035233755e-15,
+    "solved": true,
+    "wall": 0.04345427299995208
+   },
+   "one_neuron": {
+    "err": 3.4190384074725586e-15,
+    "solved": true,
+    "wall": 0.30868368499977805
+   },
+   "grad_network": {
+    "err": 1.0851826456865356e-12,
+    "solved": true,
+    "wall": 1.3390482810000321
+   }
+  },
+  {
+   "family": "random real",
+   "N": 5,
+   "seed": 1041,
+   "kappa_max": 2.134068177927042,
+   "numpy": {
+    "err": 4.336246224741711e-16,
+    "solved": true,
+    "wall": 0.00010848400000895708,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0005732600000101229,
+    "its": 14
+   },
+   "aberth": {
+    "err": 5.551115123125783e-17,
+    "solved": true,
+    "wall": 0.0003755830000216065,
+    "its": 6
+   },
+   "W_network": {
+    "err": 1.0709738141601742e-15,
+    "solved": true,
+    "wall": 0.0645897409999634
+   },
+   "one_neuron": {
+    "err": 3.554447978966673e-16,
+    "solved": true,
+    "wall": 0.24133768700085056
+   },
+   "grad_network": {
+    "err": 1.461906714561666e-12,
+    "solved": true,
+    "wall": 0.6707171369998832
+   }
+  },
+  {
+   "family": "random real",
+   "N": 5,
+   "seed": 1042,
+   "kappa_max": 3.7051959762112165,
+   "numpy": {
+    "err": 1.6320288052621967e-15,
+    "solved": true,
+    "wall": 0.00012127999997346706,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.9081958235744878e-17,
+    "solved": true,
+    "wall": 0.00039150499998186206,
+    "its": 9
+   },
+   "aberth": {
+    "err": 2.2551405187698492e-17,
+    "solved": true,
+    "wall": 0.0003949039999895376,
+    "its": 6
+   },
+   "W_network": {
+    "err": 8.498487937940501e-15,
+    "solved": true,
+    "wall": 0.09511285999997199
+   },
+   "one_neuron": {
+    "err": 1.6320288052912566e-15,
+    "solved": true,
+    "wall": 0.478167981000297
+   },
+   "grad_network": {
+    "err": 2.6985026445531843e-12,
+    "solved": true,
+    "wall": 4.551093387000037
+   }
+  },
+  {
+   "family": "random real",
+   "N": 5,
+   "seed": 1043,
+   "kappa_max": 2.38874175301253,
+   "numpy": {
+    "err": 1.0709052492141308e-15,
+    "solved": true,
+    "wall": 0.0001217489999874033,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.00044766000002027795,
+    "its": 9
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.00046471699999983684,
+    "its": 8
+   },
+   "W_network": {
+    "err": 4.462341400056732e-15,
+    "solved": true,
+    "wall": 0.0797943050001777
+   },
+   "one_neuron": {
+    "err": 1.2493894574164846e-15,
+    "solved": true,
+    "wall": 0.4738208640001176
+   },
+   "grad_network": {
+    "err": 2.4238831464895927e-12,
+    "solved": true,
+    "wall": 0.5768368979997831
+   }
+  },
+  {
+   "family": "random real",
+   "N": 10,
+   "seed": 1044,
+   "kappa_max": 2.0580996872466852,
+   "numpy": {
+    "err": 2.369235662852563e-15,
+    "solved": true,
+    "wall": 0.00015963800001372874,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.9579872312090286e-16,
+    "solved": true,
+    "wall": 0.0014295809999964604,
+    "its": 29
+   },
+   "aberth": {
+    "err": 1.9579872312090286e-16,
+    "solved": true,
+    "wall": 0.0006867759999806822,
+    "its": 9
+   },
+   "W_network": {
+    "err": 2.0532537622500894e-14,
+    "solved": true,
+    "wall": 0.14027072499993665
+   },
+   "one_neuron": {
+    "err": 2.500849262985015e-15,
+    "solved": true,
+    "wall": 1.23049846899994
+   },
+   "grad_network": {
+    "err": 1.0279821049829627e-08,
+    "solved": true,
+    "wall": 120.00694826800009
+   }
+  },
+  {
+   "family": "random real",
+   "N": 10,
+   "seed": 1045,
+   "kappa_max": 1.2322451261251133,
+   "numpy": {
+    "err": 2.4199454210427746e-15,
+    "solved": true,
+    "wall": 0.0001661999999953423,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.1978781151332936e-16,
+    "solved": true,
+    "wall": 0.0006693889999951352,
+    "its": 12
+   },
+   "aberth": {
+    "err": 5.551115123125783e-17,
+    "solved": true,
+    "wall": 0.0005824630000006437,
+    "its": 8
+   },
+   "W_network": {
+    "err": 1.0149002118653961e-14,
+    "solved": true,
+    "wall": 0.05337942699998166
+   },
+   "one_neuron": {
+    "err": 2.2593549479886917e-15,
+    "solved": true,
+    "wall": 0.6442079030002787
+   },
+   "grad_network": {
+    "err": 6.949751154622471e-13,
+    "solved": true,
+    "wall": 3.021530279000217
+   }
+  },
+  {
+   "family": "random real",
+   "N": 10,
+   "seed": 1046,
+   "kappa_max": 2.6659410505599275,
+   "numpy": {
+    "err": 2.420517917963527e-15,
+    "solved": true,
+    "wall": 0.0001981009999951766,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0008184050000181742,
+    "its": 16
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.00052031999999258,
+    "its": 7
+   },
+   "W_network": {
+    "err": 1.324950867329709e-14,
+    "solved": true,
+    "wall": 0.21605838499999663
+   },
+   "one_neuron": {
+    "err": 2.554981571370028e-15,
+    "solved": true,
+    "wall": 0.7768432200000461
+   },
+   "grad_network": {
+    "err": 3.1394803233009606e-12,
+    "solved": true,
+    "wall": 9.73853549299929
+   }
+  },
+  {
+   "family": "random real",
+   "N": 10,
+   "seed": 1047,
+   "kappa_max": 1.705918310187207,
+   "numpy": {
+    "err": 3.4461330097591837e-15,
+    "solved": true,
+    "wall": 0.00019909499999926084,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0008113140000034491,
+    "its": 15
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0007525059999977657,
+    "its": 10
+   },
+   "W_network": {
+    "err": 1.0308850615550966e-14,
+    "solved": true,
+    "wall": 0.07914142699974036
+   },
+   "one_neuron": {
+    "err": 3.534723795673895e-15,
+    "solved": true,
+    "wall": 0.9264280880006481
+   },
+   "grad_network": {
+    "err": 4.6082634436223276e-12,
+    "solved": true,
+    "wall": 6.278997530999732
+   }
+  },
+  {
+   "family": "random real",
+   "N": 10,
+   "seed": 1048,
+   "kappa_max": 2.3466055988901466,
+   "numpy": {
+    "err": 2.2277208287998172e-15,
+    "solved": true,
+    "wall": 0.00017850200001134908,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 9.731025338410125e-17,
+    "solved": true,
+    "wall": 0.0005502319999948213,
+    "its": 10
+   },
+   "aberth": {
+    "err": 9.731025338410125e-17,
+    "solved": true,
+    "wall": 0.000519679000007045,
+    "its": 7
+   },
+   "W_network": {
+    "err": 8.41894509350057e-15,
+    "solved": true,
+    "wall": 0.05367426800012254
+   },
+   "one_neuron": {
+    "err": 2.3666644987557274e-15,
+    "solved": true,
+    "wall": 0.6976687339993077
+   },
+   "grad_network": {
+    "err": 1.9940959412981967e-12,
+    "solved": true,
+    "wall": 16.72358361700026
+   }
+  },
+  {
+   "family": "random real",
+   "N": 10,
+   "seed": 1049,
+   "kappa_max": 2.075905826467173,
+   "numpy": {
+    "err": 2.0001702276026145e-15,
+    "solved": true,
+    "wall": 0.00016531200000713397,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.0847446079727021e-16,
+    "solved": true,
+    "wall": 0.0007557230000259096,
+    "its": 14
+   },
+   "aberth": {
+    "err": 1.5340605363060815e-16,
+    "solved": true,
+    "wall": 0.000756436000017402,
+    "its": 10
+   },
+   "W_network": {
+    "err": 1.53331024282932e-14,
+    "solved": true,
+    "wall": 0.1470758840000599
+   },
+   "one_neuron": {
+    "err": 1.8944250148274166e-15,
+    "solved": true,
+    "wall": 0.6162605469999107
+   },
+   "grad_network": {
+    "err": 2.8859556027033254e-12,
+    "solved": true,
+    "wall": 3.327270107000004
+   }
+  },
+  {
+   "family": "random real",
+   "N": 15,
+   "seed": 1050,
+   "kappa_max": 2.5991012360052395,
+   "numpy": {
+    "err": 1.6392246515987586e-15,
+    "solved": true,
+    "wall": 0.0002597069999978885,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1056577168148676e-16,
+    "solved": true,
+    "wall": 0.0008482280000237097,
+    "its": 13
+   },
+   "aberth": {
+    "err": 1.1056577168148676e-16,
+    "solved": true,
+    "wall": 0.0006679050000002462,
+    "its": 7
+   },
+   "W_network": {
+    "err": 9.339245971780009e-15,
+    "solved": true,
+    "wall": 0.08018701800028794
+   },
+   "one_neuron": {
+    "err": 1.6392246515987586e-15,
+    "solved": true,
+    "wall": 1.2035626229999252
+   },
+   "grad_network": {
+    "err": 2.5650321402621468e-12,
+    "solved": true,
+    "wall": 34.25723705699966
+   }
+  },
+  {
+   "family": "random real",
+   "N": 15,
+   "seed": 1051,
+   "kappa_max": 1.8738444822137794,
+   "numpy": {
+    "err": 2.5808581349355984e-15,
+    "solved": true,
+    "wall": 0.00025923799998395225,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1443916996305594e-16,
+    "solved": true,
+    "wall": 0.0018029149999847505,
+    "its": 30
+   },
+   "aberth": {
+    "err": 1.1443916996305594e-16,
+    "solved": true,
+    "wall": 0.0007552339999961077,
+    "its": 8
+   },
+   "W_network": {
+    "err": 2.2303005877353194e-14,
+    "solved": true,
+    "wall": 0.17708025899992208
+   },
+   "one_neuron": {
+    "err": 2.5808581349355984e-15,
+    "solved": true,
+    "wall": 1.102040696999211
+   },
+   "grad_network": {
+    "err": 1.795818677323096e-12,
+    "solved": true,
+    "wall": 1.941844719999608
+   }
+  },
+  {
+   "family": "random real",
+   "N": 15,
+   "seed": 1052,
+   "kappa_max": 2.0272379567171948,
+   "numpy": {
+    "err": 2.1118877769919476e-15,
+    "solved": true,
+    "wall": 0.000291953999976613,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 4.246770368516693e-17,
+    "solved": true,
+    "wall": 0.0008002490000080797,
+    "its": 13
+   },
+   "aberth": {
+    "err": 1.1443916996305594e-16,
+    "solved": true,
+    "wall": 0.0008385339999961161,
+    "its": 9
+   },
+   "W_network": {
+    "err": 1.5347981265700018e-14,
+    "solved": true,
+    "wall": 0.08671084299976428
+   },
+   "one_neuron": {
+    "err": 2.276284763627878e-15,
+    "solved": true,
+    "wall": 0.7468066020001061
+   },
+   "grad_network": {
+    "err": 5.181897463031354e-12,
+    "solved": true,
+    "wall": 1.3282475899995916
+   }
+  },
+  {
+   "family": "random real",
+   "N": 15,
+   "seed": 1053,
+   "kappa_max": 1.6845748904293827,
+   "numpy": {
+    "err": 2.8868126279322457e-15,
+    "solved": true,
+    "wall": 0.00026356200001487196,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.9599853828284133e-16,
+    "solved": true,
+    "wall": 0.0009915900000123656,
+    "its": 16
+   },
+   "aberth": {
+    "err": 1.9599853828284133e-16,
+    "solved": true,
+    "wall": 0.0007456079999883514,
+    "its": 8
+   },
+   "W_network": {
+    "err": 1.8346089148547127e-14,
+    "solved": true,
+    "wall": 0.12327879200029201
+   },
+   "one_neuron": {
+    "err": 2.9593771818666817e-15,
+    "solved": true,
+    "wall": 0.5137833310000133
+   },
+   "grad_network": {
+    "err": 2.105511310257133e-12,
+    "solved": true,
+    "wall": 6.322399284999847
+   }
+  },
+  {
+   "family": "random real",
+   "N": 15,
+   "seed": 1054,
+   "kappa_max": 2.4874065647934915,
+   "numpy": {
+    "err": 5.3847747820438e-15,
+    "solved": true,
+    "wall": 0.00026882999998179,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.302037732139801e-17,
+    "solved": true,
+    "wall": 0.0019305529999940063,
+    "its": 32
+   },
+   "aberth": {
+    "err": 1.302037732139801e-17,
+    "solved": true,
+    "wall": 0.0007868659999985539,
+    "its": 8
+   },
+   "W_network": {
+    "err": 2.3663152021745753e-14,
+    "solved": true,
+    "wall": 0.11410750000004555
+   },
+   "one_neuron": {
+    "err": 5.384774782043828e-15,
+    "solved": true,
+    "wall": 0.45561426099993696
+   },
+   "grad_network": {
+    "err": 2.2201674375908508e-08,
+    "solved": true,
+    "wall": 87.71726642200065
+   }
+  },
+  {
+   "family": "random real",
+   "N": 15,
+   "seed": 1055,
+   "kappa_max": 1.2855343906574312,
+   "numpy": {
+    "err": 1.8745346597492657e-15,
+    "solved": true,
+    "wall": 0.0002654029999860086,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1188630228279524e-16,
+    "solved": true,
+    "wall": 0.0015951180000115528,
+    "its": 26
+   },
+   "aberth": {
+    "err": 1.1295700899707568e-16,
+    "solved": true,
+    "wall": 0.000666270000010627,
+    "its": 7
+   },
+   "W_network": {
+    "err": 7.905389591787519e-15,
+    "solved": true,
+    "wall": 0.07395279100001062
+   },
+   "one_neuron": {
+    "err": 2.0022799628621663e-15,
+    "solved": true,
+    "wall": 0.522163045000525
+   },
+   "grad_network": {
+    "err": 1.7125187528165885e-12,
+    "solved": true,
+    "wall": 3.128885118000653
+   }
+  },
+  {
+   "family": "random real",
+   "N": 20,
+   "seed": 1056,
+   "kappa_max": 1.9437591071528102,
+   "numpy": {
+    "err": 3.4732440046038385e-15,
+    "solved": true,
+    "wall": 0.0004160580000132086,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.2412670766236366e-16,
+    "solved": true,
+    "wall": 0.0012903330000142432,
+    "its": 18
+   },
+   "aberth": {
+    "err": 1.2412670766236366e-16,
+    "solved": true,
+    "wall": 0.0009199650000084603,
+    "its": 8
+   },
+   "W_network": {
+    "err": 3.533667559486568e-14,
+    "solved": true,
+    "wall": 0.15446451900015745
+   },
+   "one_neuron": {
+    "err": 3.4732440046038274e-15,
+    "solved": true,
+    "wall": 0.728988794999168
+   },
+   "grad_network": {
+    "err": 1.7266446114573104e-12,
+    "solved": true,
+    "wall": 12.856375932000446
+   }
+  },
+  {
+   "family": "random real",
+   "N": 20,
+   "seed": 1057,
+   "kappa_max": 1.8306927790542635,
+   "numpy": {
+    "err": 2.140222969226368e-15,
+    "solved": true,
+    "wall": 0.00041523399997345223,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.1401811692211062e-16,
+    "solved": true,
+    "wall": 0.003274519000001419,
+    "its": 52
+   },
+   "aberth": {
+    "err": 2.1401811692211062e-16,
+    "solved": true,
+    "wall": 0.0010774840000067343,
+    "its": 10
+   },
+   "W_network": {
+    "err": 2.375601474415684e-14,
+    "solved": true,
+    "wall": 0.17381747099989298
+   },
+   "one_neuron": {
+    "err": 2.1402229692325044e-15,
+    "solved": true,
+    "wall": 0.671848169000441
+   },
+   "grad_network": {
+    "err": 1.697150523671275e-12,
+    "solved": true,
+    "wall": 5.723886435000168
+   }
+  },
+  {
+   "family": "random real",
+   "N": 20,
+   "seed": 1058,
+   "kappa_max": 1.7053682588778876,
+   "numpy": {
+    "err": 3.882505109701382e-15,
+    "solved": true,
+    "wall": 0.0003502010000033806,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 5.551115123125783e-17,
+    "solved": true,
+    "wall": 0.001521090000011327,
+    "its": 21
+   },
+   "aberth": {
+    "err": 2.7755575615628914e-17,
+    "solved": true,
+    "wall": 0.0007676220000121248,
+    "its": 7
+   },
+   "W_network": {
+    "err": 3.4958290016770913e-14,
+    "solved": true,
+    "wall": 0.1648834969996642
+   },
+   "one_neuron": {
+    "err": 3.7284785083941715e-15,
+    "solved": true,
+    "wall": 0.7658898899999258
+   },
+   "grad_network": {
+    "err": 2.6717828934155682e-12,
+    "solved": true,
+    "wall": 19.050925329000165
+   }
+  },
+  {
+   "family": "random real",
+   "N": 20,
+   "seed": 1059,
+   "kappa_max": 2.2169665673529884,
+   "numpy": {
+    "err": 2.222966066924687e-15,
+    "solved": true,
+    "wall": 0.0003595889999985502,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.672443737882938e-16,
+    "solved": true,
+    "wall": 0.001552763999995932,
+    "its": 23
+   },
+   "aberth": {
+    "err": 1.672443737882938e-16,
+    "solved": true,
+    "wall": 0.0010805320000031315,
+    "its": 10
+   },
+   "W_network": {
+    "err": 9.01596330650873e-15,
+    "solved": true,
+    "wall": 0.1713238550000824
+   },
+   "one_neuron": {
+    "err": 2.2239560899848853e-15,
+    "solved": true,
+    "wall": 1.333858570999837
+   },
+   "grad_network": {
+    "err": 2.7244148128580465e-12,
+    "solved": true,
+    "wall": 19.707731559000422
+   }
+  },
+  {
+   "family": "random real",
+   "N": 20,
+   "seed": 1060,
+   "kappa_max": 1.6468031121817217,
+   "numpy": {
+    "err": 1.9006211538712823e-15,
+    "solved": true,
+    "wall": 0.0003584190000083254,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.3052105789229585e-16,
+    "solved": true,
+    "wall": 0.0010903359999758777,
+    "its": 15
+   },
+   "aberth": {
+    "err": 1.3052105789229585e-16,
+    "solved": true,
+    "wall": 0.0010023789999991095,
+    "its": 9
+   },
+   "W_network": {
+    "err": 1.2925698665195073e-14,
+    "solved": true,
+    "wall": 0.10223897400010173
+   },
+   "one_neuron": {
+    "err": 1.9423369015333654e-15,
+    "solved": true,
+    "wall": 0.942079778000334
+   },
+   "grad_network": {
+    "err": 2.3264787270411187e-12,
+    "solved": true,
+    "wall": 7.61468840499947
+   }
+  },
+  {
+   "family": "random real",
+   "N": 20,
+   "seed": 1061,
+   "kappa_max": 1.0881077473439866,
+   "numpy": {
+    "err": 2.1897020778056683e-15,
+    "solved": true,
+    "wall": 0.00041113199998221717,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.825138743626535e-16,
+    "solved": true,
+    "wall": 0.0006360090000043783,
+    "its": 14
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0008140570000136904,
+    "its": 9
+   },
+   "W_network": {
+    "err": 6.061909215660398e-15,
+    "solved": true,
+    "wall": 0.12718570500010173
+   },
+   "one_neuron": {
+    "err": 2.1355566272775288e-15,
+    "solved": true,
+    "wall": 0.9012761329995556
+   },
+   "grad_network": {
+    "err": 2.2625762047209714e-12,
+    "solved": true,
+    "wall": 4.862927303999641
+   }
+  },
+  {
+   "family": "random real",
+   "N": 30,
+   "seed": 1062,
+   "kappa_max": 1.4943055235787945,
+   "numpy": {
+    "err": 3.2658325222071184e-15,
+    "solved": true,
+    "wall": 0.0006873460000065279,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.0968178925775492e-16,
+    "solved": true,
+    "wall": 0.004186884999995755,
+    "its": 46
+   },
+   "aberth": {
+    "err": 1.516232983489621e-16,
+    "solved": true,
+    "wall": 0.0016199430000085613,
+    "its": 10
+   },
+   "W_network": {
+    "err": 3.84501048195734e-14,
+    "solved": true,
+    "wall": 0.16839940499994555
+   },
+   "one_neuron": {
+    "err": 3.1687552571317297e-15,
+    "solved": true,
+    "wall": 1.838441390999833
+   },
+   "grad_network": {
+    "err": 3.4663199714186562e-12,
+    "solved": true,
+    "wall": 22.977040124999803
+   }
+  },
+  {
+   "family": "random real",
+   "N": 30,
+   "seed": 1063,
+   "kappa_max": 1.6986295671813476,
+   "numpy": {
+    "err": 4.6089433544985224e-15,
+    "solved": true,
+    "wall": 0.0006390780000060658,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1188630228279524e-16,
+    "solved": true,
+    "wall": 0.0009493830000053549,
+    "its": 17
+   },
+   "aberth": {
+    "err": 1.1188630228279524e-16,
+    "solved": true,
+    "wall": 0.0007664230000159478,
+    "its": 8
+   },
+   "W_network": {
+    "err": 3.144110784754086e-14,
+    "solved": true,
+    "wall": 0.19793265199996313
+   },
+   "one_neuron": {
+    "err": 4.617872383687863e-15,
+    "solved": true,
+    "wall": 1.7564983409993147
+   },
+   "grad_network": {
+    "err": 3.099909426532841e-12,
+    "solved": true,
+    "wall": 18.579099814000074
+   }
+  },
+  {
+   "family": "random real",
+   "N": 30,
+   "seed": 1064,
+   "kappa_max": 2.0605931895068625,
+   "numpy": {
+    "err": 4.941025432499542e-15,
+    "solved": true,
+    "wall": 0.0005023820000076284,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1443916996305594e-16,
+    "solved": true,
+    "wall": 0.0038459780000152932,
+    "its": 54
+   },
+   "aberth": {
+    "err": 1.3415647000176866e-16,
+    "solved": true,
+    "wall": 0.0012561179999863725,
+    "its": 9
+   },
+   "W_network": {
+    "err": 5.557425993416519e-14,
+    "solved": true,
+    "wall": 0.565924141999858
+   },
+   "one_neuron": {
+    "err": 4.871705577195076e-15,
+    "solved": true,
+    "wall": 1.4406785210003363
+   },
+   "grad_network": {
+    "err": 4.815870000882721e-08,
+    "solved": true,
+    "wall": 120.00203011200028
+   }
+  },
+  {
+   "family": "random real",
+   "N": 30,
+   "seed": 1065,
+   "kappa_max": 1.417158257411418,
+   "numpy": {
+    "err": 6.41314592895342e-15,
+    "solved": true,
+    "wall": 0.0005517769999983102,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0022185239999998885,
+    "its": 25
+   },
+   "aberth": {
+    "err": 2.070788397806866e-16,
+    "solved": true,
+    "wall": 0.0007922850000170456,
+    "its": 8
+   },
+   "W_network": {
+    "err": 5.678038276102148e-14,
+    "solved": true,
+    "wall": 0.29337274099998467
+   },
+   "one_neuron": {
+    "err": 6.413145928951537e-15,
+    "solved": true,
+    "wall": 1.3721000270006698
+   },
+   "grad_network": {
+    "err": 1.4633238176743843e-08,
+    "solved": true,
+    "wall": 120.0204258520007
+   }
+  },
+  {
+   "family": "random real",
+   "N": 50,
+   "seed": 1066,
+   "kappa_max": 4.453549955078193,
+   "numpy": {
+    "err": 4.391700633405423e-15,
+    "solved": true,
+    "wall": 0.001926703000009411,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.003299449000024879,
+    "its": 26
+   },
+   "aberth": {
+    "err": 1.7763588730423762e-16,
+    "solved": true,
+    "wall": 0.002112819999979365,
+    "its": 9
+   },
+   "W_network": {
+    "err": 1.432144196216623e-13,
+    "solved": true,
+    "wall": 0.5698763670002336
+   },
+   "one_neuron": {
+    "err": 4.391700633405441e-15,
+    "solved": true,
+    "wall": 3.2904247770002257
+   },
+   "grad_network": {
+    "err": 1.009526851068483e-08,
+    "solved": true,
+    "wall": 120.02466590499989
+   }
+  },
+  {
+   "family": "random real",
+   "N": 50,
+   "seed": 1067,
+   "kappa_max": 1.0491923489022583,
+   "numpy": {
+    "err": 7.260980860105099e-15,
+    "solved": true,
+    "wall": 0.0016379470000060792,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.002798377000004848,
+    "its": 20
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0022338530000070023,
+    "its": 9
+   },
+   "W_network": {
+    "err": 5.223890620824696e-14,
+    "solved": true,
+    "wall": 0.2666610450000917
+   },
+   "one_neuron": {
+    "err": 7.260980860105045e-15,
+    "solved": true,
+    "wall": 4.145186077999824
+   },
+   "grad_network": {
+    "err": 1.3908992414285004e-07,
+    "solved": true,
+    "wall": 120.00625528
+   }
+  },
+  {
+   "family": "random real",
+   "N": 50,
+   "seed": 1068,
+   "kappa_max": 0.9234928221183053,
+   "numpy": {
+    "err": 3.878379197527811e-15,
+    "solved": true,
+    "wall": 0.0014574980000077176,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0022637929999973494,
+    "its": 16
+   },
+   "aberth": {
+    "err": 2.0567007026376808e-16,
+    "solved": true,
+    "wall": 0.0024309759999994185,
+    "its": 10
+   },
+   "W_network": {
+    "err": 2.3922154491689544e-14,
+    "solved": true,
+    "wall": 0.2715884420003931
+   },
+   "one_neuron": {
+    "err": 3.889717669917671e-15,
+    "solved": true,
+    "wall": 3.1002933569998277
+   },
+   "grad_network": {
+    "err": 2.3712215060525175e-07,
+    "solved": true,
+    "wall": 120.22249015099987
+   }
+  },
+  {
+   "family": "random real",
+   "N": 50,
+   "seed": 1069,
+   "kappa_max": 1.5704863370750337,
+   "numpy": {
+    "err": 3.8479279375332735e-15,
+    "solved": true,
+    "wall": 0.0034126869999795417,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.136990428349513e-16,
+    "solved": true,
+    "wall": 0.0028159359999904154,
+    "its": 21
+   },
+   "aberth": {
+    "err": 2.136990428349513e-16,
+    "solved": true,
+    "wall": 0.0026202489999889167,
+    "its": 14
+   },
+   "W_network": {
+    "err": 2.860219440845433e-14,
+    "solved": true,
+    "wall": 0.23214086900043185
+   },
+   "one_neuron": {
+    "err": 3.947541559759188e-15,
+    "solved": true,
+    "wall": 3.1474084850005966
+   },
+   "grad_network": {
+    "err": 7.657190497011803e-08,
+    "solved": true,
+    "wall": 120.18081287699988
+   }
+  },
+  {
+   "family": "random real",
+   "N": 75,
+   "seed": 1070,
+   "kappa_max": 1.7992840850888305,
+   "numpy": {
+    "err": 6.0433418952438146e-15,
+    "solved": true,
+    "wall": 0.004410183999993933,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.01310763300000417,
+    "its": 59
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.004851299999984349,
+    "its": 11
+   },
+   "W_network": {
+    "err": 7.02609945113245e-14,
+    "solved": true,
+    "wall": 0.6174732580002456
+   },
+   "one_neuron": {
+    "err": 5.84906274510157e-15,
+    "solved": true,
+    "wall": 7.487741733999428
+   },
+   "grad_network": {
+    "err": 0.8267698496618553,
+    "solved": false,
+    "wall": 120.15852007000012
+   }
+  },
+  {
+   "family": "random real",
+   "N": 75,
+   "seed": 1071,
+   "kappa_max": 1.3491307992832358,
+   "numpy": {
+    "err": 5.542311669841502e-15,
+    "solved": true,
+    "wall": 0.004479876999994303,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1123893155135927e-16,
+    "solved": true,
+    "wall": 0.0047111049999841725,
+    "its": 20
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.0037737899999967794,
+    "its": 9
+   },
+   "W_network": {
+    "err": 5.3678322935188315e-14,
+    "solved": true,
+    "wall": 0.7374839539997993
+   },
+   "one_neuron": {
+    "err": 5.352118232742627e-15,
+    "solved": true,
+    "wall": 10.934994797999934
+   },
+   "grad_network": {
+    "err": 0.9408149967822065,
+    "solved": false,
+    "wall": 121.05471669500002
+   }
+  },
+  {
+   "family": "random real",
+   "N": 75,
+   "seed": 1072,
+   "kappa_max": 3.0217798152809996,
+   "numpy": {
+    "err": 5.219229170424792e-15,
+    "solved": true,
+    "wall": 0.004904788999994025,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.1332613946911075e-16,
+    "solved": true,
+    "wall": 0.014321189999975559,
+    "its": 62
+   },
+   "aberth": {
+    "err": 2.1332613946911075e-16,
+    "solved": true,
+    "wall": 0.005900518999993665,
+    "its": 14
+   },
+   "W_network": {
+    "err": 2.1284037714997423e-13,
+    "solved": true,
+    "wall": 5.244397643999946
+   },
+   "one_neuron": {
+    "err": 5.219229170424792e-15,
+    "solved": true,
+    "wall": 32.54124530900026
+   },
+   "grad_network": {
+    "err": 0.9746161645387779,
+    "solved": false,
+    "wall": 120.55267377500059
+   }
+  },
+  {
+   "family": "random real",
+   "N": 100,
+   "seed": 1073,
+   "kappa_max": 1.7208142288153165,
+   "numpy": {
+    "err": 7.791361360319882e-15,
+    "solved": true,
+    "wall": 0.01233737399999768,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.4308932716590735e-16,
+    "solved": true,
+    "wall": 0.010419936000005237,
+    "its": 52
+   },
+   "aberth": {
+    "err": 1.4308932716590735e-16,
+    "solved": true,
+    "wall": 0.0044274570000197855,
+    "its": 13
+   },
+   "W_network": {
+    "err": 1.6142002526001113e-13,
+    "solved": true,
+    "wall": 0.8039433320000171
+   },
+   "one_neuron": {
+    "err": 7.731808680624462e-15,
+    "solved": true,
+    "wall": 46.959960831999524
+   },
+   "grad_network": {
+    "err": 0.9946580578752542,
+    "solved": false,
+    "wall": 122.07541785000012
+   }
+  },
+  {
+   "family": "random real",
+   "N": 100,
+   "seed": 1074,
+   "kappa_max": 2.2763935144202594,
+   "numpy": {
+    "err": 7.257326737521649e-15,
+    "solved": true,
+    "wall": 0.015324695000003885,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.009034147000022585,
+    "its": 30
+   },
+   "aberth": {
+    "err": 1.1102230246251565e-16,
+    "solved": true,
+    "wall": 0.006391917000001968,
+    "its": 12
+   },
+   "W_network": {
+    "err": 9.375513364096946e-14,
+    "solved": true,
+    "wall": 0.7749797099995703
+   },
+   "one_neuron": {
+    "err": 7.257326737521649e-15,
+    "solved": true,
+    "wall": 49.528833816999395
+   },
+   "grad_network": {
+    "err": 0.9367997537932283,
+    "solved": false,
+    "wall": 121.39503301999957
+   }
+  },
+  {
+   "family": "random real",
+   "N": 100,
+   "seed": 1075,
+   "kappa_max": 2.5994080324675886,
+   "numpy": {
+    "err": 5.961061873984947e-15,
+    "solved": true,
+    "wall": 0.01358542899998838,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.236848850218463e-16,
+    "solved": true,
+    "wall": 0.012935716000015418,
+    "its": 41
+   },
+   "aberth": {
+    "err": 1.1188630228279524e-16,
+    "solved": true,
+    "wall": 0.008390410999993492,
+    "its": 15
+   },
+   "W_network": {
+    "err": 4.1158838241786996e-13,
+    "solved": true,
+    "wall": 6.328288093999618
+   },
+   "one_neuron": {
+    "err": Infinity,
+    "solved": false,
+    "wall": 60.95945927899993
+   },
+   "grad_network": {
+    "err": 1.1395240028306157,
+    "solved": false,
+    "wall": 120.81445811400044
+   }
+  },
+  {
+   "family": "Wilkinson",
+   "N": 5,
+   "seed": 1076,
+   "kappa_max": 630.0,
+   "numpy": {
+    "err": 6.97268750351227e-14,
+    "solved": true,
+    "wall": 0.00014595900000813344,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 9.592326932761353e-15,
+    "solved": true,
+    "wall": 0.09992220500001281,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 9.414691248821327e-15,
+    "solved": true,
+    "wall": 0.0006892250000021249,
+    "its": 13
+   },
+   "W_network": {
+    "err": 5.371043048787571e-13,
+    "solved": true,
+    "wall": 0.07647931500014238
+   },
+   "one_neuron": {
+    "err": 4.736951571734001e-15,
+    "solved": true,
+    "wall": 1.538270951999948
+   },
+   "grad_network": {
+    "err": 4.23167123496539e-09,
+    "solved": true,
+    "wall": 22.221988657999646
+   }
+  },
+  {
+   "family": "Wilkinson",
+   "N": 5,
+   "seed": 1077,
+   "kappa_max": 630.0,
+   "numpy": {
+    "err": 6.97268750351227e-14,
+    "solved": true,
+    "wall": 0.00015724599998634403,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 9.592326932761353e-15,
+    "solved": true,
+    "wall": 0.10462498600000458,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 9.414691248821327e-15,
+    "solved": true,
+    "wall": 0.0007938159999980599,
+    "its": 13
+   },
+   "W_network": {
+    "err": 5.371043048787571e-13,
+    "solved": true,
+    "wall": 0.08833904599941889
+   },
+   "one_neuron": {
+    "err": 9.177843670234628e-15,
+    "solved": true,
+    "wall": 1.19959272899996
+   },
+   "grad_network": {
+    "err": 4.231668999172271e-09,
+    "solved": true,
+    "wall": 13.658465377000539
+   }
+  },
+  {
+   "family": "Wilkinson",
+   "N": 10,
+   "seed": 1078,
+   "kappa_max": 2333760.0,
+   "numpy": {
+    "err": 5.6346764855440415e-11,
+    "solved": true,
+    "wall": 0.00017459299999700306,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.1534241056997418e-11,
+    "solved": true,
+    "wall": 0.0916194639999901,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 5.182191184108628e-11,
+    "solved": true,
+    "wall": 0.142111658999994,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 7.424083570128914e-11,
+    "solved": true,
+    "wall": 1.0251915740000186
+   },
+   "one_neuron": {
+    "err": 2.5276868027434263e-11,
+    "solved": true,
+    "wall": 3.3710881010001685
+   },
+   "grad_network": {
+    "err": 5.365448259832385,
+    "solved": false,
+    "wall": 120.03580229699946
+   }
+  },
+  {
+   "family": "Wilkinson",
+   "N": 10,
+   "seed": 1079,
+   "kappa_max": 2333760.0,
+   "numpy": {
+    "err": 5.6346764855440415e-11,
+    "solved": true,
+    "wall": 0.00022600800002692267,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.1534241056997418e-11,
+    "solved": true,
+    "wall": 0.13700574000000643,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 5.182191184108628e-11,
+    "solved": true,
+    "wall": 0.2030485219999889,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 7.424083570128914e-11,
+    "solved": true,
+    "wall": 0.9814976210000168
+   },
+   "one_neuron": {
+    "err": 3.9932677751624164e-11,
+    "solved": true,
+    "wall": 2.120981172000029
+   },
+   "grad_network": {
+    "err": 3.8197825872560642,
+    "solved": false,
+    "wall": 120.01350501800061
+   }
+  },
+  {
+   "family": "Wilkinson",
+   "N": 15,
+   "seed": 1080,
+   "kappa_max": 10546208400.0,
+   "numpy": {
+    "err": 6.324492263236449e-07,
+    "solved": true,
+    "wall": 0.00021224700000743724,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.843475770801392e-07,
+    "solved": true,
+    "wall": 0.2035158939999917,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.3156388038263836e-07,
+    "solved": true,
+    "wall": 0.29242308900001035,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 0.1118095386777986,
+    "solved": false,
+    "wall": 15.854312696999841
+   },
+   "one_neuron": {
+    "err": 1.2573114994815737e-07,
+    "solved": true,
+    "wall": 15.47710506600015
+   },
+   "grad_network": {
+    "err": 16.85573477151413,
+    "solved": false,
+    "wall": 120.01496547999977
+   }
+  },
+  {
+   "family": "Wilkinson",
+   "N": 15,
+   "seed": 1081,
+   "kappa_max": 10546208400.0,
+   "numpy": {
+    "err": 6.324492263236449e-07,
+    "solved": true,
+    "wall": 0.00026109699999210534,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.843475770801392e-07,
+    "solved": true,
+    "wall": 0.24771696799999177,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.3156388038263836e-07,
+    "solved": true,
+    "wall": 0.34161865999999463,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 0.1118095386777986,
+    "solved": false,
+    "wall": 15.967058365000412
+   },
+   "one_neuron": {
+    "err": 8.589052650683644e-08,
+    "solved": true,
+    "wall": 4.135817229000168
+   },
+   "grad_network": {
+    "err": 24.238194251284217,
+    "solved": false,
+    "wall": 120.02628178600025
+   }
+  },
+  {
+   "family": "Wilkinson",
+   "N": 20,
+   "seed": 1082,
+   "kappa_max": 54011715301898.27,
+   "numpy": {
+    "err": 0.00141375706618012,
+    "solved": true,
+    "wall": 0.0003859619999957431,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 0.0009102879851027471,
+    "solved": true,
+    "wall": 0.34982082099998024,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 0.001061256611664992,
+    "solved": true,
+    "wall": 0.5221211230000051,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 0.4176063198619861,
+    "solved": false,
+    "wall": 18.60985288000029
+   },
+   "one_neuron": {
+    "err": Infinity,
+    "solved": false,
+    "wall": 62.7117646960005
+   },
+   "grad_network": {
+    "err": 4.63008904599298,
+    "solved": false,
+    "wall": 120.04550915699929
+   }
+  },
+  {
+   "family": "Wilkinson",
+   "N": 20,
+   "seed": 1083,
+   "kappa_max": 54011715301898.27,
+   "numpy": {
+    "err": 0.00141375706618012,
+    "solved": true,
+    "wall": 0.0003683010000088416,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 0.0009102879851027471,
+    "solved": true,
+    "wall": 0.35106572699999106,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 0.001061256611664992,
+    "solved": true,
+    "wall": 0.6500719759999924,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 0.4176063198619861,
+    "solved": false,
+    "wall": 17.4748563739995
+   },
+   "one_neuron": {
+    "err": Infinity,
+    "solved": false,
+    "wall": 62.11579798399998
+   },
+   "grad_network": {
+    "err": 46.335732162941895,
+    "solved": false,
+    "wall": 120.02706596200005
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 5,
+   "seed": 1084,
+   "kappa_max": 1979262.321032846,
+   "numpy": {
+    "err": 1.8401440478853047e-10,
+    "solved": true,
+    "wall": 0.00013464900001736169,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 6.718670626263463e-11,
+    "solved": true,
+    "wall": 0.007233881999979985,
+    "its": 197
+   },
+   "aberth": {
+    "err": 6.798184608269984e-11,
+    "solved": true,
+    "wall": 0.12146399299999189,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 5.7532525215836603e-11,
+    "solved": true,
+    "wall": 0.5570402659996034
+   },
+   "one_neuron": {
+    "err": 6.341749578719786e-11,
+    "solved": true,
+    "wall": 0.37967090899928735
+   },
+   "grad_network": {
+    "err": 0.0006950072392457898,
+    "solved": false,
+    "wall": 84.38337719699939
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 5,
+   "seed": 1085,
+   "kappa_max": 288106.0232435053,
+   "numpy": {
+    "err": 1.2729291330261566e-11,
+    "solved": true,
+    "wall": 0.00017649000000119486,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.1463427969616346e-11,
+    "solved": true,
+    "wall": 0.07464118499999017,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.0642328443004995e-11,
+    "solved": true,
+    "wall": 0.12492899700001203,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 1.0960229030164676e-11,
+    "solved": true,
+    "wall": 0.19179808999979286
+   },
+   "one_neuron": {
+    "err": 1.2245233657565552e-11,
+    "solved": true,
+    "wall": 0.3534862319993408
+   },
+   "grad_network": {
+    "err": 4.4156571226485986e-07,
+    "solved": true,
+    "wall": 45.53838741100026
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 5,
+   "seed": 1086,
+   "kappa_max": 9741875.730380623,
+   "numpy": {
+    "err": 4.2643944006344554e-10,
+    "solved": true,
+    "wall": 0.00017848699999944984,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.139009415993078e-10,
+    "solved": true,
+    "wall": 0.0692221639999957,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.2603233631524777e-10,
+    "solved": true,
+    "wall": 0.1053583059999994,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 1.0378613171057396e-10,
+    "solved": true,
+    "wall": 7.127230407999377
+   },
+   "one_neuron": {
+    "err": 1.8188273464421753e-10,
+    "solved": true,
+    "wall": 1.1025162969999656
+   },
+   "grad_network": {
+    "err": 0.0027532747725695396,
+    "solved": false,
+    "wall": 84.03535510500024
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 5,
+   "seed": 1087,
+   "kappa_max": 1301634.266751455,
+   "numpy": {
+    "err": 4.0665654307814507e-11,
+    "solved": true,
+    "wall": 0.00015745000001743392,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.8394133901732047e-11,
+    "solved": true,
+    "wall": 0.0911827520000088,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.1576470643369485e-11,
+    "solved": true,
+    "wall": 0.1389694620000057,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 1.1427791323725951e-11,
+    "solved": true,
+    "wall": 1.0676705789992411
+   },
+   "one_neuron": {
+    "err": 1.6673677975784387e-11,
+    "solved": true,
+    "wall": 0.3671909280001273
+   },
+   "grad_network": {
+    "err": 0.0003519263395545944,
+    "solved": false,
+    "wall": 85.06493270499959
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 5,
+   "seed": 1088,
+   "kappa_max": 1014726.8863332066,
+   "numpy": {
+    "err": 5.7894303418573354e-11,
+    "solved": true,
+    "wall": 0.0001455870000199866,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.4930729274903672e-11,
+    "solved": true,
+    "wall": 0.06563121100001013,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 2.3552186719091714e-11,
+    "solved": true,
+    "wall": 0.1274997480000195,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 2.115228814168403e-11,
+    "solved": true,
+    "wall": 0.2440868160001628
+   },
+   "one_neuron": {
+    "err": 2.144379944239704e-11,
+    "solved": true,
+    "wall": 0.2180767650006601
+   },
+   "grad_network": {
+    "err": 0.00026047841981912296,
+    "solved": false,
+    "wall": 91.69879766800022
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 5,
+   "seed": 1089,
+   "kappa_max": 492117.91877109546,
+   "numpy": {
+    "err": 2.4178815351959846e-11,
+    "solved": true,
+    "wall": 0.00014411099999733779,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.3388686029388856e-11,
+    "solved": true,
+    "wall": 0.06585926200000358,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.2927321134948889e-11,
+    "solved": true,
+    "wall": 0.10013840100000948,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 1.054579529124366e-11,
+    "solved": true,
+    "wall": 1.975847168000655
+   },
+   "one_neuron": {
+    "err": 9.310841623724932e-12,
+    "solved": true,
+    "wall": 0.37635544600016146
+   },
+   "grad_network": {
+    "err": 3.945503394798293e-05,
+    "solved": false,
+    "wall": 96.9333337980006
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 10,
+   "seed": 1090,
+   "kappa_max": 3558171.3804201013,
+   "numpy": {
+    "err": 2.0353317321522294e-10,
+    "solved": true,
+    "wall": 0.0002208129999985431,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 4.3298369325545893e-10,
+    "solved": true,
+    "wall": 0.12693019600001776,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 4.409135908397866e-10,
+    "solved": true,
+    "wall": 0.17119122799999786,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 1.4761200817225987e-08,
+    "solved": true,
+    "wall": 13.051707810999687
+   },
+   "one_neuron": {
+    "err": 4.211362001802283e-10,
+    "solved": true,
+    "wall": 0.8411596120004106
+   },
+   "grad_network": {
+    "err": 0.0036512222472525344,
+    "solved": false,
+    "wall": 109.51644416799991
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 10,
+   "seed": 1091,
+   "kappa_max": 110486.92906841374,
+   "numpy": {
+    "err": 1.0872967497752396e-11,
+    "solved": true,
+    "wall": 0.0002527860000043347,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.9506433037823772e-11,
+    "solved": true,
+    "wall": 0.1120355790000076,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.869205621061726e-11,
+    "solved": true,
+    "wall": 0.15073071500000879,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 1.7758667869533854e-11,
+    "solved": true,
+    "wall": 3.7684877589999815
+   },
+   "one_neuron": {
+    "err": 1.7774407349929476e-11,
+    "solved": true,
+    "wall": 0.8599564510004711
+   },
+   "grad_network": {
+    "err": 0.000236879386731312,
+    "solved": false,
+    "wall": 108.90125368200006
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 10,
+   "seed": 1092,
+   "kappa_max": 1313072.5504718185,
+   "numpy": {
+    "err": 2.5263313138349584e-10,
+    "solved": true,
+    "wall": 0.0002022449999969922,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.2460966256514675e-10,
+    "solved": true,
+    "wall": 0.10098653800000079,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.2097399804697754e-10,
+    "solved": true,
+    "wall": 0.14552658799999563,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 1.2171510777366473e-10,
+    "solved": true,
+    "wall": 38.33971141300026
+   },
+   "one_neuron": {
+    "err": 1.2293347917121112e-10,
+    "solved": true,
+    "wall": 0.7766710639998564
+   },
+   "grad_network": {
+    "err": 0.0026317660358175367,
+    "solved": false,
+    "wall": 103.81208843700006
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 10,
+   "seed": 1093,
+   "kappa_max": 2328979.7204263317,
+   "numpy": {
+    "err": 3.5938764008365176e-10,
+    "solved": true,
+    "wall": 0.00025097500000015316,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 8.948770373828763e-11,
+    "solved": true,
+    "wall": 0.12369764999999688,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 8.510966509173354e-11,
+    "solved": true,
+    "wall": 0.14846523100001718,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 7.824946810297711e-11,
+    "solved": true,
+    "wall": 50.1183460480006
+   },
+   "one_neuron": {
+    "err": 7.845953639513487e-11,
+    "solved": true,
+    "wall": 1.0416767070000787
+   },
+   "grad_network": {
+    "err": 0.0019093642130088748,
+    "solved": false,
+    "wall": 88.6463588280003
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 10,
+   "seed": 1094,
+   "kappa_max": 2149585.5561241624,
+   "numpy": {
+    "err": 1.9510309872855866e-10,
+    "solved": true,
+    "wall": 0.000172953999992842,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 7.209399321452564e-11,
+    "solved": true,
+    "wall": 0.09186791399997674,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 7.573057886264591e-11,
+    "solved": true,
+    "wall": 0.16506046500001048,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 6.832718163651572e-11,
+    "solved": true,
+    "wall": 8.596893440999338
+   },
+   "one_neuron": {
+    "err": 7.160886685123858e-11,
+    "solved": true,
+    "wall": 0.29781329999968875
+   },
+   "grad_network": {
+    "err": 0.0034138123142124655,
+    "solved": false,
+    "wall": 68.07491164099974
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 10,
+   "seed": 1095,
+   "kappa_max": 2457249.7895678068,
+   "numpy": {
+    "err": 3.0808814300170227e-10,
+    "solved": true,
+    "wall": 0.0001760799999885876,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 8.911535937647736e-11,
+    "solved": true,
+    "wall": 0.11422609199999556,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 8.363586122069338e-11,
+    "solved": true,
+    "wall": 0.1609256280000011,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 6.953145670341911e-09,
+    "solved": true,
+    "wall": 13.48629961900042
+   },
+   "one_neuron": {
+    "err": 7.848950911738816e-11,
+    "solved": true,
+    "wall": 0.23657662299956428
+   },
+   "grad_network": {
+    "err": 0.004740261595256677,
+    "solved": false,
+    "wall": 69.94833347000076
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 15,
+   "seed": 1096,
+   "kappa_max": 179734.60508883157,
+   "numpy": {
+    "err": 1.252790686774162e-10,
+    "solved": true,
+    "wall": 0.00023874600000795,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.2920984807227783e-10,
+    "solved": true,
+    "wall": 0.1052977989999988,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.2940167468526722e-10,
+    "solved": true,
+    "wall": 0.16942013999999972,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 1.271837923866369e-08,
+    "solved": true,
+    "wall": 12.468177857000228
+   },
+   "one_neuron": {
+    "err": 1.2793035526857422e-10,
+    "solved": true,
+    "wall": 0.6009347600002002
+   },
+   "grad_network": {
+    "err": 0.002251101889063759,
+    "solved": false,
+    "wall": 90.92797604000043
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 15,
+   "seed": 1097,
+   "kappa_max": 43739.19005819798,
+   "numpy": {
+    "err": 7.678726407777927e-12,
+    "solved": true,
+    "wall": 0.0002562249999868982,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.833030281847787e-11,
+    "solved": true,
+    "wall": 0.11476433699999689,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.847033198777246e-11,
+    "solved": true,
+    "wall": 0.20276322800000912,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 1.7850306649283428e-11,
+    "solved": true,
+    "wall": 1.434883056000217
+   },
+   "one_neuron": {
+    "err": 1.841394593809423e-11,
+    "solved": true,
+    "wall": 0.5945630280002661
+   },
+   "grad_network": {
+    "err": 0.00012397789942733038,
+    "solved": false,
+    "wall": 94.33800262500063
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 15,
+   "seed": 1098,
+   "kappa_max": 5127876.008802754,
+   "numpy": {
+    "err": 3.876530416678259e-10,
+    "solved": true,
+    "wall": 0.00031142699998554235,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.4510986270107973e-10,
+    "solved": true,
+    "wall": 0.10589329199999042,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.4882883027692234e-10,
+    "solved": true,
+    "wall": 0.22156331100001125,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 1.2308191798580234e-10,
+    "solved": true,
+    "wall": 2.6123414909998246
+   },
+   "one_neuron": {
+    "err": 1.2137735118777083e-10,
+    "solved": true,
+    "wall": 0.5524337340002603
+   },
+   "grad_network": {
+    "err": 0.018545441232328288,
+    "solved": false,
+    "wall": 94.15601914800027
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 15,
+   "seed": 1099,
+   "kappa_max": 50640107.25734572,
+   "numpy": {
+    "err": 2.134445657657423e-09,
+    "solved": true,
+    "wall": 0.00034328899999991336,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.0862850099857074e-09,
+    "solved": true,
+    "wall": 0.12795659500000056,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.0096163114835345e-09,
+    "solved": true,
+    "wall": 0.16152316900002006,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 2.8680485209008235e-09,
+    "solved": true,
+    "wall": 17.140909548999844
+   },
+   "one_neuron": {
+    "err": 9.810283828117096e-10,
+    "solved": true,
+    "wall": 0.5350676750003913
+   },
+   "grad_network": {
+    "err": 0.06314717050281257,
+    "solved": false,
+    "wall": 89.43464296799993
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 15,
+   "seed": 1100,
+   "kappa_max": 413523256.92166764,
+   "numpy": {
+    "err": 2.7722575064511246e-07,
+    "solved": true,
+    "wall": 0.00027006299998788563,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.156005636289599e-08,
+    "solved": true,
+    "wall": 0.16116990800000508,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.1796078973993207e-08,
+    "solved": true,
+    "wall": 0.2927956540000025,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 3.481822057493339e-05,
+    "solved": true,
+    "wall": 19.602340865999395
+   },
+   "one_neuron": {
+    "err": 1.1858277457553483e-08,
+    "solved": true,
+    "wall": 0.7169896790001076
+   },
+   "grad_network": {
+    "err": 0.12363318577621654,
+    "solved": false,
+    "wall": 94.24139736699999
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 15,
+   "seed": 1101,
+   "kappa_max": 6249582.367443354,
+   "numpy": {
+    "err": 6.624260063787207e-10,
+    "solved": true,
+    "wall": 0.0003427800000110892,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.8380227880688448e-10,
+    "solved": true,
+    "wall": 0.1593356070000027,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.8221698285305994e-10,
+    "solved": true,
+    "wall": 0.17243384700000775,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 1.507486772439467e-10,
+    "solved": true,
+    "wall": 40.439870455000346
+   },
+   "one_neuron": {
+    "err": 1.3524802071109418e-10,
+    "solved": true,
+    "wall": 0.6617699670005095
+   },
+   "grad_network": {
+    "err": 0.009730464122695027,
+    "solved": false,
+    "wall": 93.35030850900057
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 20,
+   "seed": 1102,
+   "kappa_max": 1673700.2565389716,
+   "numpy": {
+    "err": 1.0444224103466066e-09,
+    "solved": true,
+    "wall": 0.0003457260000061524,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.292090180604178e-11,
+    "solved": true,
+    "wall": 0.1203176639999981,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 2.5647952854102977e-11,
+    "solved": true,
+    "wall": 0.19414013499999783,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 4.620574589608915e-09,
+    "solved": true,
+    "wall": 17.07739280199985
+   },
+   "one_neuron": {
+    "err": 1.31796266345452e-11,
+    "solved": true,
+    "wall": 0.8728732120007408
+   },
+   "grad_network": {
+    "err": 0.046031691915656495,
+    "solved": false,
+    "wall": 120.0162456299995
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 20,
+   "seed": 1103,
+   "kappa_max": 648530.8701540319,
+   "numpy": {
+    "err": 8.484822020616792e-11,
+    "solved": true,
+    "wall": 0.0005252330000189431,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.5497884367803124e-11,
+    "solved": true,
+    "wall": 0.1969143400000064,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.4000707949264709e-11,
+    "solved": true,
+    "wall": 0.20648299699999484,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 1.423652904923653e-11,
+    "solved": true,
+    "wall": 1.782097619000524
+   },
+   "one_neuron": {
+    "err": 1.5350311934167965e-11,
+    "solved": true,
+    "wall": 0.650396150999768
+   },
+   "grad_network": {
+    "err": 0.0038691296936864887,
+    "solved": false,
+    "wall": 120.01334485799998
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 20,
+   "seed": 1104,
+   "kappa_max": 19749450142.05387,
+   "numpy": {
+    "err": 3.4389117025958374e-06,
+    "solved": true,
+    "wall": 0.0003899310000008427,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 5.732863852886868e-07,
+    "solved": true,
+    "wall": 0.126145747999999,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 6.125408369453319e-07,
+    "solved": true,
+    "wall": 0.30219739300000015,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 0.0025532975182279145,
+    "solved": false,
+    "wall": 18.467931623000368
+   },
+   "one_neuron": {
+    "err": 5.171535655747477e-07,
+    "solved": true,
+    "wall": 12.278707828999359
+   },
+   "grad_network": {
+    "err": 0.30682503867612343,
+    "solved": false,
+    "wall": 120.01760827399994
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 20,
+   "seed": 1105,
+   "kappa_max": 12900.110535085028,
+   "numpy": {
+    "err": 7.20196807565599e-11,
+    "solved": true,
+    "wall": 0.00033835999997222643,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 5.195359167659695e-12,
+    "solved": true,
+    "wall": 0.11983347499997876,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 5.199932604223014e-12,
+    "solved": true,
+    "wall": 0.19604949200001442,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 9.574414881080872e-12,
+    "solved": true,
+    "wall": 0.16090701299981447
+   },
+   "one_neuron": {
+    "err": 5.277520658492654e-12,
+    "solved": true,
+    "wall": 0.957549098000527
+   },
+   "grad_network": {
+    "err": 0.0030661326635607316,
+    "solved": false,
+    "wall": 120.0070774019996
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 20,
+   "seed": 1106,
+   "kappa_max": 2233202527.0647597,
+   "numpy": {
+    "err": 1.9653586616286868e-07,
+    "solved": true,
+    "wall": 0.0003308130000050369,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.139995390645576e-07,
+    "solved": true,
+    "wall": 0.15603889400000526,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.2062835403397709e-07,
+    "solved": true,
+    "wall": 0.28129782100000966,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 0.0007730194409309054,
+    "solved": false,
+    "wall": 18.17495586899986
+   },
+   "one_neuron": {
+    "err": 1.1979146237632858e-07,
+    "solved": true,
+    "wall": 2.6002443420002237
+   },
+   "grad_network": {
+    "err": 0.29608240980144107,
+    "solved": false,
+    "wall": 120.03530145899913
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 20,
+   "seed": 1107,
+   "kappa_max": 502066.36021820095,
+   "numpy": {
+    "err": 2.3629794068845066e-10,
+    "solved": true,
+    "wall": 0.0003229159999875719,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 5.1922782809842096e-11,
+    "solved": true,
+    "wall": 0.135501870000013,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 5.647573041298826e-11,
+    "solved": true,
+    "wall": 0.19289580700001352,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 5.410385890965603e-11,
+    "solved": true,
+    "wall": 60.04871546300001
+   },
+   "one_neuron": {
+    "err": 5.425066230168891e-11,
+    "solved": true,
+    "wall": 1.0322030980005366
+   },
+   "grad_network": {
+    "err": 0.009203139376712749,
+    "solved": false,
+    "wall": 120.00891934099946
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 30,
+   "seed": 1108,
+   "kappa_max": 83283975464.33005,
+   "numpy": {
+    "err": 3.2934435195766516e-05,
+    "solved": true,
+    "wall": 0.0006143680000150198,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.3257450306404346e-06,
+    "solved": true,
+    "wall": 0.16314594499999657,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.2783500944322015e-06,
+    "solved": true,
+    "wall": 0.283071987999989,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 0.006230725332764769,
+    "solved": false,
+    "wall": 25.38690454799962
+   },
+   "one_neuron": {
+    "err": Infinity,
+    "solved": false,
+    "wall": 61.202643928000725
+   },
+   "grad_network": {
+    "err": 0.28723144057243005,
+    "solved": false,
+    "wall": 120.01986595899962
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 30,
+   "seed": 1109,
+   "kappa_max": 59946412.80956237,
+   "numpy": {
+    "err": 2.3596582613581957e-08,
+    "solved": true,
+    "wall": 0.0008178100000009181,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.234094992338845e-09,
+    "solved": true,
+    "wall": 0.30037852099999895,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.149945823424712e-09,
+    "solved": true,
+    "wall": 0.5075011400000164,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 3.977917568850571e-09,
+    "solved": true,
+    "wall": 21.81610313300007
+   },
+   "one_neuron": {
+    "err": 1.1333956539910802e-09,
+    "solved": true,
+    "wall": 4.258867937999639
+   },
+   "grad_network": {
+    "err": 0.27407614491912574,
+    "solved": false,
+    "wall": 120.07031426399953
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 30,
+   "seed": 1110,
+   "kappa_max": 430511758.8927286,
+   "numpy": {
+    "err": 7.545995573347425e-07,
+    "solved": true,
+    "wall": 0.0005513069999949494,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 1.045804381288446e-08,
+    "solved": true,
+    "wall": 0.18935683899999844,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 1.0273843856493737e-08,
+    "solved": true,
+    "wall": 0.3243290650000006,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 0.0002669438643685907,
+    "solved": false,
+    "wall": 22.231399522000174
+   },
+   "one_neuron": {
+    "err": 8.621771794677913e-09,
+    "solved": true,
+    "wall": 4.809733265000432
+   },
+   "grad_network": {
+    "err": 0.20935025212668998,
+    "solved": false,
+    "wall": 120.04026241200063
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 30,
+   "seed": 1111,
+   "kappa_max": 75989.19372869028,
+   "numpy": {
+    "err": 3.3308975127841866e-10,
+    "solved": true,
+    "wall": 0.0006950069999902553,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 3.294621849085979e-11,
+    "solved": true,
+    "wall": 0.23320208399999842,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 3.231519305385013e-11,
+    "solved": true,
+    "wall": 0.3842277410000179,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 3.275251340844155e-11,
+    "solved": true,
+    "wall": 6.386352854000506
+   },
+   "one_neuron": {
+    "err": 3.2703835904285825e-11,
+    "solved": true,
+    "wall": 3.761574099000427
+   },
+   "grad_network": {
+    "err": 0.27539030935045183,
+    "solved": false,
+    "wall": 120.04408871399937
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 50,
+   "seed": 1112,
+   "kappa_max": 37522915743.8056,
+   "numpy": {
+    "err": 0.0012557375981949994,
+    "solved": false,
+    "wall": 0.0016586039999992863,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.053951555272768e-06,
+    "solved": true,
+    "wall": 0.2757980620000069,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 2.061073335305132e-06,
+    "solved": true,
+    "wall": 0.5388683219999848,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 0.010662025269408067,
+    "solved": false,
+    "wall": 32.44678314800058
+   },
+   "one_neuron": {
+    "err": Infinity,
+    "solved": false,
+    "wall": 60.535414859999946
+   },
+   "grad_network": {
+    "err": 0.366970946416655,
+    "solved": false,
+    "wall": 120.11405124499925
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 50,
+   "seed": 1113,
+   "kappa_max": 767470817.9573408,
+   "numpy": {
+    "err": 0.0009786154131513603,
+    "solved": false,
+    "wall": 0.0019447429999956967,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 6.469889720097413e-08,
+    "solved": true,
+    "wall": 0.46004497300000935,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 6.139666323695492e-08,
+    "solved": true,
+    "wall": 0.7238445670000146,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 0.0004241690679293572,
+    "solved": false,
+    "wall": 31.98393144900001
+   },
+   "one_neuron": {
+    "err": 6.084853554708594e-08,
+    "solved": true,
+    "wall": 10.879700706999756
+   },
+   "grad_network": {
+    "err": 0.5903246509606607,
+    "solved": false,
+    "wall": 120.13812637399951
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 50,
+   "seed": 1114,
+   "kappa_max": 11207897156.484535,
+   "numpy": {
+    "err": 0.0038781531424131764,
+    "solved": false,
+    "wall": 0.0014153139999848463,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.1914931773089002e-07,
+    "solved": true,
+    "wall": 0.30501501100002315,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 2.0029560843346378e-07,
+    "solved": true,
+    "wall": 0.6718407289999959,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 0.002368101898617887,
+    "solved": false,
+    "wall": 33.57077572900016
+   },
+   "one_neuron": {
+    "err": Infinity,
+    "solved": false,
+    "wall": 60.220261819999905
+   },
+   "grad_network": {
+    "err": 0.47473051109432984,
+    "solved": false,
+    "wall": 120.16907131400058
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 50,
+   "seed": 1115,
+   "kappa_max": 290786053.21667725,
+   "numpy": {
+    "err": 9.946493144718718e-07,
+    "solved": true,
+    "wall": 0.002093217999998842,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 6.824910816818802e-09,
+    "solved": true,
+    "wall": 0.41133829399998945,
+    "its": 3000
+   },
+   "aberth": {
+    "err": 7.326420689159736e-09,
+    "solved": true,
+    "wall": 0.5637093710000158,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 6.5929410819621415e-09,
+    "solved": true,
+    "wall": 33.95332765200055
+   },
+   "one_neuron": {
+    "err": 5.130415245925251e-09,
+    "solved": true,
+    "wall": 9.249667244000193
+   },
+   "grad_network": {
+    "err": 0.8892441690036702,
+    "solved": false,
+    "wall": 120.04580341100063
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 75,
+   "seed": 1116,
+   "kappa_max": 393065410301.9685,
+   "numpy": {
+    "err": 0.06849145399826395,
+    "solved": false,
+    "wall": 0.0035658289999958015,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 118425720.86882447,
+    "solved": false,
+    "wall": 0.00034057799999231975,
+    "its": 1
+   },
+   "aberth": {
+    "err": 5.022848047989464e-06,
+    "solved": true,
+    "wall": 0.8620617850000087,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 1.6083813485957417,
+    "solved": false,
+    "wall": 60.05272734200025
+   },
+   "one_neuron": {
+    "err": Infinity,
+    "solved": false,
+    "wall": 60.75062415499997
+   },
+   "grad_network": {
+    "err": 0.7197806479874931,
+    "solved": false,
+    "wall": 120.71074401900023
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 75,
+   "seed": 1117,
+   "kappa_max": 142213142.72893757,
+   "numpy": {
+    "err": 0.01837774191064405,
+    "solved": false,
+    "wall": 0.006375332000004619,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2043147.2377643995,
+    "solved": false,
+    "wall": 0.0005020750000142016,
+    "its": 1
+   },
+   "aberth": {
+    "err": 6.045287974624692e-06,
+    "solved": true,
+    "wall": 0.9265151230000015,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 0.0004890491860488712,
+    "solved": false,
+    "wall": 60.02340610699957
+   },
+   "one_neuron": {
+    "err": 6.045372061466785e-06,
+    "solved": true,
+    "wall": 22.404516556999624
+   },
+   "grad_network": {
+    "err": 0.5866127968895566,
+    "solved": false,
+    "wall": 121.20233655999982
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 75,
+   "seed": 1118,
+   "kappa_max": 2273415.6627279697,
+   "numpy": {
+    "err": 0.005076480555809962,
+    "solved": false,
+    "wall": 0.0040566940000132945,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 698664.2839080924,
+    "solved": false,
+    "wall": 0.00040990099998339247,
+    "its": 1
+   },
+   "aberth": {
+    "err": 1.066570094477807e-07,
+    "solved": true,
+    "wall": 0.8758594239999979,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 1.0665894163331828e-07,
+    "solved": true,
+    "wall": 60.0778643550002
+   },
+   "one_neuron": {
+    "err": 1.0665352227873392e-07,
+    "solved": true,
+    "wall": 19.523401241999636
+   },
+   "grad_network": {
+    "err": 0.885019713186755,
+    "solved": false,
+    "wall": 120.3209465659993
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 100,
+   "seed": 1119,
+   "kappa_max": 429170829.08310115,
+   "numpy": {
+    "err": 0.2667564633798078,
+    "solved": false,
+    "wall": 0.01188016099999345,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 3273459.9381048903,
+    "solved": false,
+    "wall": 0.0007524139999759427,
+    "its": 1
+   },
+   "aberth": {
+    "err": 5.1748461115175304e-08,
+    "solved": true,
+    "wall": 1.0563788839999972,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 0.0037099835421120176,
+    "solved": false,
+    "wall": 60.25275516900001
+   },
+   "one_neuron": {
+    "err": Infinity,
+    "solved": false,
+    "wall": 60.00795074999951
+   },
+   "grad_network": {
+    "err": 0.7833775048744852,
+    "solved": false,
+    "wall": 121.3825506789999
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 100,
+   "seed": 1120,
+   "kappa_max": 2055401.4550910646,
+   "numpy": {
+    "err": 0.20151973742858773,
+    "solved": false,
+    "wall": 0.010400227000019413,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 40331803.781656064,
+    "solved": false,
+    "wall": 0.0007733459999883507,
+    "its": 1
+   },
+   "aberth": {
+    "err": 3.272988767442695e-10,
+    "solved": true,
+    "wall": 1.1033106309999994,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 8.345239610468507e-09,
+    "solved": true,
+    "wall": 60.0650903679998
+   },
+   "one_neuron": {
+    "err": Infinity,
+    "solved": false,
+    "wall": 60.11857441800021
+   },
+   "grad_network": {
+    "err": 0.5952960126682918,
+    "solved": false,
+    "wall": 122.6670587890003
+   }
+  },
+  {
+   "family": "cluster",
+   "N": 100,
+   "seed": 1121,
+   "kappa_max": 1335207484494.9958,
+   "numpy": {
+    "err": 0.29893995283385255,
+    "solved": false,
+    "wall": 0.012539376000006541,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 3772766604.6846256,
+    "solved": false,
+    "wall": 0.000676763999990726,
+    "its": 1
+   },
+   "aberth": {
+    "err": 6.107882151805789e-05,
+    "solved": true,
+    "wall": 1.1365947660000018,
+    "its": 3000
+   },
+   "W_network": {
+    "err": 2.710703981553092,
+    "solved": false,
+    "wall": 60.144126096000036
+   },
+   "one_neuron": {
+    "err": Infinity,
+    "solved": false,
+    "wall": 60.51800462200026
+   },
+   "grad_network": {
+    "err": 0.6922082695687447,
+    "solved": false,
+    "wall": 120.25224075800088
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 5,
+   "seed": 1122,
+   "kappa_max": 0.40000000000000013,
+   "numpy": {
+    "err": 7.850462293418876e-16,
+    "solved": true,
+    "wall": 0.00016046199999664168,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.482534153247273e-16,
+    "solved": true,
+    "wall": 0.0002926530000024741,
+    "its": 8
+   },
+   "aberth": {
+    "err": 2.0014830212433607e-16,
+    "solved": true,
+    "wall": 0.0003512809999790534,
+    "its": 5
+   },
+   "W_network": {
+    "err": 1.698314660101103e-15,
+    "solved": true,
+    "wall": 0.11756766400048946
+   },
+   "one_neuron": {
+    "err": 2.220446049250313e-16,
+    "solved": true,
+    "wall": 0.46458306800013816
+   },
+   "grad_network": {
+    "err": 2.2203111530552247e-13,
+    "solved": true,
+    "wall": 0.7699591999999029
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 5,
+   "seed": 1123,
+   "kappa_max": 0.40000000000000013,
+   "numpy": {
+    "err": 7.850462293418876e-16,
+    "solved": true,
+    "wall": 0.000137080000001788,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.482534153247273e-16,
+    "solved": true,
+    "wall": 0.0003670389999967938,
+    "its": 8
+   },
+   "aberth": {
+    "err": 2.0014830212433607e-16,
+    "solved": true,
+    "wall": 0.00025878200000306606,
+    "its": 5
+   },
+   "W_network": {
+    "err": 1.698314660101103e-15,
+    "solved": true,
+    "wall": 0.10710679900057585
+   },
+   "one_neuron": {
+    "err": 2.220446049250313e-16,
+    "solved": true,
+    "wall": 0.5996618609997313
+   },
+   "grad_network": {
+    "err": 2.4433255127554576e-13,
+    "solved": true,
+    "wall": 0.44898450700020476
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 10,
+   "seed": 1124,
+   "kappa_max": 0.20000000000000015,
+   "numpy": {
+    "err": 9.420554752102651e-16,
+    "solved": true,
+    "wall": 0.00024862099999722886,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.482534153247273e-16,
+    "solved": true,
+    "wall": 0.000356417000006104,
+    "its": 8
+   },
+   "aberth": {
+    "err": 2.482534153247273e-16,
+    "solved": true,
+    "wall": 0.0004277419999993981,
+    "its": 5
+   },
+   "W_network": {
+    "err": 1.790180836524724e-15,
+    "solved": true,
+    "wall": 0.2162173550004809
+   },
+   "one_neuron": {
+    "err": 3.3306690738754696e-16,
+    "solved": true,
+    "wall": 1.2706575100000919
+   },
+   "grad_network": {
+    "err": 1.5979661797372833e-13,
+    "solved": true,
+    "wall": 4.342132231000505
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 10,
+   "seed": 1125,
+   "kappa_max": 0.20000000000000015,
+   "numpy": {
+    "err": 9.420554752102651e-16,
+    "solved": true,
+    "wall": 0.0001596230000018295,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 2.482534153247273e-16,
+    "solved": true,
+    "wall": 0.0004470450000155779,
+    "its": 8
+   },
+   "aberth": {
+    "err": 2.482534153247273e-16,
+    "solved": true,
+    "wall": 0.0003471749999732765,
+    "its": 5
+   },
+   "W_network": {
+    "err": 1.790180836524724e-15,
+    "solved": true,
+    "wall": 0.21568421600022702
+   },
+   "one_neuron": {
+    "err": 3.3306690738754696e-16,
+    "solved": true,
+    "wall": 1.1203310410000995
+   },
+   "grad_network": {
+    "err": 1.6488961197270108e-13,
+    "solved": true,
+    "wall": 3.257751705999908
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 15,
+   "seed": 1126,
+   "kappa_max": 0.13333333333333347,
+   "numpy": {
+    "err": 1.5895974606912446e-15,
+    "solved": true,
+    "wall": 0.00023730499998464438,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 7.713104172907409e-16,
+    "solved": true,
+    "wall": 0.00050737700001946,
+    "its": 8
+   },
+   "aberth": {
+    "err": 7.632783294297949e-16,
+    "solved": true,
+    "wall": 0.00041009700001382043,
+    "its": 5
+   },
+   "W_network": {
+    "err": 2.575143099812927e-15,
+    "solved": true,
+    "wall": 0.26676872600000934
+   },
+   "one_neuron": {
+    "err": 7.632783294297949e-16,
+    "solved": true,
+    "wall": 2.0507293099999515
+   },
+   "grad_network": {
+    "err": 1.6056734593053425e-13,
+    "solved": true,
+    "wall": 6.93496703800065
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 15,
+   "seed": 1127,
+   "kappa_max": 0.13333333333333347,
+   "numpy": {
+    "err": 1.5895974606912446e-15,
+    "solved": true,
+    "wall": 0.00029834199997935684,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 7.713104172907409e-16,
+    "solved": true,
+    "wall": 0.0004212309999900299,
+    "its": 8
+   },
+   "aberth": {
+    "err": 7.632783294297949e-16,
+    "solved": true,
+    "wall": 0.00046717300000409523,
+    "its": 5
+   },
+   "W_network": {
+    "err": 2.575143099812927e-15,
+    "solved": true,
+    "wall": 0.17689249100021698
+   },
+   "one_neuron": {
+    "err": 7.632783294297949e-16,
+    "solved": true,
+    "wall": 1.983594985000309
+   },
+   "grad_network": {
+    "err": 1.5753356633160563e-13,
+    "solved": true,
+    "wall": 13.940678642000421
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 20,
+   "seed": 1128,
+   "kappa_max": 0.10000000000000019,
+   "numpy": {
+    "err": 2.4101047098148877e-15,
+    "solved": true,
+    "wall": 0.0003054940000026818,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 7.108895957933346e-16,
+    "solved": true,
+    "wall": 0.0005879839999920478,
+    "its": 9
+   },
+   "aberth": {
+    "err": 7.108895957933346e-16,
+    "solved": true,
+    "wall": 0.0006188399999871308,
+    "its": 5
+   },
+   "W_network": {
+    "err": 3.554447978966673e-15,
+    "solved": true,
+    "wall": 0.4268977379997523
+   },
+   "one_neuron": {
+    "err": 7.850462293418874e-16,
+    "solved": true,
+    "wall": 5.791515955999785
+   },
+   "grad_network": {
+    "err": 8.15649998450173e-14,
+    "solved": true,
+    "wall": 43.3352570800007
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 20,
+   "seed": 1129,
+   "kappa_max": 0.10000000000000019,
+   "numpy": {
+    "err": 2.4101047098148877e-15,
+    "solved": true,
+    "wall": 0.00030186499998308136,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 7.108895957933346e-16,
+    "solved": true,
+    "wall": 0.0005732029999876431,
+    "its": 9
+   },
+   "aberth": {
+    "err": 7.108895957933346e-16,
+    "solved": true,
+    "wall": 0.0006196040000077119,
+    "its": 5
+   },
+   "W_network": {
+    "err": 3.554447978966673e-15,
+    "solved": true,
+    "wall": 0.18283450299986725
+   },
+   "one_neuron": {
+    "err": 7.850462293418874e-16,
+    "solved": true,
+    "wall": 5.416245383000387
+   },
+   "grad_network": {
+    "err": 1.4597524585212446e-13,
+    "solved": true,
+    "wall": 25.902563442999963
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 30,
+   "seed": 1130,
+   "kappa_max": 0.06666666666666686,
+   "numpy": {
+    "err": 2.531698018113677e-15,
+    "solved": true,
+    "wall": 0.004684184000012692,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 7.632783294297949e-16,
+    "solved": true,
+    "wall": 0.0008576849999997194,
+    "its": 9
+   },
+   "aberth": {
+    "err": 7.632783294297949e-16,
+    "solved": true,
+    "wall": 0.0007499959999961447,
+    "its": 5
+   },
+   "W_network": {
+    "err": 3.876650170191073e-15,
+    "solved": true,
+    "wall": 0.4276062590006404
+   },
+   "one_neuron": {
+    "err": 7.494005416219805e-16,
+    "solved": true,
+    "wall": 7.986691141999472
+   },
+   "grad_network": {
+    "err": 1.1561162151382843e-13,
+    "solved": true,
+    "wall": 91.32470995299991
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 30,
+   "seed": 1131,
+   "kappa_max": 0.06666666666666686,
+   "numpy": {
+    "err": 2.531698018113677e-15,
+    "solved": true,
+    "wall": 0.0006132640000089395,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 7.632783294297949e-16,
+    "solved": true,
+    "wall": 0.0014431859999888275,
+    "its": 9
+   },
+   "aberth": {
+    "err": 7.632783294297949e-16,
+    "solved": true,
+    "wall": 0.0008144299999912619,
+    "its": 5
+   },
+   "W_network": {
+    "err": 3.876650170191073e-15,
+    "solved": true,
+    "wall": 0.41061202399941976
+   },
+   "one_neuron": {
+    "err": 7.632783294297949e-16,
+    "solved": true,
+    "wall": 9.490203018999637
+   },
+   "grad_network": {
+    "err": 1.196492483914869e-13,
+    "solved": true,
+    "wall": 86.70832335699924
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 50,
+   "seed": 1132,
+   "kappa_max": 0.040000000000000195,
+   "numpy": {
+    "err": 2.4511220841122083e-15,
+    "solved": true,
+    "wall": 0.0014705259999914233,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 8.968100940422724e-16,
+    "solved": true,
+    "wall": 0.0013542050000125982,
+    "its": 9
+   },
+   "aberth": {
+    "err": 8.968100940422724e-16,
+    "solved": true,
+    "wall": 0.0011692809999885867,
+    "its": 5
+   },
+   "W_network": {
+    "err": 3.528343968566428e-15,
+    "solved": true,
+    "wall": 0.658342363999509
+   },
+   "one_neuron": {
+    "err": 8.95090418262362e-16,
+    "solved": true,
+    "wall": 9.22573035699952
+   },
+   "grad_network": {
+    "err": 0.8785161781637217,
+    "solved": false,
+    "wall": 120.52517966599953
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 50,
+   "seed": 1133,
+   "kappa_max": 0.040000000000000195,
+   "numpy": {
+    "err": 2.4511220841122083e-15,
+    "solved": true,
+    "wall": 0.0015353029999971568,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 8.968100940422724e-16,
+    "solved": true,
+    "wall": 0.001239675999983092,
+    "its": 9
+   },
+   "aberth": {
+    "err": 8.968100940422724e-16,
+    "solved": true,
+    "wall": 0.001182240999980877,
+    "its": 5
+   },
+   "W_network": {
+    "err": 3.528343968566428e-15,
+    "solved": true,
+    "wall": 0.5874283339999238
+   },
+   "one_neuron": {
+    "err": 9.43689570931383e-16,
+    "solved": true,
+    "wall": 7.3359699829998135
+   },
+   "grad_network": {
+    "err": 0.9124091439472971,
+    "solved": false,
+    "wall": 120.07119370300006
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 75,
+   "seed": 1134,
+   "kappa_max": 0.026666666666666863,
+   "numpy": {
+    "err": 3.159750121719031e-15,
+    "solved": true,
+    "wall": 0.003453473999996959,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 8.005932084973443e-16,
+    "solved": true,
+    "wall": 0.0022035510000080194,
+    "its": 9
+   },
+   "aberth": {
+    "err": 8.005932084973443e-16,
+    "solved": true,
+    "wall": 0.0021568100000024515,
+    "its": 5
+   },
+   "W_network": {
+    "err": 4.1213057840373734e-15,
+    "solved": true,
+    "wall": 1.06455773900052
+   },
+   "one_neuron": {
+    "err": 8.005932084973443e-16,
+    "solved": true,
+    "wall": 15.891821479999635
+   },
+   "grad_network": {
+    "err": 0.9207551681235586,
+    "solved": false,
+    "wall": 121.61901095999929
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 75,
+   "seed": 1135,
+   "kappa_max": 0.026666666666666863,
+   "numpy": {
+    "err": 3.159750121719031e-15,
+    "solved": true,
+    "wall": 0.0034271629999977904,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 8.005932084973443e-16,
+    "solved": true,
+    "wall": 0.0019779739999989943,
+    "its": 9
+   },
+   "aberth": {
+    "err": 8.005932084973443e-16,
+    "solved": true,
+    "wall": 0.001991160999978092,
+    "its": 5
+   },
+   "W_network": {
+    "err": 4.1213057840373734e-15,
+    "solved": true,
+    "wall": 0.982084166000277
+   },
+   "one_neuron": {
+    "err": 7.108895957933346e-16,
+    "solved": true,
+    "wall": 27.817837771000086
+   },
+   "grad_network": {
+    "err": 1.073245662847624,
+    "solved": false,
+    "wall": 120.9130968039999
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 100,
+   "seed": 1136,
+   "kappa_max": 0.02000000000000023,
+   "numpy": {
+    "err": 6.5653524581199634e-15,
+    "solved": true,
+    "wall": 0.016401295999997956,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 8.968100940422724e-16,
+    "solved": true,
+    "wall": 0.0025596610000206965,
+    "its": 9
+   },
+   "aberth": {
+    "err": 8.968100940422724e-16,
+    "solved": true,
+    "wall": 0.002324621000013849,
+    "its": 5
+   },
+   "W_network": {
+    "err": 7.411934057832477e-15,
+    "solved": true,
+    "wall": 9.692431585000122
+   },
+   "one_neuron": {
+    "err": Infinity,
+    "solved": false,
+    "wall": 60.70100667800034
+   },
+   "grad_network": {
+    "err": 0.9256079644027764,
+    "solved": false,
+    "wall": 120.71332281700052
+   }
+  },
+  {
+   "family": "roots of unity",
+   "N": 100,
+   "seed": 1137,
+   "kappa_max": 0.02000000000000023,
+   "numpy": {
+    "err": 6.5653524581199634e-15,
+    "solved": true,
+    "wall": 0.015776598000002195,
+    "its": null
+   },
+   "durand_kerner": {
+    "err": 8.968100940422724e-16,
+    "solved": true,
+    "wall": 0.0019723580000174934,
+    "its": 9
+   },
+   "aberth": {
+    "err": 8.968100940422724e-16,
+    "solved": true,
+    "wall": 0.0016175739999937377,
+    "its": 5
+   },
+   "W_network": {
+    "err": 7.411934057832477e-15,
+    "solved": true,
+    "wall": 11.01490744199964
+   },
+   "one_neuron": {
+    "err": Infinity,
+    "solved": false,
+    "wall": 60.63179072499952
+   },
+   "grad_network": {
+    "err": 0.9567248788944942,
+    "solved": false,
+    "wall": 120.19815126999947
+   }
+  }
+ ]
+}

@@ -342,19 +342,58 @@ $\E=\E^*+\Re(\gamma v^2)+O(|v|^4)$. The displacement $(v,-v,0,\dots)$ has square
 gives eigenvalues $\pm|\gamma|$.
 \end{proof}
 
-\begin{remark}[The remaining gap]
-A ghost can fail to be a strict saddle only if $\beta^{(a)}_2=0$ for \emph{every} cluster with
-$m_a\ge2$, while some higher $\beta^{(a)}_k$ ($k\ge3$, so $m_a\ge3$) is nonzero. Then the leading term
-is $\Re(\overline{\beta_k}e_k(v_a))$, a cubic or higher ``monkey saddle''. Ghosts on a stratum
-already solve as many equations as unknowns, and $\beta_2^{(a)}=0$ adds one more complex equation
-per cluster, so this does not happen for generic coefficients. We have not written out the
-transversality argument that would make ``generic'' precise. Numerically it never happened
-(Section~\ref{sec:ghostnum}).
+\paragraph{Degenerate ghosts.} A ghost can fail to be a strict saddle only if $\beta^{(a)}_2=0$
+for \emph{every} cluster with $m_a\ge2$ (some higher $\beta^{(a)}_k$, $k\ge3$, is then nonzero, so
+$m_a\ge3$ for some $a$). The leading in-cluster term is then $\Re(\overline{\beta_k}e_k(v_a))$, a cubic or
+higher ``monkey saddle''. Such ghosts \emph{do exist}: Section~\ref{sec:ghostnum} builds explicit ones.
+The next theorem shows they only occur for a measure-zero set of polynomials.
+
+\begin{theorem}[Degenerate ghosts are non-generic]\label{thm:generic}
+Let $\mathcal B\subset\C^N$ be the set of coefficient vectors $c$ for which the Vieta energy has a
+ghost with $\beta^{(a)}_2=0$ for every cluster with $m_a\ge2$. Then $\mathcal B$ has Lebesgue measure zero.
+\end{theorem}
+\begin{proof}
+Fix a coincidence pattern $(m_1,\dots,m_K)$ with $s\ge1$ clusters of size $\ge2$ (a ghost has at least
+one, because off the diagonals $J$ is invertible). Up to the fixed sign map $\mathrm{diag}((-1)^k)$,
+which is unitary and so preserves orthogonality, the columns of $J$ and the vectors
+$\partial G/\partial q^{(a)}_k$ are coefficient vectors of polynomials of degree $<N$. Write
+$L=\prod_a(x-u_a)$ and $Q=\prod_a(x-u_a)^{m_a-1}$.
+\begin{itemize}
+\item Column $i$ of $J$ is (the coefficient vector of) $-\prod_{j\ne i}(x-z_j)$. For $i$ in cluster $a$
+this is $-QL/(x-u_a)$, and the $L/(x-u_a)$ form a (Lagrange) basis of the polynomials of degree $<K$.
+So $z^*$ is an equilibrium iff $f\perp V:=Q\cdot\mathcal P_{K-1}$, a $K$-dimensional space.
+\item $\partial G/\partial q^{(a)}_2=(x-u_a)^{m_a-2}\prod_{b\ne a}(x-u_b)^{m_b}=QL/(x-u_a)^2=:d_a$.
+\end{itemize}
+The $s$ vectors $d_a$ and $V$ are linearly independent: every element of $V$ vanishes to order
+$\ge m_a-1$ at $u_a$, $d_b$ ($b\ne a$) vanishes to order $\ge m_a$, and $d_a$ to order exactly $m_a-2$. In a
+relation $\sum_b\lambda_bd_b+Qg=0$, looking at the order at $u_a$ gives $\lambda_a=0$ for each $a$,
+and then $g=0$. (Numerical check: rank $K+s$ for patterns (3), (4), (2,2), (3,2), (2,2,2), (3,3,1), (4,2,1,1).)
+
+So the degenerate ghosts with this pattern are exactly the points
+\[
+c=e(z^*(u))-f,\qquad u\in\C^K\ \text{(distinct values)},\qquad f\in\big(V(u)+\mathrm{span}\{d_a(u)\}\big)^\perp ,
+\]
+and the orthogonal complement has complex dimension $N-K-s$ for every $u$. The pairs $(u,f)$ form a
+smooth vector bundle of complex dimension $K+(N-K-s)=N-s\le N-1$, and $(u,f)\mapsto c$ is smooth. The
+image of a manifold of real dimension $2N-2s<2N$ under a smooth map has measure zero. There are
+finitely many patterns, so $\mathcal B$ has measure zero.
+\end{proof}
+
+\begin{remark}[What happens at a degenerate ghost]
+Theorem~\ref{thm:generic} does not say the basin of a degenerate ghost is small, and in general a
+degenerate critical point of a gradient flow \emph{can} attract a set of positive measure (in one real
+variable, $\dot x=-3x^2$ for $E=x^3$ attracts every $x_0>0$). Here the leading term is the real part
+of a \emph{holomorphic} cubic. In the simplest model $E=\Re(\beta v^3)$, $v=re^{i\theta}$ (taking
+$\beta=1$), the flow is $\dot r=-3r^2\cos3\theta$, $\dot\theta=3r\sin3\theta$: only the three rays
+$\cos3\theta=1$ approach $0$, they are angularly repelling, and along them $r\sim1/(3t)$, so
+$\int r\,dt=\infty$ and any angular perturbation grows. The convergent set of the model is therefore
+those three rays, a set of measure zero. We expect the same for the full system, but this is a
+model computation, not a proof; the numerics in Section~\ref{sec:ghostnum} agree with it.
 \end{remark}
 
 \begin{theorem}[Almost every start reaches the roots]\label{thm:ae-vieta}
-If every ghost of the Vieta energy is a strict saddle (in particular, if the only ghosts reachable
-are single-pair ghosts), then the set of starts $z_0\in\C^N$ from which the gradient network converges
+If every ghost of the Vieta energy is a strict saddle (by Theorem~\ref{thm:generic} this holds for
+almost every coefficient vector $c$; it also holds whenever the only ghosts are single-pair ghosts), then the set of starts $z_0\in\C^N$ from which the gradient network converges
 to a ghost has Lebesgue measure zero. Every other start converges to an ordering of the roots of $p$.
 \end{theorem}
 \begin{proof}
@@ -387,6 +426,18 @@ $\pm|\gamma|$ to a relative error of $2\times10^{-10}$ (finite-difference accura
 $\lVert J^Hf\rVert\le10^{-11}\lVert c\rVert$.
 \end{itemize}
 Script: \texttt{cvhn\_ghosts.py}; data: \texttt{output/ghosts.json}.
+
+\paragraph{Degenerate ghosts, built on purpose.} The proof of Theorem~\ref{thm:generic} is also a
+recipe. Take $z^*=(u,u,u,z_4,\dots,z_N)$ with $u=0.3+0.4i$ and random $z_4,\dots,z_N$, pick $f$ of norm
+$0.05$ orthogonal to the stratum columns and to $d_1$, and set $c=e(z^*)-f$. For $N=5,6,8$:
+\begin{itemize}
+\item $\lVert J^Hf\rVert\le4\times10^{-15}$ and $|\beta_2|\le10^{-16}$, while $|\beta_3|=0.052,\ 0.066,\ 0.012$;
+\item the Hessian has exactly $4=2(m-1)$ zero eigenvalues and \emph{no} negative eigenvalue, so
+these are genuine degenerate (monkey) saddles, not strict saddles;
+\item 150 starts at each distance $10^{-2},10^{-1},1$ from $z^*$ (1350 runs in all): every one
+converged to the roots of $p$, none to the ghost.
+\end{itemize}
+Script: \texttt{cvhn\_extras.py ghost}; data: \texttt{output/extras\_ghost.json}.
 
 
 \section{A preconditioned network}\label{sec:precond}
@@ -465,6 +516,57 @@ start), $q_0$ has no roots near the origin. This avoids the flat region of the e
 slowed the disc starts on $z^N-1$ in the scaling study.
 \end{remark}
 
+\section{Discrete time, analog noise and weight precision}\label{sec:hardware}
+These results concern a network built in hardware or run as an iteration. They use the
+linearisation at a simple root $r$, where $f(r)=0$: there $\partial(J^Hf)/\partial\bar z=(\partial J^H/\partial\bar z)f=0$, so
+the linearisation is \emph{complex}-linear.
+
+\begin{proposition}[Largest step]\label{prop:step}
+Near a simple root:
+\begin{enumerate}
+\item Gradient network, $z\leftarrow z-hJ^Hf$: the linearisation is $I-hJ^HJ$, so it is locally stable
+iff $0<h<2/\sigma_{\max}(J)^2$, and then contracts at best by $1-2\sigma_{\min}^2/\sigma_{\max}^2$ per step,
+about $\tfrac12\mathrm{cond}(J)^2\ln(1/\epsilon)$ steps.
+\item Weierstrass network, $z\leftarrow z-hW(z)$ with $W=J^{-1}f$: the linearisation is $(1-h)I$, for
+\emph{every} polynomial with simple roots. Stable iff $0<h<2$; at $h=1$ (Durand--Kerner) the
+convergence is quadratic.
+\item One neuron, $z\leftarrow z-h\,\overline{p'(z)}p(z)$: the linearisation at a root is
+$\delta\mapsto(1-h|p'(r)|^2)\delta$, so a fixed step must satisfy $h<2/\max_r|p'(r)|^2$ to make every
+root attracting.
+\end{enumerate}
+\end{proposition}
+Checked on 42 polynomials: for the gradient network ($N\le10$) the bound is sharp in all 14 tested
+cases ($h=0.9\cdot2/\sigma_{\max}^2$ contracts, $1.1\cdot2/\sigma_{\max}^2$ does not); the discrete
+Weierstrass network converged from circle starts for $h=0.5$ in 42/42 cases, $h=1$ and $1.5$ in 41/42,
+$h=1.9$ in 39/42, $h=2.1$ in 0/42, with the fewest iterations at $h=1$. The one-neuron bound is
+useless at scale: $2/\max|p'|^2$ is as small as $10^{-150}$ for random $N=20$ to $100$ polynomials.
+The local result for the Weierstrass network does not give global convergence of the iteration;
+one random real $N=100$ case diverged in the first steps for $h\ge1$.
+
+\begin{proposition}[Noise floor]\label{prop:noise}
+Add white noise of strength $\sigma$ to the state, $dz=-F(z)\,dt+\sigma\,dB$ with $\mathbb E|dB_i|^2=dt$.
+Near a simple root the error is an Ornstein--Uhlenbeck process with drift matrix $A=F'(r)$, and its
+stationary covariance $\Sigma$ solves $A\Sigma+\Sigma A^H=\sigma^2I$. Hence the rms error is
+\[
+\text{Weierstrass: }\ \sigma\sqrt{N/2}\quad(A=I),\qquad\text{gradient: }\ \sigma\sqrt{\tfrac12\operatorname{tr}(J^HJ)^{-1}}\quad(A=J^HJ).
+\]
+\end{proposition}
+The Weierstrass floor does not depend on the polynomial; the gradient floor grows like
+$1/\sigma_{\min}(J)$, up to $10^{21}\sigma$ for the clustered $N=100$ polynomials. Euler--Maruyama runs
+agree with the prediction to within 10\%, except one cluster case at $\sigma=10^{-3}$, where the noise is
+as large as the root spacing and the linearisation no longer applies.
+
+\begin{proposition}[Weight precision]\label{prop:quant}
+If the coefficients (the network's weights) are stored with $b$ mantissa bits, every network above
+converges to the roots of the stored polynomial, whatever its dynamics. To first order each root moves
+by at most $\kappa(r)\,|r|\,2^{-b}$, with $\kappa(r)=\sum_k|a_k||r|^k/(|r||p'(r)|)$.
+\end{proposition}
+On the 138 scaling polynomials, the measured error divided by $\kappa_{\max}2^{-b}$ has median 0.14 and
+maximum 0.40 for random coefficients at every $b$. Random polynomials need about 24 bits for root
+errors below $10^{-6}$; Wilkinson $N\ge15$ and most clusters do not reach that even with 32 bits. So
+preconditioning removes the conditioning from the \emph{dynamics} and from state noise, but not from
+the weights: precision is the hardware limit. Script: \texttt{cvhn\_extras.py step|noise|quant}.
+
 \section{What is proved, and what is not}
 
 \begin{center}
@@ -476,16 +578,20 @@ Bounded, global, converges to one equilibrium & proved & proved\\
 Every stable equilibrium is a root; ghosts unstable & proved & proved\\
 Converges to a root from every start & \textbf{false} (start at a critical point) & \textbf{false} (two equal neurons)\\
 Ghosts are strict saddles & yes if $p''(c)\ne0$ (a simple critical point; the exceptional set is explicit anyway) & proved for single-pair ghosts; in general iff some $\beta_2^{(a)}\ne0$; all 324 ghosts found numerically are\\
-Converges to a root from almost every start & proved, exceptional set = finitely many curves & proved whenever all ghosts are strict saddles (generic; not proved for every $p$)\\
+Converges to a root from almost every start & proved, exceptional set = finitely many curves & proved for almost every $p$ (Theorem~\ref{thm:generic}); for the exceptional $p$ the ghost can be a degenerate saddle\\
+Degenerate (monkey-saddle) ghosts & --- & exist (explicit examples), measure-zero set of $p$; basin not proved empty, none of 1350 starts reached one\\
+Largest stable step, noise floor & $2/\max|p'|^2$ & $2/\sigma_{\max}^2$; floor $\propto1/\sigma_{\min}$\\
 Exponential rate near simple roots & $|p'(r)|^2$ & $\sigma_{\min}(J)^2$\\
 Preconditioned network \eqref{eq:lm} & --- & same Lyapunov and convergence results\\
-Weierstrass limit \eqref{eq:w} & --- & exact: $\E=\E_0e^{-2\eta t}$; roots reached from almost every start\\\hline
+Weierstrass limit \eqref{eq:w} & --- & exact: $\E=\E_0e^{-2\eta t}$; roots reached from almost every start; discrete step $0<h<2$; noise floor $\sigma\sqrt{N/2}$\\\hline
 \end{tabular}
 \end{center}
 
-The only open case is a ghost at which every cluster has $\beta_2^{(a)}=0$, a degenerate ``monkey
-saddle''. That needs a cluster of three or more coincident neurons with an extra coincidence among
-the coefficients. We expect it to be non-generic, but have not proved it; the numerical search found none.
+What is still open: for the measure-zero set of polynomials that have a degenerate ghost, we have
+not proved that the ghost attracts only a measure-zero set of starts. The model computation after
+Theorem~\ref{thm:generic} and the 1350 test runs both say it does. Global convergence of the
+\emph{discrete} Weierstrass iteration is also not proved (it is a long-standing open question for
+Durand--Kerner); only the local step-size result is.
 
 \begin{remark}[Hopfield form with a leak]
 This note treats the gradient form \eqref{eq:flow} that the simulation integrates. If the network is

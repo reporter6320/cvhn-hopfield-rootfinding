@@ -277,8 +277,8 @@ equally spaced on |z| = ρ, with an offset of π/(2N) (Aberth's choice). Here ρ
   saddles. The number of negative Hessian eigenvalues is always exactly Σ(m_a − 1), as predicted. For
   the 84 single-pair ghosts the Hessian eigenvalues on the pair's plane equal ±|γ| to 2e-10, as the
   proof gives. Proved: every ghost whose only coincidence is one pair is a strict saddle. If all
-  ghosts are strict saddles, the network reaches the roots from almost every start. The one case
-  not covered is a degenerate saddle at a cluster of 3 or more neurons, which never occurred.
+  ghosts are strict saddles, the network reaches the roots from almost every start. The case
+  left open here (a degenerate saddle at a cluster of 3 or more neurons) is settled in the next section.
 - A side observation: in full coordinates a ghost cannot even be held. The solver's rounding
   breaks the z₁ = z₂ symmetry at the 1e-16 level, and the neurons separate and run to the roots.
   Ghosts had to be found by integrating inside the stratum.
@@ -329,3 +329,94 @@ grad, LM and W are the Vieta networks above; one = one neuron + deflation. Wall 
 
 ![precond](output/fig9_precond.png)
 ![precond time](output/fig10_precond_time.png)
+
+
+## Remaining analyses: standard solvers, discrete time, noise, weight precision, degenerate ghosts
+
+Script: [`cvhn_extras.py`](cvhn_extras.py) (`python3 cvhn_extras.py all`, about 10 min on 4 cores; needs
+mpmath for the reference roots). Data: `output/extras_{compare,step,quant,noise,ghost}.json`.
+Proofs: sections 8, 9 and 11 of [`proof/cvhn_convergence_proof.pdf`](proof/cvhn_convergence_proof.pdf).
+
+### What we found
+
+- **Standard solvers (item 6).** On the same 138 polynomials, judged by the same accuracy test
+  against 60-digit reference roots: Aberth 138/138, Durand–Kerner 132, numpy.roots 129, Weierstrass
+  network 123, one neuron + deflation 126, the paper's gradient network 77. Aberth is the only method
+  that solves every polynomial, including the N = 100 clusters, where numpy.roots (companion-matrix
+  eigenvalues) fails from N = 50 and Durand–Kerner overflows at N ≥ 75. At N = 100 Aberth takes about 6 ms;
+  the Weierstrass network takes 1 to 10 s *to simulate*. That wall-clock gap says nothing about analog
+  hardware, where the network time (t ≈ 30 to 95, independent of N) is what counts. The networks are
+  not a better way to find roots on a CPU; their case is parallel analog hardware.
+- **Discrete time (item 4).** Proved and checked:
+  - gradient network: stable iff h < 2/σ_max(J)², sharp in all 14 tested cases (0.9 × bound contracts, 1.1 × does not);
+    it then needs about ½·cond(J)²·ln(1/ε) steps, which is the conditioning bottleneck again;
+  - Weierstrass network: linearisation (1 − h)I for *every* polynomial, so stable iff 0 < h < 2, quadratic at
+    h = 1 (Durand–Kerner). From circle starts it converged in 42/42 cases at h = 0.5, 41/42 at h = 1 and 1.5,
+    39/42 at h = 1.9, 0/42 at h = 2.1, with the fewest iterations at h = 1. One random real N = 100 case
+    blew up in the first steps for h ≥ 1: the step result is local, not global;
+  - one neuron: h < 2/max|p′(r)|², which is as small as 1e-150 at N = 20 to 100. A fixed-step one-neuron
+    network is impractical; it needs the Newton-time rescaling we used in the simulations.
+- **Analog noise (item 5).** With white noise σ on the state, the error near the roots settles at
+  σ√(N/2) for the Weierstrass network, for any polynomial, and at σ·√(½ tr (JᴴJ)⁻¹) for the gradient
+  network, which reaches 10⁶ to 10²¹ σ on the clustered polynomials. Euler–Maruyama runs agree within
+  10 % (one exception: a cluster at σ = 1e-3, where the noise is as large as the root spacing).
+- **Weight precision (item 5).** Every network converges to the roots of the *stored* polynomial, so
+  b-bit weights move each root by about κ·2^-b whatever the dynamics. Measured error / (κ·2^-b): median 0.14,
+  max 0.40 on random polynomials. Random polynomials need about 24 bits for 1e-6 accuracy; Wilkinson
+  N ≥ 15 and most clusters do not reach it even at 32 bits. Preconditioning removes conditioning
+  from the dynamics and from state noise, but not from the weights: precision is the hardware limit.
+- **Degenerate ghosts (the open case).** They exist: a triple cluster with β₂ = 0 can be built on
+  purpose (N = 5, 6, 8; gradient 1e-15, β₃ = 0.01 to 0.07, Hessian with 4 zero and no negative eigenvalues).
+  New theorem: the polynomials that have one form a set of measure zero (a dimension count:
+  N − s complex parameters map onto the N coefficients). So for almost every polynomial, almost every start
+  reaches the roots: this is now proved, not conditional. At the built examples, 1350 starts at distances
+  0.01, 0.1 and 1 all reached the roots, none the ghost; a model computation on the leading cubic agrees.
+  Still not proved: that the basin of a degenerate ghost has measure zero.
+
+### Solved counts (same 138 polynomials)
+
+Median wall clock in seconds for numpy, Aberth and the W network (ODE simulation).
+
+| Family | N | numpy.roots | Aberth | Durand–Kerner | W network | one neuron | grad network | wall numpy | wall Aberth | wall W |
+|---|---|---|---|---|---|---|---|---|---|---|
+| random complex | 5 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 0.0009 | 0.0004 | 0.044 |
+|  | 10 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 0.0002 | 0.0005 | 0.07 |
+|  | 15 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 0.0002 | 0.0007 | 0.1 |
+|  | 20 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 0.0004 | 0.0006 | 0.14 |
+|  | 30 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 0.0006 | 0.001 | 0.22 |
+|  | 50 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 0.002 | 0.002 | 0.48 |
+|  | 75 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 0/3 | 0.004 | 0.005 | 1.9 |
+|  | 100 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 0/3 | 0.01 | 0.006 | 2.4 |
+| random real | 5 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 0.0001 | 0.0004 | 0.059 |
+|  | 10 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 0.0002 | 0.0006 | 0.11 |
+|  | 15 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 0.0003 | 0.0008 | 0.1 |
+|  | 20 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 0.0004 | 0.001 | 0.16 |
+|  | 30 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 0.0006 | 0.001 | 0.25 |
+|  | 50 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 0.002 | 0.002 | 0.27 |
+|  | 75 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 0/3 | 0.004 | 0.005 | 0.74 |
+|  | 100 | 3/3 | 3/3 | 3/3 | 3/3 | 2/3 | 0/3 | 0.01 | 0.006 | 0.8 |
+| Wilkinson | 5 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 0.0002 | 0.0007 | 0.082 |
+|  | 10 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 0/2 | 0.0002 | 0.2 | 1 |
+|  | 15 | 2/2 | 2/2 | 2/2 | 0/2 | 2/2 | 0/2 | 0.0002 | 0.3 | 16 |
+|  | 20 | 2/2 | 2/2 | 2/2 | 0/2 | 0/2 | 0/2 | 0.0004 | 0.6 | 18 |
+| cluster | 5 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 1/6 | 0.0002 | 0.1 | 0.81 |
+|  | 10 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 0/6 | 0.0002 | 0.2 | 13 |
+|  | 15 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 0/6 | 0.0003 | 0.2 | 15 |
+|  | 20 | 6/6 | 6/6 | 6/6 | 4/6 | 6/6 | 0/6 | 0.0003 | 0.2 | 18 |
+|  | 30 | 4/4 | 4/4 | 4/4 | 2/4 | 3/4 | 0/4 | 0.0007 | 0.4 | 22 |
+|  | 50 | 1/4 | 4/4 | 4/4 | 1/4 | 2/4 | 0/4 | 0.002 | 0.6 | 33 |
+|  | 75 | 0/3 | 3/3 | 0/3 | 1/3 | 2/3 | 0/3 | 0.004 | 0.9 | 60 |
+|  | 100 | 0/3 | 3/3 | 0/3 | 1/3 | 0/3 | 0/3 | 0.01 | 1 | 60 |
+| roots of unity | 5 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 0.0001 | 0.0003 | 0.11 |
+|  | 10 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 0.0002 | 0.0004 | 0.22 |
+|  | 15 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 0.0003 | 0.0004 | 0.22 |
+|  | 20 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 0.0003 | 0.0006 | 0.3 |
+|  | 30 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 0.003 | 0.0008 | 0.42 |
+|  | 50 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 0/2 | 0.002 | 0.001 | 0.62 |
+|  | 75 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 0/2 | 0.003 | 0.002 | 1 |
+|  | 100 | 2/2 | 2/2 | 2/2 | 2/2 | 0/2 | 0/2 | 0.02 | 0.002 | 10 |
+
+![compare](output/fig11_compare.png)
+![step](output/fig12_step.png)
+![quant](output/fig13_quant.png)
+![noise](output/fig14_noise.png)

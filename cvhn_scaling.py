@@ -120,6 +120,12 @@ def flow(rhs, z0, event, T=1e15, max_nfev=200_000, wall=60.0, rtol=1e-10, atol=1
     except _Budget:
         y = st["y"]
         return y[:n] + 1j * y[n:], st["t"], st["n"], "budget"
+    except ValueError:
+        # the event root-finder can fail when the event function is at rounding noise; the
+        # state is then already at the stopping threshold or within noise of it
+        y = st["y"]
+        z = y[:n] + 1j * y[n:]
+        return z, st["t"], st["n"], ("converged" if event(z) <= 0.5 else "fail")
     y = sol.y[:, -1]
     reason = "converged" if len(sol.t_events[0]) else ("T" if sol.status == 0 else "fail")
     return y[:n] + 1j * y[n:], sol.t[-1], st["n"], reason

@@ -9,7 +9,7 @@
 \large Reproduction of Section~4 of ``Complex-Valued Hopfield Networks: Theory and Applications''\\
 and of ``New Section --- When Can a Complex-Valued Hopfield Network Get Stuck?''}
 \author{}
-\date{8 December 2026 (scaling study added 10 December 2026)}
+\date{8 December 2026 (scaling study and preconditioned network added 10 December 2026)}
 \begin{document}
 \maketitle
 
@@ -352,6 +352,103 @@ five polynomials all finished in 23--38\,s in an earlier run on an idle machine;
 the cores with a long Vieta run.
 \end{enumerate}
 
+\section{A preconditioned network, start design and ghost saddles}\label{sec:precond}
+The scaling study points at one bottleneck, the conditioning of the Vieta Jacobian. We therefore
+tested a preconditioned network on the same 138 polynomials (\texttt{cvhn\_precond.py}), and checked
+the ghost equilibria (\texttt{cvhn\_ghosts.py}). The proofs are in Sections 8--10 of the convergence note
+(\texttt{proof/cvhn\_convergence\_proof.pdf}).
+
+\paragraph{Networks.} \emph{grad}: the paper's $\dot z=-J^Hf$. \emph{LM}:
+$\dot z=-(J^HJ+\mu I)^{-1}J^Hf$ with $\mu=(\lVert f\rVert/\lVert c\rVert)^2\lVert J\rVert_F^2$; $\E$ remains a
+Lyapunov function with the same equilibria. \emph{W}: the limit $\mu\to0$,
+\[
+\dot z_i=-\frac{p(z_i)}{a_N\prod_{j\ne i}(z_i-z_j)},
+\]
+the continuous Weierstrass (Durand--Kerner) network. It costs $O(N^2)$ per step, and it has the exact
+solution $f(z(t))=f(z_0)e^{-t}$, so $\E(t)=\E_0e^{-2t}$ for every polynomial. Starts: \emph{disc}
+(uniform in $|z|<\rho$, as in Section~\ref{sec:scaling}) and \emph{circle} (equally spaced on
+$|z|=\rho$, offset $\pi/(2N)$).
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig9_precond.png}
+\caption{Fraction of polynomials solved, by network and start design. Colours as in Fig.~7.}
+\end{figure}
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\caption{Polynomials solved (same polynomials and seeds as Table~\ref{tab:scaling}) and median wall
+clock in seconds. Budgets: grad 120\,s; LM, W and one neuron 60\,s.}
+\begin{tabular}{lr|rrrrrrr|rr}\toprule
+Family & $N$ & grad disc & grad circle & LM circle & W disc & W circle & one disc & one circle & wall grad & wall W\\\midrule
+random complex & 5 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 0.29 & 0.044\\
+ & 10 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 0.67 & 0.07\\
+ & 15 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 1.7 & 0.1\\
+ & 20 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 3.5 & 0.14\\
+ & 30 & 4/4 & 4/4 & 4/4 & 4/4 & 4/4 & 4/4 & 4/4 & 9.7 & 0.22\\
+ & 50 & 4/4 & 4/4 & 4/4 & 4/4 & 4/4 & 4/4 & 4/4 & 43 & 0.48\\
+ & 75 & 0/3 & 0/3 & 0/3 & 3/3 & 3/3 & 3/3 & 3/3 & 120 & 1.9\\
+ & 100 & 0/3 & 0/3 & 0/3 & 3/3 & 3/3 & 3/3 & 3/3 & 121 & 2.4\\
+\midrule
+random real & 5 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 1.1 & 0.059\\
+ & 10 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 8 & 0.11\\
+ & 15 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 4.7 & 0.1\\
+ & 20 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 10 & 0.16\\
+ & 30 & 4/4 & 4/4 & 4/4 & 4/4 & 4/4 & 4/4 & 4/4 & 71 & 0.25\\
+ & 50 & 4/4 & 4/4 & 4/4 & 4/4 & 4/4 & 4/4 & 4/4 & 120 & 0.27\\
+ & 75 & 0/3 & 0/3 & 0/3 & 3/3 & 3/3 & 3/3 & 3/3 & 121 & 0.74\\
+ & 100 & 0/3 & 0/3 & 0/3 & 3/3 & 3/3 & 2/3 & 3/3 & 121 & 0.8\\
+\midrule
+Wilkinson & 5 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 18 & 0.082\\
+ & 10 & 0/2 & 0/2 & 0/2 & 2/2 & 2/2 & 2/2 & 2/2 & 120 & 1\\
+ & 15 & 0/2 & 0/2 & 0/2 & 0/2 & 0/2 & 2/2 & 2/2 & 120 & 16\\
+ & 20 & 0/2 & 0/2 & 0/2 & 0/2 & 0/2 & 0/2 & 0/2 & 120 & 18\\
+\midrule
+cluster & 5 & 1/6 & 1/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 85 & 0.81\\
+ & 10 & 0/6 & 0/6 & 6/6 & 6/6 & 6/6 & 6/6 & 6/6 & 96 & 13\\
+ & 15 & 0/6 & 0/6 & 2/6 & 6/6 & 6/6 & 6/6 & 6/6 & 94 & 15\\
+ & 20 & 0/6 & 0/6 & 2/6 & 4/6 & 4/6 & 6/6 & 6/6 & 120 & 18\\
+ & 30 & 0/4 & 0/4 & 0/4 & 1/4 & 2/4 & 3/4 & 3/4 & 120 & 22\\
+ & 50 & 0/4 & 0/4 & 0/4 & 1/4 & 1/4 & 2/4 & 2/4 & 120 & 33\\
+ & 75 & 0/3 & 0/3 & 0/3 & 1/3 & 1/3 & 2/3 & 2/3 & 121 & 60\\
+ & 100 & 0/3 & 0/3 & 0/3 & 1/3 & 1/3 & 0/3 & 0/3 & 121 & 60\\
+\midrule
+$z^N-1$ & 5 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 0.61 & 0.11\\
+ & 10 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 3.8 & 0.22\\
+ & 15 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 10 & 0.22\\
+ & 20 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 35 & 0.3\\
+ & 30 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 89 & 0.42\\
+ & 50 & 0/2 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 2/2 & 120 & 0.62\\
+ & 75 & 0/2 & 2/2 & 0/2 & 2/2 & 2/2 & 2/2 & 2/2 & 121 & 1\\
+ & 100 & 0/2 & 2/2 & 0/2 & 2/2 & 2/2 & 0/2 & 2/2 & 120 & 10\\
+\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig10_precond_time.png}
+\caption{Left: wall clock per polynomial, paper's network with disc starts (open squares) against the
+Weierstrass network with circle starts (filled). Right: network time to converge, solved runs only.}
+\end{figure}
+
+\paragraph{Findings.}
+\begin{enumerate}
+\item The Weierstrass network solved all 76 random polynomials up to $N=100$ (error $\le5\times10^{-13}$)
+in network time $t\approx30$--$95$ at every degree, with 2.4\,s of wall clock at $N=100$. The paper's
+network needed 21 minutes there, so this is about 500 times faster.
+\item It also solves what the gradient network cannot: near-repeated clusters up to $N=15$ (gradient:
+0 of 6 from $N=10$) and Wilkinson $N=10$. The remaining failures are simulation-budget cut-offs:
+near-collisions along the homotopy make the ODE stiff to integrate, but they do not change the network
+time. Wilkinson $N\ge15$ is also at the edge of double precision. One neuron with deflation remains the
+most robust on Wilkinson and on large clusters.
+\item Circle starts remove the flat-region problem: the gradient network then solves $z^N-1$ for every
+$N\le100$ (0 of 2 from $N=50$ with disc starts), and runs 5 to 70 times faster. They do not help with
+ill-conditioning, and for one neuron with deflation they inflate the network time.
+\item LM works on well-conditioned polynomials up to $N=50$ and on clusters up to $N=10$, but each step
+needs an $O(N^3)$ solve.
+\item All 324 ghosts found ($N=3$--$12$, 8 coincidence patterns) are strict saddles, with exactly
+$\sum_a(m_a-1)$ negative Hessian eigenvalues. For single pairs the eigenvalues are $\pm|\gamma|$ to
+$2\times10^{-10}$, as proved. In full coordinates a ghost cannot even be held: rounding breaks the
+symmetry and the neurons run to the roots.
+\end{enumerate}
+
 \section{Conclusion}
 The simulation confirms the paper's method: with Hermitian $W=A^HA$ and $\theta=A^Hb$, the
 continuous CVHN finds real and complex roots, the Vieta network finds all roots in one run, and in
@@ -362,6 +459,8 @@ The scaling study (Section~\ref{sec:scaling}) shows that, for well-conditioned p
 100, the network time does not grow with the degree; the cost of simulating it does. One neuron with
 deflation is the practical choice at large $N$. The Vieta network is limited by the conditioning of
 its Jacobian, which blows up for clustered or Wilkinson-type roots long before the roots themselves
-become hard to compute.
+become hard to compute. Preconditioning removes that limit: the continuous Weierstrass network,
+the $\mu\to0$ limit of a Levenberg--Marquardt Hopfield network, decays exactly as $\E_0e^{-2t}$ and
+solved every random polynomial up to degree 100 about 500 times faster than the gradient network.
 
 \end{document}

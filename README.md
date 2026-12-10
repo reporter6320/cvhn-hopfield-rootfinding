@@ -22,6 +22,12 @@ It reproduces:
    decreases, every trajectory converges to one equilibrium, only roots are stable, and one neuron
    reaches a root from almost every start; numerical checks in `proof/convergence_checks.py`.
 
+5. **A preconditioned network and ghost analysis** (`cvhn_precond.py`, `cvhn_ghosts.py`): the
+   continuous Weierstrass (Durand–Kerner) network, the μ → 0 limit of a Levenberg–Marquardt Hopfield
+   network, against the paper's gradient network, with disc and circle starts, on the same 138 polynomials;
+   and a search for ghost equilibria of the Vieta network (all strict saddles).
+   See [the section in `results.md`](results.md#preconditioned-network-start-design-and-ghost-saddles).
+
 The papers themselves are not included in this repository.
 
 A summary of the numbers is in [`results.md`](results.md), and a full write-up is in
@@ -60,6 +66,8 @@ python3 cvhn_scaling.py --out my_run              # full study, 138 polynomials
 python3 cvhn_scaling.py --quick --out my_run      # 2 polynomials per row, shorter budgets
 python3 cvhn_scaling.py --long 75 77 1500         # one Vieta run, N = 75, seed 77, 1500 s budget
 python3 cvhn_scaling.py --replot --out my_run     # redraw the figures from my_run/scaling.json
+python3 cvhn_precond.py --out my_run              # needs my_run/scaling.json; about 1.5 h on 4 cores
+python3 cvhn_ghosts.py --out my_run               # about 10 min
 ```
 Running with `--out output` overwrites the reference results committed in `output/`;
 use another folder (for example `my_run`) to compare your run against them.
@@ -87,16 +95,21 @@ use another folder (for example `my_run`) to compare your run against them.
 | 6 | Step size of the discrete network | [`fig6_step_size_bifurcation.png`](output/fig6_step_size_bifurcation.png) | Convergence below 2/L; period-2 cycles appear just above 2/\|p′(2)\|². |
 | 7 | No Hopf bifurcation | (numbers in `results.json`) | For random Hermitian W the Jacobian has only real eigenvalues; a non-Hermitian W gives complex pairs. |
 | 8 | Scaling, N = 5 to 100 (`cvhn_scaling.py`) | [`fig7_scaling.png`](output/fig7_scaling.png), [`fig8_scaling_conditioning.png`](output/fig8_scaling_conditioning.png) | Success rate, wall clock, accuracy and network time against degree for one neuron + deflation and the Vieta network; integration time follows 30/(slowest local rate); Vieta Jacobian conditioning vs root conditioning. |
+| 9 | Preconditioned network (`cvhn_precond.py`) | [`fig9_precond.png`](output/fig9_precond.png), [`fig10_precond_time.png`](output/fig10_precond_time.png) | Weierstrass / LM networks and circle starts against the paper's network on the 138 polynomials. |
+| 10 | Ghost equilibria (`cvhn_ghosts.py`) | (data in `ghosts.json`) | 324 ghosts, all strict saddles; Hessian matches the proof. |
 
 ## Files
 
 ```
 cvhn_rootfinding.py   the simulation (all 7 experiments)
 cvhn_scaling.py       scaling study, degrees 5 to 100 (imports nothing from the first script)
+cvhn_precond.py       preconditioned / Weierstrass network and circle starts (uses cvhn_scaling.py)
+cvhn_ghosts.py        ghost equilibria of the Vieta network and their Hessians
 requirements.txt      numpy, scipy, matplotlib
 results.md            results tables, compared with the values in the papers
 output/               reference run: 8 figures, results.json (seed 2026, full run),
-                      scaling.json and scaling_long.json (scaling study)
+                      scaling.json and scaling_long.json (scaling study),
+                      precond.json, ghosts.json, fig9, fig10 (preconditioned network)
 report/               write-up in LaTeX and PDF
 proof/                convergence proof (LaTeX + PDF) and its numerical checks
 ```

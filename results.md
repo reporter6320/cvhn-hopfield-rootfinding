@@ -6,6 +6,7 @@ Script: [`cvhn_rootfinding.py`](cvhn_rootfinding.py) (`python3 cvhn_rootfinding.
 `--quick` for a 2-min run). Raw numbers: [`output/results.json`](output/results.json).
 Write-up: [`report/cvhn_rootfinding_report.pdf`](report/cvhn_rootfinding_report.pdf) (LaTeX source alongside).
 Convergence proof (Lyapunov): [`proof/cvhn_convergence_proof.pdf`](proof/cvhn_convergence_proof.pdf).
+Preconditioned (Weierstrass) network, circle starts, ghost saddles: [below](#preconditioned-network-start-design-and-ghost-saddles).
 Scaling study (degrees 5 to 100): [below](#scaling-to-bigger-polynomials-n--5-to-100), script [`cvhn_scaling.py`](cvhn_scaling.py).
 
 ## Model
@@ -229,3 +230,102 @@ One neuron, multi-start without deflation (random starts until every root is hit
 
 ![scaling](output/fig7_scaling.png)
 ![conditioning](output/fig8_scaling_conditioning.png)
+
+## Preconditioned network, start design and ghost saddles
+
+Scripts: [`cvhn_precond.py`](cvhn_precond.py) (same 138 polynomials and seeds as the scaling study,
+about 1.5 h on 4 cores) and [`cvhn_ghosts.py`](cvhn_ghosts.py). Data: [`output/precond.json`](output/precond.json),
+[`output/ghosts.json`](output/ghosts.json). Proofs: sections 8 to 10 of
+[`proof/cvhn_convergence_proof.pdf`](proof/cvhn_convergence_proof.pdf).
+
+**Networks compared** (all on the Vieta energy E = ½‖e(z) − c‖²):
+
+- **grad**: the paper's network, dz/dt = −Jᴴf.
+- **LM**: dz/dt = −(JᴴJ + μI)⁻¹Jᴴf with μ = (‖f‖/‖c‖)²‖J‖²_F. E is still a Lyapunov function
+  (dE/dt = −gᴴ(JᴴJ + μI)⁻¹g, g = Jᴴf) with the same equilibria.
+- **W** (the μ → 0 limit): dz_i/dt = −p(z_i) / (a_N ∏_{j≠i}(z_i − z_j)), the continuous-time
+  Weierstrass / Durand–Kerner method. Each neuron needs only p at its own state and its distances to
+  the other neurons: O(N²) per step, with no matrix to invert. Exact solution: f(z(t)) = f(z₀)e^{−t}, so
+  E(t) = E₀e^{−2t} for every polynomial, and the neurons are the roots of p + e^{−t}(q₀ − p),
+  q₀ = ∏(x − z₀ᵢ).
+
+**Starts:** *disc* is uniform in |z| < ρ (the scaling study's starts). *Circle* puts the neurons
+equally spaced on |z| = ρ, with an offset of π/(2N) (Aberth's choice). Here ρ = |a₀/a_N|^{1/N}.
+
+### What we found
+
+- **The Weierstrass network removes the bottleneck for well-conditioned polynomials.** It solved
+  all 76 random polynomials up to N = 100, accurate to 1e-12 or better, in network time t ≈ 30 to 95 at
+  every degree. Wall clock at N = 100 is 2.4 s, against a 120 s budget overrun for the paper's network,
+  which needed 21 min in a long run. That is about 500 times faster.
+- **It also handles conditioning the paper's network cannot.** Near-repeated clusters: all solved
+  up to N = 15, against 0 of 6 for the gradient network from N = 10. Wilkinson N = 10: solved, against 0 of 2.
+  The failures that remain (clusters at N ≥ 20, Wilkinson at N ≥ 15) are simulation-budget cut-offs;
+  Wilkinson N ≥ 15 is also at the edge of double precision (numpy.roots is off by 6e-7 and 1.4e-3 there).
+  Near-collisions along the homotopy make the ODE stiff to integrate, but they do not change the
+  network time.
+  One neuron with deflation is still the most robust on Wilkinson (solved up to N = 15) and on large clusters.
+- **Circle starts fix the flat-region problem.** With circle starts the paper's gradient network solves
+  z^N − 1 at every N up to 100, against 0 of 2 from N = 50 with disc starts, and it runs
+  faster in wall clock (5 times at random N = 50, 70 times on z^N − 1 at N = 30). They do not help with ill-conditioning. For one neuron with deflation they
+  barely change success or wall clock, but the network time grows to 10⁶ to 10¹⁶ for N ≥ 50, so disc
+  starts are better there.
+- **LM** works up to N = 50 on well-conditioned polynomials and on clusters up to N = 10 (6 of 6). Each step
+  needs an O(N³) solve, so it hits the budget at N ≥ 75. It is mainly useful for the theory: it is the
+  regularised network that is defined everywhere.
+- **Ghosts (item 2):** 324 ghost equilibria found across N = 3 to 12 and 8 coincidence patterns, all strict
+  saddles. The number of negative Hessian eigenvalues is always exactly Σ(m_a − 1), as predicted. For
+  the 84 single-pair ghosts the Hessian eigenvalues on the pair's plane equal ±|γ| to 2e-10, as the
+  proof gives. Proved: every ghost whose only coincidence is one pair is a strict saddle. If all
+  ghosts are strict saddles, the network reaches the roots from almost every start. The one case
+  not covered is a degenerate saddle at a cluster of 3 or more neurons, which never occurred.
+- A side observation: in full coordinates a ghost cannot even be held. The solver's rounding
+  breaks the z₁ = z₂ symmetry at the 1e-16 level, and the neurons separate and run to the roots.
+  Ghosts had to be found by integrating inside the stratum.
+
+### Solved counts (same 138 polynomials)
+
+grad, LM and W are the Vieta networks above; one = one neuron + deflation. Wall clock in seconds
+(median). Budgets: grad 120 s, LM, W and one 60 s.
+
+| Family | N | grad disc | grad circle | LM circle | W disc | W circle | one disc | one circle | wall: grad disc | wall: W circle |
+|---|---|---|---|---|---|---|---|---|---|---|
+| random complex | 5 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 0.29 | 0.044 |
+|  | 10 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 0.67 | 0.07 |
+|  | 15 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 1.7 | 0.1 |
+|  | 20 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 3.5 | 0.14 |
+|  | 30 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 9.7 | 0.22 |
+|  | 50 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 43 | 0.48 |
+|  | 75 | 0/3 | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 | 120 | 1.9 |
+|  | 100 | 0/3 | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 | 121 | 2.4 |
+| random real | 5 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 1.1 | 0.059 |
+|  | 10 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 8 | 0.11 |
+|  | 15 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 4.7 | 0.1 |
+|  | 20 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 10 | 0.16 |
+|  | 30 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 71 | 0.25 |
+|  | 50 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 120 | 0.27 |
+|  | 75 | 0/3 | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 | 121 | 0.74 |
+|  | 100 | 0/3 | 0/3 | 0/3 | 3/3 | 3/3 | 2/3 | 3/3 | 121 | 0.8 |
+| Wilkinson | 5 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 18 | 0.082 |
+|  | 10 | 0/2 | 0/2 | 0/2 | 2/2 | 2/2 | 2/2 | 2/2 | 120 | 1 |
+|  | 15 | 0/2 | 0/2 | 0/2 | 0/2 | 0/2 | 2/2 | 2/2 | 120 | 16 |
+|  | 20 | 0/2 | 0/2 | 0/2 | 0/2 | 0/2 | 0/2 | 0/2 | 120 | 18 |
+| cluster | 5 | 1/6 | 1/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 85 | 0.81 |
+|  | 10 | 0/6 | 0/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 96 | 13 |
+|  | 15 | 0/6 | 0/6 | 2/6 | 6/6 | 6/6 | 6/6 | 6/6 | 94 | 15 |
+|  | 20 | 0/6 | 0/6 | 2/6 | 4/6 | 4/6 | 6/6 | 6/6 | 120 | 18 |
+|  | 30 | 0/4 | 0/4 | 0/4 | 1/4 | 2/4 | 3/4 | 3/4 | 120 | 22 |
+|  | 50 | 0/4 | 0/4 | 0/4 | 1/4 | 1/4 | 2/4 | 2/4 | 120 | 33 |
+|  | 75 | 0/3 | 0/3 | 0/3 | 1/3 | 1/3 | 2/3 | 2/3 | 121 | 60 |
+|  | 100 | 0/3 | 0/3 | 0/3 | 1/3 | 1/3 | 0/3 | 0/3 | 121 | 60 |
+| roots of unity | 5 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 0.61 | 0.11 |
+|  | 10 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 3.8 | 0.22 |
+|  | 15 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 10 | 0.22 |
+|  | 20 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 35 | 0.3 |
+|  | 30 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 89 | 0.42 |
+|  | 50 | 0/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 120 | 0.62 |
+|  | 75 | 0/2 | 2/2 | 0/2 | 2/2 | 2/2 | 2/2 | 2/2 | 121 | 1 |
+|  | 100 | 0/2 | 2/2 | 0/2 | 2/2 | 2/2 | 0/2 | 2/2 | 120 | 10 |
+
+![precond](output/fig9_precond.png)
+![precond time](output/fig10_precond_time.png)

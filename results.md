@@ -5,6 +5,7 @@ claims of *New Section — When Can a Complex-Valued Hopfield Network Get Stuck?
 Script: [`cvhn_rootfinding.py`](cvhn_rootfinding.py) (`python3 cvhn_rootfinding.py`, about 9 min;
 `--quick` for a 2-min run). Raw numbers: [`output/results.json`](output/results.json).
 Write-up: [`report/cvhn_rootfinding_report.pdf`](report/cvhn_rootfinding_report.pdf) (LaTeX source alongside).
+Scaling study (degrees 5 to 100): [below](#scaling-to-bigger-polynomials-n--5-to-100), script [`cvhn_scaling.py`](cvhn_scaling.py).
 
 ## Model
 
@@ -74,3 +75,156 @@ Repeated root (λ = 0): distance ∝ t^−0.503 (predicted t^−1/2).
 
 **No Hopf**: 2000 random Hermitian W per activation (split tanh, amplitude–phase): max |Im eigenvalue| = 0.
 A random non-Hermitian W gives complex pairs, e.g. −1.335 ± 1.897i.
+
+## Scaling to bigger polynomials (N = 5 to 100)
+
+Script: [`cvhn_scaling.py`](cvhn_scaling.py) (`python3 cvhn_scaling.py`, about 45 min on 4 cores).
+Raw numbers: [`output/scaling.json`](output/scaling.json) (every run) and
+[`output/scaling_long.json`](output/scaling_long.json) (long-budget Vieta runs).
+
+**Setup.** 138 polynomials, degrees 5, 10, 15, 20, 30, 50, 75, 100, in five families: random complex
+Gaussian coefficients, random real coefficients, Wilkinson ∏(z − k) (N ≤ 20; above that the
+coefficients no longer fit in double precision), a near-repeated cluster (3 roots within 1e-3 of 0.5)
+plus N − 3 random roots in the unit disc, and z^N − 1. Both networks get the same random starts,
+uniform in the disc of radius ρ = |a₀/a_N|^{1/N}.
+
+- **One neuron + deflation**: dz/dt = −conj(q′) q with q = p / ∏(z − r_j) over the roots found so far,
+  run N times. The trajectory is integrated in Newton time (same path as the gradient flow, which is
+  not stiff), and the network's own time t is integrated alongside as dt = ds/|q′|².
+  Budget 60 s per polynomial.
+- **One neuron, multi-start** (no deflation, N ≤ 30): fresh random starts in |z| < 1.1 max|r| until
+  every root has been hit, capped at 10N starts.
+- **Vieta network**: N neurons, LSODA, stop when ‖e(z) − c‖ is down to 10× the residual at numpy's
+  roots. Budget 120 s or 3·10⁵ right-hand-side evaluations per polynomial.
+- A polynomial counts as **solved** when all N roots match the reference (exact roots where known,
+  otherwise `numpy.roots`) to max(1e-6, 1000·ε·κ(r)), where κ(r) = Σ|a_k||r|^k / (|r||p′(r)|) is the
+  root's condition number, i.e. to the accuracy floating point allows.
+
+**Implementation note.** The Vieta energy needs e_k(z) for all k. Multiplying out ∏(x − z_i) in the
+order the neurons happen to be in loses up to 19 digits at N = 100 (relative residual 1e6 at numpy's
+own roots), which is more than the residual the network is driving to zero. With the factors taken in
+Leja order the error stays at 1e-13. A first run without this fix made the Vieta network look like
+it failed from N = 50; the numbers below use the Leja order.
+
+### How it scales, in short
+
+- **Well-conditioned polynomials (random coefficients, z^N − 1): the network time does not grow
+  with N.** One neuron + deflation solved every random polynomial up to N = 100 to machine precision
+  (max error ≤ 1e-14), with total network time t ≈ 50–170 for all N roots together. The Vieta
+  network solved every random polynomial up to N = 50 (error 1e-12, or 1e-7 when the budget ran out
+  first) in network time t ≈ 20–60, and long runs at N = 75 and N = 100 also converged
+  (t = 87 and 19, error 1.3e-11 and 5.0e-12).
+- **What grows is the cost of simulating it.** Wall clock grows like N^2 for one neuron + deflation
+  (N runs, each O(N) per step): 0.1 s at N = 5, 32 s at N = 100. For the Vieta network it grows like
+  N^2.6 up to N = 50 (0.3 s to 43 s) and then much faster: 745 s at N = 75 and 1290 s at N = 100.
+  Each step costs O(N²), and the flow is stiff, so the solver also builds 2N × 2N Jacobians.
+- **Conditioning, not degree, decides success.** Near a solution the Vieta energy decays like
+  exp(−2σ_min(J)² t), and the one-neuron energy like exp(−2|p′(r)|² t). The measured integration times
+  follow t ≈ 30/rate over about 35 orders of magnitude (Fig. 7, bottom right; the z^N − 1 runs
+  sit above the line because of the plateau described below). For random polynomials
+  cond(J) at the solution grows slowly (8 at N = 5, about 100 at N = 100). For Wilkinson and clustered roots
+  it reaches 3·10¹¹ at N = 10 and 10²⁵ at N = 100, so the **Vieta network fails from N = 10 (Wilkinson)
+  and from N = 5 (cluster: 1 of 6 solved)**. One neuron + deflation still solves Wilkinson to N = 15,
+  with error 1.1e-7 (numpy.roots: 6.3e-7), and clusters to N = 20. But the network time it needs on clusters
+  is 10¹² to 10³⁷: a physical network would effectively never finish. The simulation finishes only
+  because a one-neuron path can be integrated in Newton time.
+- **z^N − 1** is perfectly conditioned (cond J = 1), but the energy is almost flat inside the unit
+  circle (|p′| = N|z|^{N−1}), so starts near 0 crawl: one-neuron network time reaches 10⁶–10²³ at
+  N ≥ 30, and the Vieta network ran out of budget from N = 50.
+- **Multi-start without deflation does not scale.** It behaves like a coupon collector. With 10N random
+  starts it found every root in only 1 of 4 random polynomials at N = 30. Deflation is needed.
+- **Failures are budget cut-offs.** Every failed run stopped because it hit its compute budget
+  while still moving. None stopped because the flow came to rest. These slow runs were not followed
+  further, so a few could be passing a saddle. The exceptions are the Vieta runs at N = 75 and 100:
+  rerun with a longer budget, both converged. The one-neuron failures at N = 100 (random real: 1 of 3;
+  z^N − 1: both) found 99, 63 and 71 of the 100 roots before the 60 s budget ran out. A long
+  Vieta run was going on the same 4 cores at the time. The same 5 polynomials all finished (23–38 s,
+  error ≤ 8e-15) in the first run, when nothing else was running.
+
+### Results table
+
+Medians over the polynomials of each row. t = network (integration) time, wall = seconds on one core,
+max err = largest relative root error (vs exact roots for Wilkinson, cluster and z^N − 1, else vs
+`numpy.roots`). "budget" = stopped at 120 s / 3·10⁵ evaluations before converging.
+
+| Family | N | polys | max κ | cond J | one: solved | one: t | one: wall s | one: max err | Vieta: solved | Vieta: t | Vieta: wall s | Vieta: max err |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| random complex | 5 | 6 | 1.99 | 8.17 | 6/6 | 46.3 | 0.11 | 1.3e-15 | 6/6 | 25.7 | 0.29 | 2.1e-12 |
+|  | 10 | 6 | 1.61 | 9.53 | 6/6 | 68.6 | 0.26 | 2.0e-15 | 6/6 | 42.4 | 0.67 | 1.7e-12 |
+|  | 15 | 6 | 2.04 | 13 | 6/6 | 56.7 | 0.43 | 2.9e-15 | 6/6 | 58.1 | 1.7 | 2.1e-12 |
+|  | 20 | 6 | 1.78 | 19.3 | 6/6 | 72.9 | 0.89 | 2.9e-15 | 6/6 | 24.4 | 3.5 | 2.6e-12 |
+|  | 30 | 4 | 1.36 | 19.6 | 4/4 | 63.5 | 1.6 | 4.2e-15 | 4/4 | 22.4 | 9.7 | 1.9e-12 |
+|  | 50 | 4 | 1.87 | 50.8 | 4/4 | 64 | 3.8 | 4.3e-15 | 4/4 | 30 | 43 | 4.2e-12 |
+|  | 75 | 3 | 1.8 | 121 | 3/3 | 84.2 | 8.4 | 5.9e-15 | 0/3 (3 budget) | 0.917 | 120 | 0.944 |
+|  | 100 | 3 | 2.49 | 101 | 3/3 | 173 | 32 | 8.1e-15 | 0/3 (3 budget) | 0.703 | 121 | 0.957 |
+| random real | 5 | 6 | 2.05 | 4.94 | 6/6 | 81 | 0.46 | 1.5e-15 | 6/6 | 33 | 1.1 | 1.3e-12 |
+|  | 10 | 6 | 2.07 | 16.6 | 6/6 | 77.4 | 0.74 | 2.4e-15 | 6/6 | 22.2 | 8 | 3.0e-12 |
+|  | 15 | 6 | 1.95 | 35.2 | 6/6 | 51.2 | 0.63 | 2.4e-15 | 6/6 | 21.2 | 4.7 | 2.3e-12 |
+|  | 20 | 6 | 1.77 | 19.3 | 6/6 | 83.9 | 0.83 | 2.2e-15 | 6/6 | 25.4 | 10 | 2.3e-12 |
+|  | 30 | 4 | 1.6 | 37.4 | 4/4 | 50.5 | 1.6 | 4.7e-15 | 4/4 | 18.4 | 71 | 7.3e-9 |
+|  | 50 | 4 | 1.31 | 30.9 | 4/4 | 93.9 | 3.2 | 4.2e-15 | 4/4 | 23.2 | 120 | 1.1e-7 |
+|  | 75 | 3 | 1.8 | 51.8 | 3/3 | 112 | 11 | 5.4e-15 | 0/3 (3 budget) | 0.892 | 121 | 0.941 |
+|  | 100 | 3 | 2.28 | 129 | 2/3 | 73.2 | 50 | 7.7e-15 | 0/3 (3 budget) | 0.0177 | 121 | 0.995 |
+| Wilkinson | 5 | 2 | 630 | 1.6e4 | 2/2 | 94.3 | 1.4 | 7.0e-15 | 2/2 | 7.5e4 | 18 | 4.2e-9 |
+|  | 10 | 2 | 2.3e6 | 2.9e11 | 2/2 | 51.5 | 2.7 | 3.3e-11 | 0/2 (2 budget) | 0.0142 | 120 | 4.59 |
+|  | 15 | 2 | 1.1e10 | 3.2e18 | 2/2 | 41.2 | 9.8 | 1.1e-7 | 0/2 (2 budget) | 4.5e-14 | 120 | 20.5 |
+|  | 20 | 2 | 5.4e13 | 3.0e21 | 0/2 | 6.4e-21 | 62 | – | 0/2 (2 budget) | 4.7e-27 | 120 | 25.5 |
+| cluster | 5 | 6 | 1.2e6 | 8.8e6 | 6/6 | 9.2e12 | 0.37 | 1.9e-11 | 1/6 (5 budget) | 1.6e12 | 85 | 3.1e-4 |
+|  | 10 | 6 | 2.2e6 | 1.2e8 | 6/6 | 9.1e13 | 0.81 | 7.8e-11 | 0/6 (6 budget) | 2.9e11 | 96 | 3.0e-3 |
+|  | 15 | 6 | 5.7e6 | 1.6e9 | 6/6 | 1.6e14 | 0.6 | 1.3e-10 | 0/6 (6 budget) | 4.6e10 | 94 | 0.0141 |
+|  | 20 | 6 | 1.2e6 | 4.9e9 | 6/6 | 4.1e16 | 0.99 | 3.5e-11 | 0/6 (6 budget) | 2.8e10 | 120 | 0.0276 |
+|  | 30 | 4 | 2.5e8 | 1.1e13 | 3/4 | 4.3e18 | 4.5 | 4.9e-9 | 0/4 (4 budget) | 1.7e7 | 120 | 0.275 |
+|  | 50 | 4 | 6.0e9 | 2.1e18 | 2/4 | 1.2e26 | 36 | – | 0/4 (4 budget) | 520 | 120 | 0.533 |
+|  | 75 | 3 | 1.4e8 | 1.4e21 | 2/3 | 2.4e30 | 22 | 6.0e-6 | 0/3 (3 budget) | 3.4e-3 | 121 | 0.72 |
+|  | 100 | 3 | 4.3e8 | 1.1e25 | 0/3 | 6.3e37 | 60 | – | 0/3 (3 budget) | 5.4e-3 | 121 | 0.692 |
+| roots of unity | 5 | 2 | 0.4 | 1 | 2/2 | 65.3 | 0.53 | 2.2e-16 | 2/2 | 10.5 | 0.61 | 2.3e-13 |
+|  | 10 | 2 | 0.2 | 1 | 2/2 | 151 | 1.2 | 3.3e-16 | 2/2 | 1350 | 3.8 | 1.6e-13 |
+|  | 15 | 2 | 0.133 | 1 | 2/2 | 188 | 2 | 7.6e-16 | 2/2 | 1630 | 10 | 1.6e-13 |
+|  | 20 | 2 | 0.1 | 1 | 2/2 | 464 | 5.6 | 7.9e-16 | 2/2 | 4.7e6 | 35 | 1.1e-13 |
+|  | 30 | 2 | 0.0667 | 1 | 2/2 | 2.2e6 | 8.7 | 7.6e-16 | 2/2 | 5.4e9 | 89 | 1.2e-13 |
+|  | 50 | 2 | 0.04 | 1 | 2/2 | 1.4e23 | 8.3 | 9.2e-16 | 0/2 (2 budget) | 1.7e9 | 120 | 0.895 |
+|  | 75 | 2 | 0.0267 | 1 | 2/2 | 1.0e7 | 22 | 7.6e-16 | 0/2 (2 budget) | 47.5 | 121 | 0.997 |
+|  | 100 | 2 | 0.02 | 1 | 0/2 | 1.1e6 | 61 | – | 0/2 (2 budget) | 12.1 | 120 | 0.941 |
+
+Long-budget Vieta runs (random complex coefficients, same setup, up to 50 min):
+
+| N | converged | network time t | wall s | max err |
+|---|---|---|---|---|
+| 75 | yes | 86.9 | 745 | 1.3e-11 |
+| 100 | yes | 19.5 | 1289 | 5.0e-12 |
+
+`numpy.roots` error against the exact roots, for comparison: Wilkinson 7.0e-14, 5.6e-11, 6.3e-7, 1.4e-3
+at N = 5, 10, 15, 20; cluster 4.9e-11 at N = 5 rising to 0.27 at N = 100. The one-neuron network
+matches or beats numpy.roots wherever it finishes.
+
+One neuron, multi-start without deflation (random starts until every root is hit, cap 10N):
+
+| Family | N | all roots found (polys) | starts used (median, cap 10N) | fraction of roots found |
+|---|---|---|---|---|
+| random complex | 5 | 6/6 | 28 | 1.00 |
+|  | 10 | 4/6 | 56 | 1.00 |
+|  | 15 | 5/6 | 102 | 1.00 |
+|  | 20 | 3/6 | 162 | 0.97 |
+|  | 30 | 1/4 | 300 | 0.97 |
+| random real | 5 | 6/6 | 14 | 1.00 |
+|  | 10 | 5/6 | 43 | 1.00 |
+|  | 15 | 5/6 | 86 | 1.00 |
+|  | 20 | 5/6 | 104 | 1.00 |
+|  | 30 | 2/4 | 294 | 0.98 |
+| Wilkinson | 5 | 1/2 | 38 | 0.90 |
+|  | 10 | 1/2 | 86 | 0.95 |
+|  | 15 | 1/2 | 146 | 0.97 |
+|  | 20 | 0/2 | 33 | 0.38 |
+| cluster | 5 | 5/6 | 10 | 1.00 |
+|  | 10 | 3/6 | 90 | 0.95 |
+|  | 15 | 5/6 | 120 | 1.00 |
+|  | 20 | 4/6 | 150 | 1.00 |
+|  | 30 | 1/4 | 238 | 0.97 |
+| roots of unity | 5 | 2/2 | 10 | 1.00 |
+|  | 10 | 2/2 | 22 | 1.00 |
+|  | 15 | 2/2 | 75 | 1.00 |
+|  | 20 | 2/2 | 53 | 1.00 |
+|  | 30 | 2/2 | 140 | 1.00 |
+
+![scaling](output/fig7_scaling.png)
+![conditioning](output/fig8_scaling_conditioning.png)

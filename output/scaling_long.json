@@ -1,0 +1,26 @@
+[
+ {
+  "family": "random complex",
+  "N": 75,
+  "seed": 77,
+  "reason": "converged",
+  "t": 86.92335755009749,
+  "wall": 745.4592928500006,
+  "nfev": 94451,
+  "residual": 9.999997476659825e-13,
+  "max_err": 1.3257179400124182e-11,
+  "frac_roots_ok": 1.0
+ },
+ {
+  "family": "random complex",
+  "N": 100,
+  "seed": 101,
+  "reason": "converged",
+  "t": 19.48823033035337,
+  "wall": 1288.934701739,
+  "nfev": 221243,
+  "residual": 1.0149792239661686e-12,
+  "max_err": 5.013328357750038e-12,
+  "frac_roots_ok": 1.0
+ }
+]

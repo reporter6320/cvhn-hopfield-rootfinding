@@ -12,6 +12,11 @@ It reproduces:
    the Mishra–Kalra cubic, ghost false roots of (z − 2)(z² + λ), the slowdown table, the
    trap-test table, the step-size / period-2 table, and the no-Hopf eigenvalue check.
 
+3. **A scaling study** (`cvhn_scaling.py`): 138 polynomials of degree 5 to 100 (random complex,
+   random real, Wilkinson, clustered roots, z^N − 1), comparing one neuron with deflation against
+   the N-neuron Vieta network on success rate, network time, wall-clock time, accuracy and
+   conditioning. See [the scaling section of `results.md`](results.md#scaling-to-bigger-polynomials-n--5-to-100).
+
 The papers themselves are not included in this repository.
 
 A summary of the numbers is in [`results.md`](results.md), and a full write-up is in
@@ -42,6 +47,15 @@ Options:
 | `--seed N` | `2026` | random seed (the committed results use 2026) |
 
 The script prints the time for each of the 7 experiments and then all results as JSON.
+
+Scaling study (separate script, about 45 minutes on 4 cores):
+
+```bash
+python3 cvhn_scaling.py --out my_run              # full study, 138 polynomials
+python3 cvhn_scaling.py --quick --out my_run      # 2 polynomials per row, shorter budgets
+python3 cvhn_scaling.py --long 75 77 1500         # one Vieta run, N = 75, seed 77, 1500 s budget
+python3 cvhn_scaling.py --replot --out my_run     # redraw the figures from my_run/scaling.json
+```
 Running with `--out output` overwrites the reference results committed in `output/`;
 use another folder (for example `my_run`) to compare your run against them.
 
@@ -67,14 +81,17 @@ use another folder (for example `my_run`) to compare your run against them.
 | 5 | Trap tests | (table in `results.json`) | Random Vieta and two-equation systems: how many runs end away from a solution, with real vs complex starts, plus degenerate and saddle cases. |
 | 6 | Step size of the discrete network | [`fig6_step_size_bifurcation.png`](output/fig6_step_size_bifurcation.png) | Convergence below 2/L; period-2 cycles appear just above 2/\|p′(2)\|². |
 | 7 | No Hopf bifurcation | (numbers in `results.json`) | For random Hermitian W the Jacobian has only real eigenvalues; a non-Hermitian W gives complex pairs. |
+| 8 | Scaling, N = 5 to 100 (`cvhn_scaling.py`) | [`fig7_scaling.png`](output/fig7_scaling.png), [`fig8_scaling_conditioning.png`](output/fig8_scaling_conditioning.png) | Success rate, wall clock, accuracy and network time against degree for one neuron + deflation and the Vieta network; integration time follows 30/(slowest local rate); Vieta Jacobian conditioning vs root conditioning. |
 
 ## Files
 
 ```
 cvhn_rootfinding.py   the simulation (all 7 experiments)
+cvhn_scaling.py       scaling study, degrees 5 to 100 (imports nothing from the first script)
 requirements.txt      numpy, scipy, matplotlib
 results.md            results tables, compared with the values in the papers
-output/               reference run: 6 figures + results.json (seed 2026, full run)
+output/               reference run: 8 figures, results.json (seed 2026, full run),
+                      scaling.json and scaling_long.json (scaling study)
 report/               write-up in LaTeX and PDF
 ```
 

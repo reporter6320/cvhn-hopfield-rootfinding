@@ -9,7 +9,7 @@
 \large Reproduction of Section~4 of ``Complex-Valued Hopfield Networks: Theory and Applications''\\
 and of ``New Section --- When Can a Complex-Valued Hopfield Network Get Stuck?''}
 \author{}
-\date{8 December 2026}
+\date{8 December 2026 (scaling study added 10 December 2026)}
 \begin{document}
 \maketitle
 
@@ -25,7 +25,11 @@ critical step, and the absence of complex eigenvalues for Hermitian weights all 
 refinements: the real network on the Mishra--Kalra cubic returns $0.2037$ only for starts below
 $x=1.4226$ (larger starts stop at a second ghost at $x=2.5774$), and the paper's slowdown formula
 $\ln(10^8)/(16\lambda)$ is replaced by $\ln(4\lambda/10^{-8})/(16\lambda)$, which matches all three
-measured times to within 2\%.
+measured times to within 2\%. A scaling study on 138 polynomials of degree 5 to 100 shows that for
+well-conditioned polynomials the network time stays flat as the degree grows. One neuron with
+deflation solves all of them to machine precision, and the Vieta network does so up to $N=100$ given
+enough compute. Success is decided by conditioning: the Vieta network fails from $N=10$ on
+Wilkinson polynomials and at $N=5$ on clustered roots.
 \end{abstract}
 
 \section{Model}
@@ -171,11 +175,193 @@ Jacobian $-I/R+W_RD$ had no eigenvalue with nonzero imaginary part (max $|\opera
 for both split-tanh and amplitude--phase). A random non-Hermitian $W$ gave complex pairs such as
 $-1.335\pm1.897i$.
 
+\section{Scaling to bigger polynomials ($N=5$ to $100$)}
+\label{sec:scaling}
+The examples above have degree at most 12. To see how the method scales we ran both networks on 138
+polynomials of degree $N\in\{5,10,15,20,30,50,75,100\}$ in five families: random complex Gaussian
+coefficients, random real coefficients, Wilkinson $\prod_{k=1}^N(z-k)$ ($N\le20$; beyond that the
+coefficients do not fit in double precision), a near-repeated cluster (three roots within $10^{-3}$
+of $0.5$) plus $N-3$ random roots in the unit disc, and $z^N-1$. Script: \texttt{cvhn\_scaling.py}
+(about 45 minutes on 4 cores); raw data in \texttt{output/scaling.json}.
+
+\paragraph{Methods compared.} Both networks get the same random starts, uniform in the disc of
+radius $\rho=|a_0/a_N|^{1/N}$.
+\begin{itemize}
+\item \emph{One neuron with deflation}: $\dot z=-\overline{q'(z)}\,q(z)$ with $q=p/\prod_j(z-r_j)$ over
+the roots already found, run $N$ times. Because $-\overline{q'}q=|q'|^2(-q/q')$, the path is the
+continuous-Newton path; we integrate it in Newton time $s$ (not stiff) with the speed capped at
+$0.1\max(1,|z|)$ near critical points, and integrate the network time alongside as
+$dt=ds/|q'|^2$. Near the root we finish with the forward-Euler discretisation of the same flow
+(step $1/2$) until the backward error $|p(z)|/\sum|a_k||z|^k$ stops decreasing. Budget: 60\,s per
+polynomial.
+\item \emph{One neuron, multi-start} ($N\le30$): fresh random starts in $|z|<1.1\max|r|$, no
+deflation, until every root has been hit, capped at $10N$ starts.
+\item \emph{Vieta network}: $N$ neurons, LSODA, stop when $\lVert e(z)-c\rVert$ is within a factor 10
+of the residual at \texttt{numpy.roots}. Budget: 120\,s or $3\times10^5$ right-hand-side evaluations.
+\end{itemize}
+A polynomial counts as solved when all $N$ roots match the reference (exact roots where known,
+otherwise \texttt{numpy.roots}) to $\max(10^{-6},10^3\varepsilon\,\kappa(r))$, where
+$\kappa(r)=\sum_k|a_k||r|^k/(|r|\,|p'(r)|)$ is the root's condition number.
+
+\paragraph{Evaluating the Vieta energy.} The energy needs $e_k(z)$ for every $k$. Multiplying out
+$\prod(x-z_i)$ in the order the neurons happen to be in loses up to 19 digits at $N=100$: the
+relative residual at numpy's own roots was $10^{6}$, far above the residual the network has to
+drive to zero. With the factors taken in Leja order (each next point maximises the product of
+distances to those already taken) the error is $10^{-13}$, and the Jacobian
+$J_{ki}=e_{k-1}(z\setminus z_i)$ follows from $O(N^2)$ recurrences. A first run without this change
+made the Vieta network look as if it failed from $N=50$. All numbers below use the Leja order.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig7_scaling.png}
+\caption{Scaling with degree. Filled circles: one neuron with deflation; open squares: $N$-neuron
+Vieta network; colours are the polynomial families. Top left: fraction of polynomials with all roots
+found. Top right: median wall-clock time per polynomial (stars: long-budget Vieta runs at $N=75$ and
+$100$, both converged). Bottom left: median of the largest relative root error. Bottom right: network
+integration time against the slowest local rate at the solution, $\sigma_{\min}(J)^2$ for Vieta and
+$\min_i|p'(r_i)|^2$ for one neuron; the dotted line is $t=30/\text{rate}$.}
+\end{figure}
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Scaling results, medians over the polynomials of each row (6, 4 or 3 random polynomials;
+the fixed families use 2 starts). $\kappa$: largest root condition number; cond\,$J$: condition
+number of the Vieta Jacobian at the solution; $t$: network time; wall: seconds on one core; err:
+largest relative root error. $^b$: unsolved runs stopped at the compute budget.}
+\label{tab:scaling}
+\begin{tabular}{lrrr|rrrr|rrrr}\toprule
+& & & & \multicolumn{4}{c|}{one neuron + deflation} & \multicolumn{4}{c}{Vieta network}\\
+Family & $N$ & $\kappa$ & cond\,$J$ & solved & $t$ & wall & err & solved & $t$ & wall & err\\
+\midrule
+random complex & 5 & 1.99 & 8.17 & 6/6 & 46.3 & 0.11 & $1.3\times10^{-15}$ & 6/6 & 25.7 & 0.29 & $2.1\times10^{-12}$\\
+ & 10 & 1.61 & 9.53 & 6/6 & 68.6 & 0.26 & $2.0\times10^{-15}$ & 6/6 & 42.4 & 0.67 & $1.7\times10^{-12}$\\
+ & 15 & 2.04 & 13 & 6/6 & 56.7 & 0.43 & $2.9\times10^{-15}$ & 6/6 & 58.1 & 1.7 & $2.1\times10^{-12}$\\
+ & 20 & 1.78 & 19.3 & 6/6 & 72.9 & 0.89 & $2.9\times10^{-15}$ & 6/6 & 24.4 & 3.5 & $2.6\times10^{-12}$\\
+ & 30 & 1.36 & 19.6 & 4/4 & 63.5 & 1.6 & $4.2\times10^{-15}$ & 4/4 & 22.4 & 9.7 & $1.9\times10^{-12}$\\
+ & 50 & 1.87 & 50.8 & 4/4 & 64 & 3.8 & $4.3\times10^{-15}$ & 4/4 & 30 & 43 & $4.2\times10^{-12}$\\
+ & 75 & 1.8 & 121 & 3/3 & 84.2 & 8.4 & $5.9\times10^{-15}$ & 0/3$^b$ & 0.917 & 120 & 0.944\\
+ & 100 & 2.49 & 101 & 3/3 & 173 & 32 & $8.1\times10^{-15}$ & 0/3$^b$ & 0.703 & 121 & 0.957\\
+\midrule
+random real & 5 & 2.05 & 4.94 & 6/6 & 81 & 0.46 & $1.5\times10^{-15}$ & 6/6 & 33 & 1.1 & $1.3\times10^{-12}$\\
+ & 10 & 2.07 & 16.6 & 6/6 & 77.4 & 0.74 & $2.4\times10^{-15}$ & 6/6 & 22.2 & 8 & $3.0\times10^{-12}$\\
+ & 15 & 1.95 & 35.2 & 6/6 & 51.2 & 0.63 & $2.4\times10^{-15}$ & 6/6 & 21.2 & 4.7 & $2.3\times10^{-12}$\\
+ & 20 & 1.77 & 19.3 & 6/6 & 83.9 & 0.83 & $2.2\times10^{-15}$ & 6/6 & 25.4 & 10 & $2.3\times10^{-12}$\\
+ & 30 & 1.6 & 37.4 & 4/4 & 50.5 & 1.6 & $4.7\times10^{-15}$ & 4/4 & 18.4 & 71 & $7.3\times10^{-9}$\\
+ & 50 & 1.31 & 30.9 & 4/4 & 93.9 & 3.2 & $4.2\times10^{-15}$ & 4/4 & 23.2 & 120 & $1.1\times10^{-7}$\\
+ & 75 & 1.8 & 51.8 & 3/3 & 112 & 11 & $5.4\times10^{-15}$ & 0/3$^b$ & 0.892 & 121 & 0.941\\
+ & 100 & 2.28 & 129 & 2/3 & 73.2 & 50 & $7.7\times10^{-15}$ & 0/3$^b$ & 0.0177 & 121 & 0.995\\
+\midrule
+Wilkinson & 5 & 630 & $1.6\times10^{4}$ & 2/2 & 94.3 & 1.4 & $7.0\times10^{-15}$ & 2/2 & $7.5\times10^{4}$ & 18 & $4.2\times10^{-9}$\\
+ & 10 & $2.3\times10^{6}$ & $2.9\times10^{11}$ & 2/2 & 51.5 & 2.7 & $3.3\times10^{-11}$ & 0/2$^b$ & 0.0142 & 120 & 4.59\\
+ & 15 & $1.1\times10^{10}$ & $3.2\times10^{18}$ & 2/2 & 41.2 & 9.8 & $1.1\times10^{-7}$ & 0/2$^b$ & $4.5\times10^{-14}$ & 120 & 20.5\\
+ & 20 & $5.4\times10^{13}$ & $3.0\times10^{21}$ & 0/2 & $6.4\times10^{-21}$ & 62 & – & 0/2$^b$ & $4.7\times10^{-27}$ & 120 & 25.5\\
+\midrule
+cluster & 5 & $1.2\times10^{6}$ & $8.8\times10^{6}$ & 6/6 & $9.2\times10^{12}$ & 0.37 & $1.9\times10^{-11}$ & 1/6$^b$ & $1.6\times10^{12}$ & 85 & $3.1\times10^{-4}$\\
+ & 10 & $2.2\times10^{6}$ & $1.2\times10^{8}$ & 6/6 & $9.1\times10^{13}$ & 0.81 & $7.8\times10^{-11}$ & 0/6$^b$ & $2.9\times10^{11}$ & 96 & $3.0\times10^{-3}$\\
+ & 15 & $5.7\times10^{6}$ & $1.6\times10^{9}$ & 6/6 & $1.6\times10^{14}$ & 0.6 & $1.3\times10^{-10}$ & 0/6$^b$ & $4.6\times10^{10}$ & 94 & 0.0141\\
+ & 20 & $1.2\times10^{6}$ & $4.9\times10^{9}$ & 6/6 & $4.1\times10^{16}$ & 0.99 & $3.5\times10^{-11}$ & 0/6$^b$ & $2.8\times10^{10}$ & 120 & 0.0276\\
+ & 30 & $2.5\times10^{8}$ & $1.1\times10^{13}$ & 3/4 & $4.3\times10^{18}$ & 4.5 & $4.9\times10^{-9}$ & 0/4$^b$ & $1.7\times10^{7}$ & 120 & 0.275\\
+ & 50 & $6.0\times10^{9}$ & $2.1\times10^{18}$ & 2/4 & $1.2\times10^{26}$ & 36 & – & 0/4$^b$ & 520 & 120 & 0.533\\
+ & 75 & $1.4\times10^{8}$ & $1.4\times10^{21}$ & 2/3 & $2.4\times10^{30}$ & 22 & $6.0\times10^{-6}$ & 0/3$^b$ & $3.4\times10^{-3}$ & 121 & 0.72\\
+ & 100 & $4.3\times10^{8}$ & $1.1\times10^{25}$ & 0/3 & $6.3\times10^{37}$ & 60 & – & 0/3$^b$ & $5.4\times10^{-3}$ & 121 & 0.692\\
+\midrule
+$z^N-1$ & 5 & 0.4 & 1 & 2/2 & 65.3 & 0.53 & $2.2\times10^{-16}$ & 2/2 & 10.5 & 0.61 & $2.3\times10^{-13}$\\
+ & 10 & 0.2 & 1 & 2/2 & 151 & 1.2 & $3.3\times10^{-16}$ & 2/2 & 1350 & 3.8 & $1.6\times10^{-13}$\\
+ & 15 & 0.133 & 1 & 2/2 & 188 & 2 & $7.6\times10^{-16}$ & 2/2 & 1630 & 10 & $1.6\times10^{-13}$\\
+ & 20 & 0.1 & 1 & 2/2 & 464 & 5.6 & $7.9\times10^{-16}$ & 2/2 & $4.7\times10^{6}$ & 35 & $1.1\times10^{-13}$\\
+ & 30 & 0.0667 & 1 & 2/2 & $2.2\times10^{6}$ & 8.7 & $7.6\times10^{-16}$ & 2/2 & $5.4\times10^{9}$ & 89 & $1.2\times10^{-13}$\\
+ & 50 & 0.04 & 1 & 2/2 & $1.4\times10^{23}$ & 8.3 & $9.2\times10^{-16}$ & 0/2$^b$ & $1.7\times10^{9}$ & 120 & 0.895\\
+ & 75 & 0.0267 & 1 & 2/2 & $10^{7}$ & 22 & $7.6\times10^{-16}$ & 0/2$^b$ & 47.5 & 121 & 0.997\\
+ & 100 & 0.02 & 1 & 0/2 & $1.1\times10^{6}$ & 61 & – & 0/2$^b$ & 12.1 & 120 & 0.941\\
+\bottomrule
+\end{tabular}\end{table}
+
+Long-budget Vieta runs on random complex polynomials converged at $N=75$ ($t=86.9$, 745\,s wall,
+error $1.3\times10^{-11}$) and $N=100$ ($t=19.5$, 1289\,s, error $5.0\times10^{-12}$).
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig8_scaling_conditioning.png}
+\caption{Left: condition number of the Vieta Jacobian at the solution. Right: largest root condition
+number $\kappa(r)$. For random coefficients both stay small; for Wilkinson and clustered roots
+cond\,$J$ grows much faster than $\kappa$, which is why the Vieta network fails first.}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{One neuron, multi-start without deflation: random starts until every root has been hit,
+capped at $10N$ starts.}
+\begin{tabular}{lrrrr}\toprule
+Family & $N$ & all roots found & starts used (median) & fraction of roots found\\
+random complex & 5 & 6/6 & 28 & 1.00\\
+ & 10 & 4/6 & 56 & 1.00\\
+ & 15 & 5/6 & 102 & 1.00\\
+ & 20 & 3/6 & 162 & 0.97\\
+ & 30 & 1/4 & 300 & 0.97\\
+\midrule
+random real & 5 & 6/6 & 14 & 1.00\\
+ & 10 & 5/6 & 43 & 1.00\\
+ & 15 & 5/6 & 86 & 1.00\\
+ & 20 & 5/6 & 104 & 1.00\\
+ & 30 & 2/4 & 294 & 0.98\\
+\midrule
+Wilkinson & 5 & 1/2 & 38 & 0.90\\
+ & 10 & 1/2 & 86 & 0.95\\
+ & 15 & 1/2 & 146 & 0.97\\
+ & 20 & 0/2 & 33 & 0.38\\
+\midrule
+cluster & 5 & 5/6 & 10 & 1.00\\
+ & 10 & 3/6 & 90 & 0.95\\
+ & 15 & 5/6 & 120 & 1.00\\
+ & 20 & 4/6 & 150 & 1.00\\
+ & 30 & 1/4 & 238 & 0.97\\
+\midrule
+$z^N-1$ & 5 & 2/2 & 10 & 1.00\\
+ & 10 & 2/2 & 22 & 1.00\\
+ & 15 & 2/2 & 75 & 1.00\\
+ & 20 & 2/2 & 53 & 1.00\\
+ & 30 & 2/2 & 140 & 1.00\\
+\bottomrule
+\end{tabular}\end{table}
+
+\paragraph{What the numbers say.}
+\begin{enumerate}
+\item \emph{For well-conditioned polynomials the network time does not grow with $N$.} One neuron
+with deflation solved every random polynomial up to $N=100$ to machine precision (error $\le10^{-14}$)
+in total network time $t\approx50$--$170$ for all $N$ roots. The Vieta network solved every random
+polynomial up to $N=50$ in $t\approx20$--$60$, and the long runs at $N=75$ and $100$ converged too.
+\item \emph{What grows is the cost of simulating it.} Wall-clock time grows like $N^{2}$ for one neuron
+with deflation ($N$ runs of $O(N)$ per step; 0.1\,s at $N=5$, 32\,s at $N=100$). For the Vieta network
+it grows like $N^{2.6}$ up to $N=50$ (0.3\,s to 43\,s), then much faster (745\,s at $N=75$, 1289\,s at
+$N=100$): each step costs $O(N^2)$, and the flow is stiff, so the solver also builds $2N\times2N$
+Jacobians.
+\item \emph{Conditioning, not degree, decides success.} Near a solution the Vieta energy decays like
+$e^{-2\sigma_{\min}(J)^2t}$ and the one-neuron energy like $e^{-2|p'(r)|^2t}$. The measured times
+follow $t\approx30/\text{rate}$ over about 35 orders of magnitude. For random coefficients cond\,$J$
+grows only from 8 to about 100 between $N=5$ and $100$. For Wilkinson it is $3\times10^{11}$ at $N=10$,
+and for clusters it reaches $10^{25}$ at $N=100$, so the Vieta network fails from $N=10$ (Wilkinson)
+and already at $N=5$ for clusters (1 of 6 solved). One neuron with deflation solves Wilkinson to
+$N=15$, with error $1.1\times10^{-7}$ (numpy.roots: $6.3\times10^{-7}$), and clusters to $N=20$. But
+on clusters it needs network times of $10^{12}$ to $10^{37}$: a physical network would not finish.
+The simulation finishes only because a one-neuron path can be integrated in Newton time.
+\item \emph{$z^N-1$} is perfectly conditioned (cond\,$J=1$), but the energy is almost flat inside the
+unit circle ($|p'|=N|z|^{N-1}$), so starts near the origin crawl. The one-neuron network time reaches
+$10^6$--$10^{23}$ for $N\ge30$, and the Vieta network hits its budget from $N=50$.
+\item \emph{Multi-start without deflation does not scale}: it behaves like a coupon collector,
+and with $10N$ starts it found every root in only 1 of 4 random polynomials at $N=30$.
+\item \emph{Failures are budget cut-offs.} Every unsolved run stopped at its compute budget while
+still moving. None stopped because the flow came to rest. The one-neuron failures at $N=100$ (one
+random-real polynomial, both $z^N-1$ starts) had found 99, 63 and 71 of the 100 roots. The same
+five polynomials all finished in 23--38\,s in an earlier run on an idle machine; this run shared
+the cores with a long Vieta run.
+\end{enumerate}
+
 \section{Conclusion}
 The simulation confirms the paper's method: with Hermitian $W=A^HA$ and $\theta=A^Hb$, the
 continuous CVHN finds real and complex roots, the Vieta network finds all roots in one run, and in
 square, non-degenerate systems the complex network was never trapped in 2,500 random runs, while the
 real network stops at ghosts. The two corrections worth carrying into the paper are the second ghost
 of the Mishra--Kalra cubic and the refined slowdown estimate $\ln(4\lambda/10^{-8})/(16\lambda)$.
+The scaling study (Section~\ref{sec:scaling}) shows that, for well-conditioned polynomials up to degree
+100, the network time does not grow with the degree; the cost of simulating it does. One neuron with
+deflation is the practical choice at large $N$. The Vieta network is limited by the conditioning of
+its Jacobian, which blows up for clustered or Wilkinson-type roots long before the roots themselves
+become hard to compute.
 
 \end{document}

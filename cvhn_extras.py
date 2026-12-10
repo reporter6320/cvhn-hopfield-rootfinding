@@ -9,11 +9,12 @@ Remaining analyses for the CVHN root finder.
   quant    coefficient (weight) quantisation: root error against bits, for all 138 polynomials
   compare  numpy.roots, Durand-Kerner and Aberth-Ehrlich on the 138 polynomials, against
            high-precision reference roots (mpmath), next to the network results
+  ghost2   degenerate ghosts with a cluster of 4 or 5, or two triple clusters, and their basins
   ghost    degenerate ghosts: explicit construction of a "monkey saddle" ghost of the Vieta energy
            (all beta_2 = 0) and a test of its basin
 
 Run:  python3 cvhn_extras.py all [--out DIR] [--workers 4]      (about 30 min on 4 cores)
-      python3 cvhn_extras.py step|noise|quant|compare|ghost|figs   (figs only redraws from the JSON)
+      python3 cvhn_extras.py step|noise|quant|compare|ghost|ghost2|figs   (figs only redraws from the JSON)
 Needs numpy, scipy, matplotlib, mpmath. Writes extras_<name>.json and fig11..fig14 into DIR.
 """
 from __future__ import annotations
@@ -424,6 +425,72 @@ def run_ghost(out, workers):
     return res
 
 
+def build_degenerate_pattern(sizes, N, scale, rng):
+    """Ghost with clusters of the given sizes (each >= 3) at random distinct points, the other
+    neurons simple, and beta_2 = 0 in every cluster. f* is orthogonal to the stratum Jacobian
+    columns (one per distinct value) and to dG/dq2 of every cluster."""
+    K = len(sizes)
+    u = 0.6 * (rng.normal(size=K) + 1j * rng.normal(size=K))
+    rest = rng.normal(size=N - sum(sizes)) + 1j * rng.normal(size=N - sum(sizes))
+    z = np.concatenate([np.repeat(u, sizes), rest])
+    vals = np.concatenate([u, rest])
+    mult = np.concatenate([sizes, np.ones(len(rest), int)])
+
+    def poly_with(a, drop):
+        P = np.array([1.0 + 0j])
+        for b in range(len(vals)):
+            k = mult[b] - (drop if b == a else 0)
+            for _ in range(k):
+                P = np.convolve(P, [1, -vals[b]])
+        return P
+
+    cols = [signed(poly_with(a, 1), N) for a in range(len(vals))]      # stratum columns
+    d2 = [signed(poly_with(a, 2), N) for a in range(K)]
+    d3 = [signed(poly_with(a, 3), N) for a in range(K)]
+    A = np.array(cols + d2).conj()
+    _, sv, Vh = np.linalg.svd(A)
+    f = Vh[-1].conj()
+    f = scale * f / np.linalg.norm(f)
+    c = S.esym(z) - f
+    return z, c, f, d2, d3
+
+
+def run_ghost2(out, workers):
+    """Degenerate ghosts beyond Theorem 19: one cluster of 4 or 5, two triple clusters."""
+    import cvhn_ghosts as G
+    rng = np.random.default_rng(12)
+    cases = [((4,), 6), ((4,), 8), ((5,), 7), ((3, 3), 7), ((3, 3), 8)]
+    radii = (1e-3, 1e-2, 1e-1, 1.0)
+    res = []
+    for sizes, N in cases:
+        z, c, f, d2, d3 = build_degenerate_pattern(list(sizes), N, 0.05, rng)
+        g = np.linalg.norm(G.grad(z, c))
+        H = G.hessian(z, c, h=1e-5)
+        lam = np.linalg.eigvalsh(H)
+        Estar = 0.5 * np.linalg.norm(f) ** 2
+        info = dict(sizes=list(sizes), N=N, grad=float(g), E_star=float(Estar),
+                    beta2=[float(abs(np.vdot(d, f))) for d in d2],
+                    beta3=[float(abs(np.vdot(d, f))) for d in d3],
+                    hessian_eigs=[float(x) for x in lam],
+                    n_negative=int(np.sum(lam < -1e-6 * lam[-1])),
+                    n_zero=int(np.sum(np.abs(lam) <= 1e-6 * lam[-1])),
+                    expected_zero=int(2 * sum(m - 1 for m in sizes)))
+        tasks = [(z, c, r, 1000 * N + 100 * len(sizes) + k) for r in radii for k in range(150)]
+        with Pool(workers) as pool:
+            runs = list(pool.imap(ghost_basin_task, tasks))
+        info["basin"] = {}
+        for k, r in enumerate(radii):
+            rr = runs[150 * k:150 * (k + 1)]
+            info["basin"][str(r)] = dict(starts=len(rr),
+                                         to_roots=int(sum(x["E"] < 1e-12 for x in rr)),
+                                         to_ghost=int(sum(abs(x["E"] - Estar) < 1e-6 * Estar for x in rr)),
+                                         budget=int(sum(x["reason"] != "converged" for x in rr)))
+        res.append(info)
+        print(json.dumps({k: v for k, v in info.items() if k != "hessian_eigs"}), flush=True)
+    (out / "extras_ghost2.json").write_text(json.dumps(res, indent=1, default=float))
+    return res
+
+
 # ----------------------------------------------------------------------------
 # figures (fig11..fig14), redrawn from the JSON files
 # ----------------------------------------------------------------------------
@@ -541,18 +608,19 @@ def run_figs(out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["all", "step", "noise", "quant", "compare", "ghost", "figs"])
+    ap.add_argument("what", choices=["all", "step", "noise", "quant", "compare", "ghost", "ghost2", "figs"])
     ap.add_argument("--out", default="output")
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    todo = ["compare", "step", "quant", "noise", "ghost", "figs"] if args.what == "all" else [args.what]
+    todo = ["compare", "step", "quant", "noise", "ghost", "ghost2", "figs"] if args.what == "all" else [args.what]
     for w in todo:
         t0 = time.time()
         {"compare": lambda: run_compare(out, args.workers), "step": lambda: run_step(out, args.workers),
          "quant": lambda: run_quant(out), "noise": lambda: run_noise(out, args.workers),
-         "ghost": lambda: run_ghost(out, args.workers), "figs": lambda: run_figs(out)}[w]()
+         "ghost": lambda: run_ghost(out, args.workers), "figs": lambda: run_figs(out),
+         "ghost2": lambda: run_ghost2(out, args.workers)}[w]()
         print(f"[{time.time() - t0:7.1f}s] {w}", flush=True)
 
 

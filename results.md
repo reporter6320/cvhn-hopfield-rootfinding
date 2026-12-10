@@ -373,12 +373,17 @@ Proofs: sections 8, 9 and 11 of [`proof/cvhn_convergence_proof.pdf`](proof/cvhn_
   New theorem: the polynomials that have one form a set of measure zero (a dimension count:
   N − s complex parameters map onto the N coefficients). So for almost every polynomial, almost every start
   reaches the roots: this is now proved, not conditional. At the built examples, 1350 starts at distances
-  0.01, 0.1 and 1 all reached the roots, none the ghost. Second new theorem: a degenerate ghost
-  with a triple cluster (and a nonsingular Hessian along the stratum, true for all built examples)
-  attracts only a measure-zero set of starts. The proof uses a centre manifold and a blow-up; the
-  key fact is that the real part of a holomorphic cubic has no local minimum on the sphere with a
-  positive value. Still open: degenerate ghosts with a cluster of 4 or more neurons, or with two
-  degenerate clusters, or with a singular stratum Hessian.
+  0.01, 0.1 and 1 all reached the roots, none the ghost. Second new theorem (Theorem 19 of the proof
+  note): a degenerate ghost whose clusters all have odd size (3, 5, 7, ...), with β₃ ≠ 0 and a nonsingular
+  Hessian along the stratum, attracts only a measure-zero set of starts. The proof uses a centre
+  manifold and a blow-up. The key facts: the real part of a holomorphic cubic has no positive local
+  minimum on the sphere (rotate the phase), and for odd cluster sizes the cubic has no flat directions.
+- **Even-size clusters are the remaining open case** (stated as a conjecture in the note). For a
+  cluster of 4 the cubic is flat exactly along v = α(1, 1, −1, −1), the directions in which the cluster
+  splits into two coincident pairs. Evidence: degenerate ghosts built with a 4-neuron cluster (N = 6, 8),
+  a 5-neuron cluster and two triple clusters, 600 starts each at distances 0.001 to 1: 0 of 3000 reached
+  the ghost. 200 starts placed on the flat directions themselves (plus perturbations of 1e-8 and
+  1e-5) all reached the roots too. Data: `output/extras_ghost2.json`, `output/extras_ghost2_flat.json`.
 
 ### Solved counts (same 138 polynomials)
 

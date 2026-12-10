@@ -6,6 +6,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
@@ -37,7 +38,7 @@ exact formula $p(z(t))=p(z_0)e^{-S(t)}$. For the Vieta network, the non-root equ
 where two neurons coincide; every ghost with a single coincident pair is a strict saddle, so the
 Vieta network reaches the roots from almost every start for almost every polynomial: ghosts that are
 not strict saddles exist, but only for a measure-zero set of polynomials, and the simplest of them
-(a degenerate triple cluster) still attracts only a measure-zero set of starts. Finally, a preconditioned network,
+(degenerate clusters of odd size) still attract only a measure-zero set of starts. Finally, a preconditioned network,
 $\dot z=-\eta(J^HJ+\mu I)^{-1}J^Hf$, keeps $\E$ as a Lyapunov function, and its $\mu\to0$ limit,
 the continuous Weierstrass (Durand--Kerner) network, has the exact solution
 $\E(t)=\E_0e^{-2\eta t}$ for every polynomial, however ill-conditioned. ``Always converges to a
@@ -389,19 +390,20 @@ argument cannot simply be extended. What saves the Vieta network is that the lea
 part of a \emph{holomorphic} cubic.
 \end{remark}
 
-\begin{theorem}[Triple-cluster degenerate ghosts attract a null set]\label{thm:monkey}
-Let $z^*$ be a ghost whose only coincidence is one cluster of three neurons, $z^*_1=z^*_2=z^*_3=u$,
-with $\beta_2=0$ (so $\beta_3\ne0$ by Theorem~\ref{thm:strict}), and suppose the Hessian of $\E$
-restricted to the stratum (moving $u$ and $z_4,\dots,z_N$) is nonsingular. Then the set of starts
-$z_0\in\C^N$ from which the Vieta network converges to $z^*$ has Lebesgue measure zero.
+\begin{theorem}[Odd-cluster degenerate ghosts attract a null set]\label{thm:monkey}
+Let $z^*$ be a ghost whose coincidences are $s\ge1$ clusters of \emph{odd} sizes $m_1,\dots,m_s\ge3$, at
+values $u_1,\dots,u_s$, with $\beta^{(a)}_2=0$ and $\beta^{(a)}_3\ne0$ for every cluster, and suppose the
+Hessian of $\E$ restricted to the stratum (moving the $u_a$ and the simple neurons) is nonsingular.
+Then the set of starts $z_0\in\C^N$ from which the Vieta network converges to $z^*$ has Lebesgue
+measure zero. (For a single triple cluster, $\beta_3\ne0$ is automatic by Theorem~\ref{thm:strict}.)
 \end{theorem}
 \begin{proof}
-\emph{Step 0 (reduction).} By Theorem~\ref{thm:strict} the Hessian is block diagonal; the in-cluster
-block is the quadratic part of $\Re(\overline{\beta_2}e_2(v))=0$, so it vanishes. If the stratum block
-has a negative eigenvalue, $z^*$ is a strict saddle and Theorem~\ref{thm:ae-vieta}'s argument applies.
-So assume it is positive definite. Then the linearisation $-\eta H$ has a $2N-4$ dimensional stable
-subspace (the stratum directions) and a $4$-dimensional centre subspace
-$\{(v_1,v_2,v_3,0,\dots):\sum v_i=0\}\cong\C^2$.
+\emph{Step 0 (reduction).} By Theorem~\ref{thm:strict} the Hessian is block diagonal; each in-cluster
+block is the quadratic part of $\Re(\overline{\beta^{(a)}_2}e_2(v^{(a)}))=0$, so it vanishes. If the stratum
+block has a negative eigenvalue, $z^*$ is a strict saddle and Theorem~\ref{thm:ae-vieta}'s argument
+applies. So assume it is positive definite. Then the linearisation $-\eta H$ has a stable subspace
+(the stratum directions) and a centre subspace of real dimension $d=2\sum_a(m_a-1)$, the product of
+the in-cluster spaces $V_a=\{v^{(a)}\in\C^{m_a}:\sum_iv^{(a)}_i=0\}$. Write $v=(v^{(1)},\dots,v^{(s)})$.
 
 \emph{Step 1 (centre manifold and stable fibres).} Modify the vector field outside a small ball around
 $z^*$ (a cut-off) so that a global $C^k$ centre manifold $W^c=\{x=h(v)\}$, $h(v)=O(|v|^2)$, exists
@@ -415,54 +417,90 @@ of base points $c\in W^c$ whose $R$-orbit converges to $z^*$ has measure zero in
 then a countable union over $n$ of preimages under the time-$n$ maps, which are diffeomorphisms onto
 their images.
 
-\emph{Step 2 (the flow on $W^c$).} Write $\E=H(y)$ with $y=(x,\sigma_2,\sigma_3)$, $\sigma_k=e_k(v)$; by
-Lemma~\ref{lem:resultant} $H$ is real-analytic near $y^*$ with complex gradient $g=2\partial H/\partial\bar y$,
-$g(y^*)=(0,0,\beta)$, $\beta\ne0$. The in-cluster equation is $\dot v=-\eta P\big(\overline{\nabla e_2(v)}\,g_2+\overline{\nabla e_3(v)}\,g_3\big)$,
-$P$ the projection onto $\sum v_i=0$. On $W^c$, $y-y^*=O(|v|^2)$, so $g_2=O(|v|^2)$, $g_3=\beta+O(|v|^2)$, and
-$\nabla e_2=-v$. Hence, with $\eta=1$,
+\emph{Step 2 (the flow on $W^c$).} Write $\E=H(y)$ with $y=(x,\sigma^{(a)}_2,\dots,\sigma^{(a)}_{m_a})_a$,
+$\sigma^{(a)}_k=e_k(v^{(a)})$; by Lemma~\ref{lem:resultant} $H$ is real-analytic near $y^*$ with complex
+gradient $g=2\partial H/\partial\bar y$, and $g^{(a)}_2(y^*)=0$, $g^{(a)}_3(y^*)=\beta_a:=\beta^{(a)}_3\ne0$. The
+in-cluster equation is $\dot v^{(a)}=-\eta P\sum_{k\ge2}\overline{\nabla e_k(v^{(a)})}\,g^{(a)}_k$, $P$ the projection
+onto $V_a$. On $W^c$, $y-y^*=O(|v|^2)$, so $g^{(a)}_2=O(|v|^2)$ and $g^{(a)}_3=\beta_a+O(|v|^2)$; also
+$\nabla e_2(v^{(a)})=-v^{(a)}$ and $\nabla e_k=O(|v|^{k-1})$. Hence, with $\eta=1$,
 \[
-\dot v=-\nabla F(v)+O(|v|^3),\qquad F(v)=\Re\big(\overline{\beta}\,e_3(v)\big),
+\dot v=-\nabla F(v)+O(|v|^3),\qquad F(v)=\sum_a F_a(v^{(a)}),\quad F_a(w)=\Re\big(\overline{\beta_a}\,e_3(w)\big),
 \]
-where $\nabla$ is the real gradient on $\C^2\cong\R^4$ (for holomorphic $q$, $\nabla\Re q=\overline{q'}$).
+where $\nabla$ is the real gradient on $\C^n\cong\R^{2n}$ (for holomorphic $q$, $\nabla\Re q=\overline{q'}$).
 
-\emph{Step 3 (the cubic on the sphere).} In the unitary coordinates $v_j=(w\omega^j+w'\omega^{-j})/\sqrt3$,
-$\omega=e^{2\pi i/3}$, one has $e_3(v)=(w^3+w'^3)/(3\sqrt3)$. Rotating $w,w'$ by a common phase we may take
-$\beta=|\beta|$. Critical points of $F$ on the unit sphere $S^3$ solve $3w^2=\lambda\bar w$,
-$3w'^2=\lambda\bar w'$ with $\lambda$ real, which gives exactly $30$ points: $w'=0,\,w^6=1$; $w=0,\,w'^6=1$;
-and $|w|=|w'|=2^{-1/2}$ with $w^3=w'^3$ real. They are isolated, and $F\ne0$ at all of them
-($F=\pm c,\pm c/\sqrt2$, $c=|\beta|/(3\sqrt3)$). At a critical point $\theta^*$ with $F(\theta^*)>0$,
-the great circle $\varphi\mapsto e^{i\varphi}\theta^*$ gives $F(e^{i\varphi}\theta^*)=F(\theta^*)\cos3\varphi$
-(homogeneity, and $\Im(\overline\beta e_3(\theta^*))=0$ at a critical point), so the spherical Hessian
-has an eigenvalue $\le-9F(\theta^*)<0$.
+\emph{Step 3 (the cubic on the sphere).} Let $S$ be the unit sphere of $\prod_aV_a$.
+\begin{itemize}
+\item \emph{No critical point of $F|_S$ has $F=0$.} At a critical point, $\nabla F(\theta)=\lambda\theta$ with $\lambda$
+real, and Euler's identity gives $3F(\theta)=\lambda$. So $F(\theta)=0$ forces $\nabla F(\theta)=0$, that is
+$P\nabla e_3(\theta^{(a)})=0$ for every $a$. Now $\partial e_3/\partial v_i=e_2(v\setminus v_i)=e_2(v)+v_i^2$ on $V_a$
+(because $e_1(v)=0$), so $P\nabla e_3(w)=0$ means that all $w_i^2$ are equal, $w_i=\pm\alpha$. With
+$\sum_iw_i=0$ and $m_a$ \emph{odd} this forces $\alpha=0$. So every block of $\theta$ vanishes, which is
+impossible on $S$.
+\item \emph{Every critical point with $F>0$ has an unstable direction.} The great circle
+$\varphi\mapsto e^{i\varphi}\theta^*$ (all clusters rotated together) gives $F(e^{i\varphi}\theta^*)=\Re(e^{3i\varphi}q)$ with
+$q=\sum_a\overline{\beta_a}e_3(\theta^{*(a)})$. The derivative at $\varphi=0$ vanishes, so $\Im q=0$, $q=F(\theta^*)$ and
+$F(e^{i\varphi}\theta^*)=F(\theta^*)\cos3\varphi$. So the spherical Hessian has an eigenvalue $\le-9F(\theta^*)<0$.
+\item $F|_S$ is real-analytic on a compact manifold, so it has finitely many critical values.
+\end{itemize}
 
-\emph{Step 4 (blow-up).} Put $v=r\theta$, $\theta\in S^3$, and $d\tau=r\,dt$. Then
+\emph{Step 4 (blow-up).} Put $v=r\theta$, $\theta\in S$, and $d\tau=r\,dt$. Then
 \[
 r'=-3rF(\theta)+O(r^2),\qquad\theta'=-\nabla_SF(\theta)+O(r),
 \]
-a $C^{k-3}$ system on $(-\epsilon,\epsilon)\times S^3$ for which $\{r=0\}$ is invariant and carries the
-gradient flow of $F|_{S^3}$. Take a base orbit with $v(t)\to0$, $v\ne0$. Since $|r'|\le Cr$, $r$ cannot
+a $C^{k-3}$ system on $(-\epsilon,\epsilon)\times S$ for which $\{r=0\}$ is invariant and carries the
+gradient flow of $F|_S$. Take a base orbit with $v(t)\to0$, $v\ne0$. Since $|r'|\le Cr$, $r$ cannot
 reach $0$ in finite $\tau$, so $\tau\to\infty$. Its $\omega$-limit set $\Omega$ is compact, connected,
 invariant and internally chain transitive \cite{conley}, and lies in $\{r=0\}$. For a gradient flow
-with finitely many critical points the chain-recurrent set is the critical set, so $\Omega$ is one
-point $(0,\theta^*)$. If $F(\theta^*)<0$, then $r'>0$ near it and $r$ could not tend to $0$; so
-$F(\theta^*)>0$. The linearisation at $(0,\theta^*)$ is block triangular with eigenvalues $-3F(\theta^*)$
-and minus the eigenvalues of the spherical Hessian, one of which is $\ge9F(\theta^*)>0$. By the
-centre-stable manifold theorem \cite{shub} the orbit eventually lies in a $C^1$ submanifold of
-dimension $\le3$. As in Theorem~\ref{thm:ae-vieta}, the set of such base points is a countable union of
-diffeomorphic preimages of $15$ such submanifolds (one per critical point with $F>0$), taken in
-$r>0$ where the blow-up is a diffeomorphism onto $W^c\setminus\{z^*\}$. It has measure zero in $W^c$.
-The base point $z^*$ itself contributes only its stable fibre, of dimension $2N-4$.
+whose critical values are finite the chain-recurrent set is the critical set, so $\Omega$ consists of
+critical points, and $F$ is constant on $\Omega$ (a connected set on which $F$ takes finitely many
+values). That value is not $0$ (Step 3), and it is not negative, because then $r'>0$ near $\Omega$
+and $r$ could not tend to $0$. So $F|_\Omega=F_\Omega>0$, and from some $\tau_0$ on, $r'\le-F_\Omega r$, so
+$r\le Ce^{-F_\Omega\tau}$. The $\theta$-equation is then the gradient flow of the analytic function $F|_S$
+plus a perturbation that decays exponentially in $\tau$; by the \L{}ojasiewicz inequality such an orbit
+converges to a single point \cite{chill}. So $(r,\theta)\to(0,\theta^*)$ with $\theta^*$ critical and
+$F(\theta^*)>0$.
+
+At $(0,\theta^*)$ the linearisation is block triangular with eigenvalues $-3F(\theta^*)$ and minus the
+eigenvalues of the spherical Hessian, one of which is $\ge9F(\theta^*)>0$. The set $C_+$ of such points is
+compact (it is a union of components of the critical set, on which $F$ is bounded below by a
+positive constant). Cover it by finitely many neighbourhoods $B_p$ given by the centre-stable manifold
+theorem \cite{shub}: every orbit that stays in $B_p$ forever lies in a $C^1$ submanifold
+$W^{cs}_p$ of dimension $\le d-1$. Our orbit converges to a point of some $B_p$, so it eventually stays
+in $B_p$. As in Theorem~\ref{thm:ae-vieta} (and \cite{panageas} for non-isolated critical points), the
+set of such base points is a countable union of diffeomorphic preimages of the finitely many $W^{cs}_p$,
+taken in $r>0$ where the blow-up is a diffeomorphism onto $W^c\setminus\{z^*\}$. It has measure zero in
+$W^c$. The base point $z^*$ itself contributes only its stable fibre, which has positive codimension.
 \end{proof}
 
-\begin{remark}[What the theorem does not cover]
-Theorems~\ref{thm:strict}, \ref{thm:generic} and \ref{thm:monkey} leave out ghosts that are degenerate
-and either (a) have a cluster of four or more neurons, (b) have two or more degenerate clusters, or
-(c) have a singular stratum Hessian. Case (b) only occurs for polynomials in a set of complex
-codimension $\ge2$ (the dimension count of Theorem~\ref{thm:generic} with $s\ge2$). Case (a) is
-genuinely harder: for $m=4$, $\nabla e_3$ vanishes on the line $v=(a,a,-a,-a)$, so the leading cubic has
-critical points with $F=0$ on the sphere, and Step 4 breaks down. We do not have a proof in these
-cases.
+\begin{remark}[The triple cluster, explicitly]
+For one triple cluster, in the unitary coordinates $v_j=(w\omega^j+w'\omega^{-j})/\sqrt3$, $\omega=e^{2\pi i/3}$,
+$e_3(v)=(w^3+w'^3)/(3\sqrt3)$, and $F|_S$ has exactly 30 critical points: $w'=0,\ w^6=1$; $w=0,\ w'^6=1$; and
+$|w|=|w'|=2^{-1/2}$ with $w^3=w'^3$ real. 15 of them have $F>0$. A numerical search finds exactly these 30,
+and the smallest spherical Hessian eigenvalue at each $F>0$ point equals $-9F$
+(\texttt{proof/convergence\_checks.py}).
 \end{remark}
+
+\begin{remark}[What the theorem does not cover]
+Theorems~\ref{thm:strict}, \ref{thm:generic} and \ref{thm:monkey} leave out degenerate ghosts
+($\beta^{(a)}_2=0$ in every cluster) that (a) have a cluster of \emph{even} size $m\ge4$, (b) have a
+cluster with $\beta^{(a)}_2=\beta^{(a)}_3=0$ (for instance a pair at a degenerate ghost), or (c) have a
+singular stratum Hessian. All of them exist only for polynomials in the measure-zero set of
+Theorem~\ref{thm:generic}. In case (a), Step 3 fails exactly on the directions
+$v=\alpha(1,\dots,1,-1,\dots,-1)$ (half $+\alpha$, half $-\alpha$), where $\nabla F=0$ and the behaviour is decided by
+quartic terms that couple to the stratum. These directions lie in the diagonal where the cluster splits
+into two coincident halves, a set that the flow leaves invariant and that has measure zero. That is
+suggestive, but it is not a proof: a trajectory could approach the ghost tangentially to that set
+without lying in it.
+\end{remark}
+
+\begin{conjecture}[No ghost attracts a set of positive measure]\label{conj:ghost}
+For every coefficient vector $c$, the set of starts from which the Vieta gradient network converges
+to a ghost has Lebesgue measure zero. Equivalently, for every polynomial, almost every start
+reaches the roots.
+\end{conjecture}
+Proved: for almost every polynomial (Theorems~\ref{thm:generic} and~\ref{thm:ae-vieta}), and for every
+polynomial whose ghosts are strict saddles or odd-cluster degenerate ghosts with nonsingular stratum
+Hessian (Theorem~\ref{thm:monkey}). Evidence for the remaining cases is in Section~\ref{sec:ghostnum}.
 
 \begin{theorem}[Almost every start reaches the roots]\label{thm:ae-vieta}
 If every ghost of the Vieta energy is a strict saddle (by Theorem~\ref{thm:generic} this holds for
@@ -512,6 +550,18 @@ definite, so Theorem~\ref{thm:monkey} applies to all three;
 converged to the roots of $p$, none to the ghost.
 \end{itemize}
 Script: \texttt{cvhn\_extras.py ghost}; data: \texttt{output/extras\_ghost.json}.
+
+\paragraph{Beyond Theorem~\ref{thm:monkey}.} The same recipe, with $f$ orthogonal to $d_a$ for every cluster,
+builds degenerate ghosts with a 4-neuron cluster ($N=6,8$), a 5-neuron cluster ($N=7$) and two triple
+clusters ($N=7,8$). In all five, $\lVert J^Hf\rVert\le10^{-13}$, $|\beta_2|\le10^{-16}$, every $\beta_3\ne0$, the
+Hessian has exactly $2\sum_a(m_a-1)$ zero eigenvalues and no negative one, and the stratum Hessian is
+positive definite. Theorem~\ref{thm:monkey} covers the 5-cluster and the two-triple cases; the
+4-cluster cases are the open case (a). From 150 starts at each distance $10^{-3},10^{-2},10^{-1},1$
+(3000 runs), every start reached the roots and none the ghost. For the 4-cluster ghost at $N=6$ we also
+started on the directions where the proof fails, $v=r\alpha(1,1,-1,-1)$ with $|\alpha|=1$, $r=0.01,0.1$, plus
+random perturbations of size $10^{-8}$ and $10^{-5}$: all 200 runs reached the roots. Scripts:
+\texttt{cvhn\_extras.py ghost2}, \texttt{proof/flat\_direction\_check.py}; data:
+\texttt{output/extras\_ghost2.json}, \texttt{output/extras\_ghost2\_flat.json}.
 
 
 \section{A preconditioned network}\label{sec:precond}
@@ -686,7 +736,7 @@ Every stable equilibrium is a root; ghosts unstable & proved & proved\\
 Converges to a root from every start & \textbf{false} (start at a critical point) & \textbf{false} (two equal neurons)\\
 Ghosts are strict saddles & yes if $p''(c)\ne0$ (a simple critical point; the exceptional set is explicit anyway) & proved for single-pair ghosts; in general iff some $\beta_2^{(a)}\ne0$; all 324 ghosts found numerically are\\
 Converges to a root from almost every start & proved, exceptional set = finitely many curves & proved for almost every $p$ (Theorem~\ref{thm:generic}); for the exceptional $p$ the ghost can be a degenerate saddle\\
-Degenerate (monkey-saddle) ghosts & --- & exist (explicit examples); only for a measure-zero set of $p$; a triple-cluster one attracts a null set (Theorem~\ref{thm:monkey}); none of 1350 starts reached one\\
+Degenerate (monkey-saddle) ghosts & --- & exist (explicit examples); only for a measure-zero set of $p$; odd-size clusters attract a null set (Theorem~\ref{thm:monkey}); even-size clusters open (Conjecture~\ref{conj:ghost}); none of 4550 starts reached one\\
 Discrete Weierstrass from every start & --- & \textbf{false} in general \cite{rss}; locally stable for $0<h<2$\\
 Largest stable step, noise floor & $2/\max|p'|^2$ & $2/\sigma_{\max}^2$; floor $\propto1/\sigma_{\min}$\\
 Exponential rate near simple roots & $|p'(r)|^2$ & $\sigma_{\min}(J)^2$\\
@@ -695,8 +745,9 @@ Weierstrass limit \eqref{eq:w} & --- & exact: $\E=\E_0e^{-2\eta t}$; roots reach
 \end{tabular}
 \end{center}
 
-Everything in the table is proved, except the following, which is open: a degenerate ghost with a
-cluster of four or more neurons, two or more degenerate clusters, or a singular stratum Hessian
+Everything in the table is proved, except the following, which is open (Conjecture~\ref{conj:ghost}):
+a degenerate ghost with a cluster of even size $\ge4$, a cluster with $\beta_2=\beta_3=0$, or a singular
+stratum Hessian
 (Remark after Theorem~\ref{thm:monkey}). Such ghosts only exist for polynomials in a set of measure zero
 (Theorem~\ref{thm:generic}); for those polynomials we have not proved that the ghost's basin has
 measure zero. Two statements one might hope to prove are false: convergence to a root from
@@ -724,6 +775,8 @@ generally convergent, \emph{Math.\ Comp.} 92 (2023); arXiv:2004.04777.
 23 (1974) 1109--1137.
 \bibitem{hps} M.~W.~Hirsch, C.~C.~Pugh, M.~Shub, \emph{Invariant Manifolds}, Lecture Notes in Math.\ 583,
 Springer, 1977.
+\bibitem{chill} R.~Chill, M.~A.~Jendoubi, Convergence to steady states in asymptotically autonomous
+semilinear evolution equations, \emph{Nonlinear Anal.} 53 (2003) 1017--1039.
 \bibitem{conley} C.~Conley, \emph{Isolated Invariant Sets and the Morse Index}, CBMS 38, AMS, 1978.
 \bibitem{shub} M.~Shub, \emph{Global Stability of Dynamical Systems}, Springer, 1987
 .

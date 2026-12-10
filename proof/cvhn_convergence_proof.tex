@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\dz}{\partial_{z}}
+\newcommand{\dzb}{\partial_{\bar z}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\title{Convergence of the Complex-Valued Hopfield Root Finder:\\ a Lyapunov Proof in the Complex Domain}
+\author{}
+\date{10 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove what can be proved about the convergence of the continuous complex-valued Hopfield
+network (CVHN) used for root finding: the one-neuron network $\dot z=-\eta\,\overline{p'(z)}\,p(z)$
+and the $N$-neuron Vieta network. The energy $\E=\tfrac12\lVert f\rVert^2$ is a Lyapunov function
+with $\dot\E=-\eta\lVert J^Hf\rVert^2\le0$. From this we prove that (i) every trajectory is bounded,
+exists for all time and converges to a \emph{single} equilibrium; (ii) every stable equilibrium is a
+root, and every equilibrium that is not a root is unstable; (iii) for one neuron, the trajectory
+reaches a root from every start outside a finite union of curves (a set of measure zero), with an
+exact formula $p(z(t))=p(z_0)e^{-S(t)}$. For the Vieta network, the non-root equilibria lie exactly
+where two neurons coincide. ``Always converges to a root'' is false as stated: we give the
+counterexamples and say precisely which part remains open.
+\end{abstract}
+
+\section{How to do Lyapunov theory on $\C^n$}\label{sec:recipe}
+
+There is no separate ``complex Lyapunov theory''. A complex ODE $\dot z=F(z)$ on $\C^n$ \emph{is} a
+real ODE on $\R^{2n}$ (write $z=x+iy$), and Lyapunov's theorems apply to it unchanged. Wirtinger
+calculus is only bookkeeping that lets you do the computation without splitting into real and
+imaginary parts.
+
+\paragraph{Wirtinger derivatives.} For $z_j=x_j+iy_j$ define
+\[
+\frac{\partial}{\partial z_j}=\tfrac12\Big(\frac{\partial}{\partial x_j}-i\frac{\partial}{\partial y_j}\Big),
+\qquad
+\frac{\partial}{\partial \bar z_j}=\tfrac12\Big(\frac{\partial}{\partial x_j}+i\frac{\partial}{\partial y_j}\Big).
+\]
+Rules: a holomorphic function $g$ (a polynomial in $z$, no $\bar z$) has $\partial g/\partial\bar z_j=0$
+and $\partial\bar g/\partial z_j=0$; $\partial \bar g/\partial \bar z_j=\overline{\partial g/\partial z_j}$;
+the product rule holds as usual. For a \emph{real-valued} $V$,
+\begin{equation}\label{eq:conj}
+\frac{\partial V}{\partial z_j}=\overline{\frac{\partial V}{\partial \bar z_j}},\qquad
+\nabla_{x}V+i\,\nabla_{y}V=2\,\frac{\partial V}{\partial \bar z}.
+\end{equation}
+So $2\,\partial V/\partial\bar z$ is the ordinary real gradient of $V$, written as a complex vector.
+
+\begin{lemma}[Chain rule for a real Lyapunov candidate]\label{lem:chain}
+Let $V:\C^n\to\R$ be continuously differentiable in $(x,y)$ and $z(t)$ a solution of $\dot z=F(z)$. Then
+\[
+\frac{d}{dt}V(z(t))=\sum_j\Big(\frac{\partial V}{\partial z_j}\dot z_j+\frac{\partial V}{\partial \bar z_j}\dot{\bar z}_j\Big)
+=2\Re\sum_j\frac{\partial V}{\partial z_j}\,\dot z_j .
+\]
+\end{lemma}
+\begin{proof}
+$\frac{dV}{dt}=\sum_j(\partial_{x_j}V\,\dot x_j+\partial_{y_j}V\,\dot y_j)$. Substitute
+$\partial_{x_j}=\partial_{z_j}+\partial_{\bar z_j}$, $\partial_{y_j}=i(\partial_{z_j}-\partial_{\bar z_j})$,
+$\dot z_j=\dot x_j+i\dot y_j$; collect terms. The two terms are complex conjugates by
+\eqref{eq:conj}, which gives the second form.
+\end{proof}
+
+\paragraph{Recipe.} (1) Pick a real-valued $V$ (an energy). (2) Compute $\partial V/\partial\bar z$
+with the Wirtinger rules. (3) Use Lemma~\ref{lem:chain}: $\dot V=2\Re\langle \partial V/\partial z,\dot z\rangle$.
+(4) Show $\dot V\le0$, and that $V$ has bounded sublevel sets. (5) Apply LaSalle and, for
+convergence to a single point, \L{}ojasiewicz (both are real-variable theorems on $\R^{2n}$).
+A common mistake is to write $\dot V=\frac{\partial V}{\partial z}\dot z$; this misses the
+$\bar z$ half of the chain rule and is not even real.
+
+\section{The networks}
+
+Let $f:\C^n\to\C^n$ be polynomial (holomorphic), $J=\partial f/\partial z$ its complex Jacobian, and
+\begin{equation}\label{eq:flow}
+\E(z)=\tfrac12\lVert f(z)\rVert^2=\tfrac12 f^Hf,\qquad \dot z=-\eta\,J(z)^H f(z),\quad \eta>0.
+\end{equation}
+With $f=A\varphi-b$ this is the paper's network: $\E=\tfrac12\varphi^HW\varphi-\Re(\varphi^H\theta)+c$,
+$W=A^HA$, $\theta=A^Hb$. The two cases studied in the simulation are:
+\begin{itemize}
+\item \textbf{one neuron}: $n=1$, $f=p$ a polynomial of degree $N\ge1$, $\dot z=-\eta\,\overline{p'(z)}\,p(z)$;
+\item \textbf{Vieta network}: $n=N$, $f(z)=e(z)-c$ with $e=(e_1,\dots,e_N)$ the elementary symmetric
+polynomials and $c_k=(-1)^ka_{N-k}/a_N$. Then $f(z)=0$ exactly when $z_1,\dots,z_N$ are the roots of
+$p$ (with multiplicity, in some order).
+\end{itemize}
+
+\section{The Lyapunov function}
+
+\begin{lemma}\label{lem:grad}
+$\dfrac{\partial\E}{\partial\bar z}=\tfrac12 J^Hf$. Hence \eqref{eq:flow} is
+$\dot z=-2\eta\,\partial\E/\partial\bar z=-\eta(\nabla_x\E+i\nabla_y\E)$: it is exactly the real
+gradient flow of $\E$ on $\R^{2n}$, with rate $\eta$.
+\end{lemma}
+\begin{proof}
+$\E=\tfrac12\sum_k f_k\bar f_k$. Since $f_k$ is holomorphic, $\partial f_k/\partial\bar z_j=0$ and
+$\partial\bar f_k/\partial\bar z_j=\overline{\partial f_k/\partial z_j}=\overline{J_{kj}}$. So
+$\partial\E/\partial\bar z_j=\tfrac12\sum_k f_k\overline{J_{kj}}=\tfrac12(J^Hf)_j$. The second statement
+is \eqref{eq:conj}.
+\end{proof}
+
+\begin{theorem}[Lyapunov]\label{thm:lyap}
+Along every solution of \eqref{eq:flow},
+\[
+\frac{d}{dt}\E(z(t))=-\eta\,\lVert J(z)^Hf(z)\rVert^2\;\le\;0,
+\]
+with equality exactly at the equilibria $\{J^Hf=0\}$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:chain} and \eqref{eq:conj},
+$\dot\E=2\Re\sum_j\overline{\partial\E/\partial\bar z_j}\,\dot z_j
+=2\Re\sum_j\overline{\tfrac12(J^Hf)_j}\,\big(-\eta(J^Hf)_j\big)=-\eta\lVert J^Hf\rVert^2$.
+\end{proof}
+
+For one neuron this reads $\dot\E=-\eta|p'(z)|^2|p(z)|^2$. (Checked numerically: a finite difference
+of $\E$ along the Vieta flow at a random point agrees with $-\lVert J^Hf\rVert^2$ to 10 digits.)
+
+\begin{lemma}[Bounded sublevel sets]\label{lem:coercive}
+In both cases $\E(z)\to\infty$ as $\lVert z\rVert\to\infty$, so $\{\E\le C\}$ is compact for every $C$.
+\end{lemma}
+\begin{proof}
+One neuron: $|p(z)|\ge|a_N||z|^N/2$ for $|z|$ large. Vieta: each $z_i$ is a root of
+$x^N-e_1x^{N-1}+\dots+(-1)^Ne_N$, so by Cauchy's bound $|z_i|\le1+\max_k|e_k(z)|\le1+\lVert c\rVert_\infty+\lVert f(z)\rVert$.
+Hence $\lVert z\rVert\to\infty$ forces $\lVert f(z)\rVert\to\infty$.
+\end{proof}
+
+\section{What always happens}
+
+\begin{theorem}[Global convergence to one equilibrium]\label{thm:conv}
+For one neuron and for the Vieta network, and for every start $z_0$:
+\begin{enumerate}
+\item the solution exists for all $t\ge0$ and stays in the compact set $\{\E\le\E(z_0)\}$;
+\item $\int_0^\infty\lVert J^Hf\rVert^2dt\le\E(z_0)/\eta<\infty$;
+\item $z(t)$ converges to a single equilibrium $z^*$, i.e.\ $J(z^*)^Hf(z^*)=0$, and the path has finite length.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The right-hand side is polynomial in $(x,y)$, hence locally Lipschitz, so a unique local solution
+exists. By Theorem~\ref{thm:lyap}, $\E$ is non-increasing, so $z(t)$ stays in the compact sublevel set
+(Lemma~\ref{lem:coercive}) and cannot blow up; the solution is global. Integrating
+Theorem~\ref{thm:lyap} gives 2. By LaSalle's invariance principle the $\omega$-limit set is nonempty,
+compact, connected and contained in $\{\dot\E=0\}=\{J^Hf=0\}$.
+
+For 3 we need more than LaSalle, because a connected set of equilibria could in principle be
+approached without settling. $\E$ is a real polynomial in $(x,y)$, hence real-analytic, and by
+Lemma~\ref{lem:grad} the flow is its gradient flow. \L{}ojasiewicz's theorem
+\cite{loj,absil-mahony} states that every bounded trajectory of the gradient flow of a real-analytic
+function has finite length and converges to a single critical point. (Sketch: near a limit point
+$z^*$, $|\E(z)-\E(z^*)|^{1-\theta}\le C\lVert\nabla\E\rVert$ for some $\theta\in(0,\tfrac12]$; then
+$-\frac{d}{dt}(\E-\E^*)^{\theta}\ge\frac{\theta}{C}\lVert\dot z\rVert$, so arc length is bounded.)
+\end{proof}
+
+So the network \emph{always converges}. The question is \emph{to what}. Equilibria are points with
+$J^Hf=0$. If $J(z^*)$ is invertible this forces $f(z^*)=0$, a root. The only other equilibria are
+\emph{ghosts}: points with $\det J(z^*)=0$ and $f(z^*)\ne0$.
+
+\section{Ghosts are never stable}
+
+\begin{proposition}[Local minima are roots]\label{prop:min}
+Suppose $f$ is an open map near $z^*$ (it maps open sets to open sets). If $z^*$ is a local minimum
+of $\E$, then $f(z^*)=0$.
+\end{proposition}
+\begin{proof}
+If $f(z^*)=w\ne0$, every neighbourhood $U$ of $z^*$ has $f(U)$ containing a disc around $w$, hence the
+point $(1-\varepsilon)w$, at which $\tfrac12\lVert\cdot\rVert^2$ is smaller than $\E(z^*)$. So $z^*$ is not a local minimum.
+\end{proof}
+
+\begin{lemma}\label{lem:open}
+Both maps are open: a nonconstant polynomial $p$ in one variable is open (open mapping theorem),
+and the Vieta map $e:\C^N\to\C^N$ is open because its fibres are finite (the fibre of $c$ is the set of
+orderings of the roots of $p$), and a holomorphic map $\C^N\to\C^N$ with finite fibres is open
+\cite{gunning}.
+\end{lemma}
+
+\begin{theorem}[Only roots are stable]\label{thm:stable}
+For one neuron and for the Vieta network, every local minimum of $\E$ is a root ($\E=0$). Every
+ghost equilibrium is unstable in the sense of Lyapunov: starts arbitrarily close to it leave a fixed
+neighbourhood of it.
+\end{theorem}
+\begin{proof}
+The first statement is Proposition~\ref{prop:min} with Lemma~\ref{lem:open}. For a real-analytic
+gradient flow, an equilibrium is Lyapunov-stable if and only if it is a local minimum
+(Absil--Kurdyka \cite{absil-kurdyka}). Ghosts are not local minima, so they are unstable.
+\end{proof}
+
+\begin{remark}[Where this fails: degenerate systems]
+Openness is essential. For a system in which $f$ depends only on $u=x+y$, the fibres are lines and
+$f$ is not open; the energy can then have a non-root minimum. This is the ``degenerate system''
+trap in the new section, which the simulation reproduces ($\E=0.5$).
+\end{remark}
+
+\section{One neuron: an exact solution and convergence from almost every start}
+
+\begin{theorem}[Exact formula]\label{thm:exact}
+Along every solution of $\dot z=-\eta\,\overline{p'(z)}\,p(z)$,
+\[
+p(z(t))=p(z_0)\,e^{-S(t)},\qquad S(t)=\eta\int_0^t|p'(z(\tau))|^2d\tau .
+\]
+So $\arg p(z(t))$ is constant and $|p(z(t))|$ is non-increasing.
+\end{theorem}
+\begin{proof}
+$p$ is holomorphic, so $\frac{d}{dt}p(z(t))=p'(z)\dot z=-\eta|p'(z)|^2p(z)$, a linear scalar ODE.
+\end{proof}
+
+(The same computation shows that the trajectories are those of the continuous Newton flow
+$dz/ds=-p/p'$, reparametrised by $ds=\eta|p'|^2dt$. The simulation confirms $p(z(t))/p(z_0)$ is real
+and positive along a trajectory to 10 digits.)
+
+\begin{theorem}[Convergence to a root from almost every start]\label{thm:ae}
+Let $c_1,\dots,c_m$ ($m\le N-1$) be the critical points of $p$ with $p(c_j)\ne0$, and
+\[
+B=\bigcup_{j=1}^m\big\{z_0:\ p(z_0)=p(c_j)\,e^{\sigma}\ \text{for some }\sigma\ge0\big\}.
+\]
+$B$ is a finite union of real-analytic curves, hence closed and of measure zero. For every start
+$z_0\notin B$, $z(t)$ converges to a root of $p$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:conv}, $z(t)\to z^*$ with $\overline{p'(z^*)}p(z^*)=0$. If $p(z^*)=0$ we are done.
+Otherwise $p'(z^*)=0$, so $z^*=c_j$ for some $j$. Then $S(t)$ increases to a finite limit
+$S_\infty$ (Theorem~\ref{thm:exact}, since $|p(z(t))|\to|p(c_j)|>0$), and
+$p(c_j)=p(z_0)e^{-S_\infty}$, i.e.\ $z_0\in B$. Each set in the union is the preimage, under the
+degree-$N$ polynomial $p$, of a ray; it is a finite union of analytic arcs.
+\end{proof}
+
+\begin{corollary}[Rates]\label{cor:rate}
+Near a simple root $r$, with $w=z-r$: $\dot w=-\eta|p'(r)|^2w+O(|w|^2)$, so $|w|\sim e^{-\eta|p'(r)|^2t}$
+and $\E\sim e^{-2\eta|p'(r)|^2t}$. Near a root of multiplicity $m\ge2$ ($p\approx a w^m$),
+$\dot w\approx-\eta m|a|^2|w|^{2m-2}w$, so $|w|\sim t^{-1/(2m-2)}$; for a double root $|w|\sim t^{-1/2}$.
+\end{corollary}
+These rates match the simulation: the measured exponent for the double root was $-0.503$, and the
+scaling study found integration times $t\approx30/\min_r|p'(r)|^2$ over 35 orders of magnitude.
+They also explain why clustered roots are so slow: $|p'(r)|$ is tiny there.
+
+\section{The Vieta network: where the ghosts are}
+
+\begin{proposition}\label{prop:vieta}
+For the Vieta network, $\det J(z)=\pm\prod_{i<j}(z_i-z_j)$. Hence ghost equilibria lie only on the
+diagonals $\{z_i=z_j\}$. Moreover each diagonal is invariant: if $z_i(0)=z_j(0)$ then $z_i(t)=z_j(t)$
+for all $t$.
+\end{proposition}
+\begin{proof}
+$J_{ki}=\partial e_k/\partial z_i=e_{k-1}(z\setminus z_i)$. Both sides of the determinant identity are
+polynomials of degree $N(N-1)/2$; $\det J$ vanishes when $z_i=z_j$ (columns $i$ and $j$ are equal),
+so it is divisible by the Vandermonde product, and comparing one coefficient fixes the constant
+(checked numerically: $|\det J|/|\prod(z_i-z_j)|=1$ to 15 digits). Invariance: the flow
+commutes with permuting the neurons, and if $z_i=z_j$ the swap leaves $z$ fixed, so it leaves
+$\dot z$ fixed and $\dot z_i=\dot z_j$. By uniqueness of solutions the coincidence persists.
+\end{proof}
+
+\begin{corollary}
+If $p$ has distinct roots and two neurons start equal, the Vieta network can never reach a root:
+it converges to a ghost. (Simulation: $N=6$, two equal starts, the two neurons are still equal at
+$t=20$ with $\E=0.104$; the new section's ``all neurons equal'' run stops at a saddle with
+$\E=5.58$.) From every other start the limit is either a root or a ghost on some diagonal, and
+Theorem~\ref{thm:stable} says every such ghost is unstable.
+\end{corollary}
+
+\section{What is proved, and what is not}
+
+\begin{center}
+\begin{tabular}{p{7.2cm}p{3.2cm}p{3.2cm}}
+\hline
+Statement & One neuron & Vieta network\\\hline
+$\E$ is a Lyapunov function, $\dot\E=-\eta\lVert J^Hf\rVert^2$ & proved & proved\\
+Bounded, global, converges to one equilibrium & proved & proved\\
+Every stable equilibrium is a root; ghosts unstable & proved & proved\\
+Converges to a root from every start & \textbf{false} (start at a critical point) & \textbf{false} (two equal neurons)\\
+Converges to a root from almost every start & proved, exceptional set = finitely many curves & proved at nondegenerate saddles; open in general\\
+Exponential rate near simple roots & $|p'(r)|^2$ & $\sigma_{\min}(J)^2$\\\hline
+\end{tabular}
+\end{center}
+
+The open point for the Vieta network: the set of starts that converge to a ghost is small near a
+\emph{nondegenerate} ghost (Hessian with a negative eigenvalue): by the stable manifold theorem it
+is contained in a submanifold of positive codimension, hence has measure zero. At a
+\emph{degenerate} ghost (Hessian positive semi-definite but singular) that argument fails, and we do
+not have a proof that its basin has measure zero. Numerically we saw no such case: 800 random Vieta
+runs up to $N=12$ and all random runs in the scaling study up to $N=100$ ended at roots or were still
+moving when the compute budget ran out.
+
+\begin{remark}[Hopfield form with a leak]
+This note treats the gradient form \eqref{eq:flow} that the simulation integrates. If the network is
+written in Hopfield form with internal state $u$, activation $z=g(u)$ and a leak term $-u/R$, the
+Lyapunov function must include the leak contribution $\frac1R\sum_j\int^{z_j}g^{-1}$ (and $g$ must be
+monotone in the appropriate complex sense); without it $\dot\E\le0$ does not follow. That is the
+missing leak term flagged in the reading guide.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{loj} S.~\L{}ojasiewicz, \emph{Sur les trajectoires du gradient d'une fonction analytique},
+Seminari di Geometria, Bologna, 1984, 115--117.
+\bibitem{absil-mahony} P.-A.~Absil, R.~Mahony, B.~Andrews, Convergence of the iterates of descent
+methods for analytic cost functions, \emph{SIAM J.\ Optim.} 16 (2005) 531--547.
+\bibitem{absil-kurdyka} P.-A.~Absil, K.~Kurdyka, On the stable equilibrium points of gradient
+systems, \emph{Systems \& Control Letters} 55 (2006) 573--577.
+\bibitem{gunning} R.~C.~Gunning, \emph{Introduction to Holomorphic Functions of Several Variables},
+Vol.~II: Local Theory, Wadsworth \& Brooks/Cole, 1990.
+\end{thebibliography}
+\end{document}

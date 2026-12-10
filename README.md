@@ -17,6 +17,11 @@ It reproduces:
    the N-neuron Vieta network on success rate, network time, wall-clock time, accuracy and
    conditioning. See [the scaling section of `results.md`](results.md#scaling-to-bigger-polynomials-n--5-to-100).
 
+4. **A convergence proof** ([`proof/cvhn_convergence_proof.pdf`](proof/cvhn_convergence_proof.pdf),
+   LaTeX source alongside): Lyapunov analysis in the complex domain (Wirtinger calculus). The energy
+   decreases, every trajectory converges to one equilibrium, only roots are stable, and one neuron
+   reaches a root from almost every start; numerical checks in `proof/convergence_checks.py`.
+
 The papers themselves are not included in this repository.
 
 A summary of the numbers is in [`results.md`](results.md), and a full write-up is in
@@ -93,6 +98,7 @@ results.md            results tables, compared with the values in the papers
 output/               reference run: 8 figures, results.json (seed 2026, full run),
                       scaling.json and scaling_long.json (scaling study)
 report/               write-up in LaTeX and PDF
+proof/                convergence proof (LaTeX + PDF) and its numerical checks
 ```
 
 To rebuild the PDF: `cd report && pdflatex cvhn_rootfinding_report.tex`

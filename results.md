@@ -5,6 +5,7 @@ claims of *New Section — When Can a Complex-Valued Hopfield Network Get Stuck?
 Script: [`cvhn_rootfinding.py`](cvhn_rootfinding.py) (`python3 cvhn_rootfinding.py`, about 9 min;
 `--quick` for a 2-min run). Raw numbers: [`output/results.json`](output/results.json).
 Write-up: [`report/cvhn_rootfinding_report.pdf`](report/cvhn_rootfinding_report.pdf) (LaTeX source alongside).
+Convergence proof (Lyapunov): [`proof/cvhn_convergence_proof.pdf`](proof/cvhn_convergence_proof.pdf).
 Scaling study (degrees 5 to 100): [below](#scaling-to-bigger-polynomials-n--5-to-100), script [`cvhn_scaling.py`](cvhn_scaling.py).
 
 ## Model

@@ -353,7 +353,10 @@ Proofs: sections 8, 9 and 11 of [`proof/cvhn_convergence_proof.pdf`](proof/cvhn_
   - Weierstrass network: linearisation (1 − h)I for *every* polynomial, so stable iff 0 < h < 2, quadratic at
     h = 1 (Durand–Kerner). From circle starts it converged in 42/42 cases at h = 0.5, 41/42 at h = 1 and 1.5,
     39/42 at h = 1.9, 0/42 at h = 2.1, with the fewest iterations at h = 1. One random real N = 100 case
-    blew up in the first steps for h ≥ 1: the step result is local, not global;
+    blew up in the first steps for h ≥ 1: the step result is local, not global. Global convergence
+    cannot be proved because it is false: Reinke, Schleicher and Stoll (Math. Comp. 2023,
+    [arXiv:2004.04777](https://arxiv.org/abs/2004.04777)) showed that the Weierstrass iteration has
+    attracting period-4 cycles for open sets of polynomials (for example near z³ + z + 180);
   - one neuron: h < 2/max|p′(r)|², which is as small as 1e-150 at N = 20 to 100. A fixed-step one-neuron
     network is impractical; it needs the Newton-time rescaling we used in the simulations.
 - **Analog noise (item 5).** With white noise σ on the state, the error near the roots settles at
@@ -370,8 +373,12 @@ Proofs: sections 8, 9 and 11 of [`proof/cvhn_convergence_proof.pdf`](proof/cvhn_
   New theorem: the polynomials that have one form a set of measure zero (a dimension count:
   N − s complex parameters map onto the N coefficients). So for almost every polynomial, almost every start
   reaches the roots: this is now proved, not conditional. At the built examples, 1350 starts at distances
-  0.01, 0.1 and 1 all reached the roots, none the ghost; a model computation on the leading cubic agrees.
-  Still not proved: that the basin of a degenerate ghost has measure zero.
+  0.01, 0.1 and 1 all reached the roots, none the ghost. Second new theorem: a degenerate ghost
+  with a triple cluster (and a nonsingular Hessian along the stratum, true for all built examples)
+  attracts only a measure-zero set of starts. The proof uses a centre manifold and a blow-up; the
+  key fact is that the real part of a holomorphic cubic has no local minimum on the sphere with a
+  positive value. Still open: degenerate ghosts with a cluster of 4 or more neurons, or with two
+  degenerate clusters, or with a singular stratum Hessian.
 
 ### Solved counts (same 138 polynomials)
 

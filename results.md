@@ -458,3 +458,27 @@ equations, gradient descent on ½‖F − c‖² behaves the same way:
   solution. On real versions of the same systems (real variables, with a real solution guaranteed),
   only 414 of 640 did, and 154 stopped at spurious local minima. Holomorphy is what removes the spurious
   minima.
+
+## Sensitivity to initial conditions (11 December 2026)
+
+Script: [`cvhn_sensitivity.py`](cvhn_sensitivity.py) (about 15 min on 4 cores). Data: `output/sensitivity.json`.
+
+The test: pick a random start x and a random direction u, and ask whether x and x + εu end at different
+answers (a different root, or a different assignment of neurons to roots). If the fraction f(ε) of such
+starts scales like ε^α, then α = 1 means smooth basin boundaries and α < 1 means fractal ones.
+
+| System | Continuous network | Discrete method |
+|---|---|---|
+| one neuron, degree 6 (8000 starts) | α = 1.19 | Newton: α = 0.49 |
+| Vieta network, N = 4 (2000 starts) | α = 1.09 | Durand–Kerner: α = 0.74 |
+| 2 × 2 system, degree 3 (3000 starts) | α = 1.10 | Newton: α = 0.58 |
+
+- The continuous networks have smooth basin boundaries (α ≈ 1; the small excess comes from low counts
+  at small ε). At ε = 10⁻³ only about 0.1 % of starts change their answer.
+- The discrete methods have fractal boundaries. At ε = 10⁻³, 0.5 to 1.6 % of starts change their answer,
+  5 to 30 times more.
+- Proved (paper, Proposition 9.1): for one neuron the boundary is a finite union of analytic arcs, so
+  α = 1 exactly. Near a simple root, nearby starts converge together at rate e^(−σ_min(J)² t).
+- No start failed to reach a solution with any method.
+
+![sensitivity](output/fig15_sensitivity.png)

@@ -34,6 +34,14 @@ The blow-up idea in Theorem 19 was published by Achour, Hryniewicz and Westdicke
 apply directly to our degenerate ghosts, because there the leading jet of the energy is a positive
 semidefinite Hessian; we apply the idea to the flow on the centre manifold instead.
 
+## Sensitivity to initial conditions
+
+That continuous Newton-type flows have smooth basin boundaries while discrete Newton has fractal ones
+(Julia sets) is known qualitatively (Shub–Tischler–Williams 1988; Hubbard–Schleicher–Sutherland 2001).
+Here it is quantified with uncertainty exponents (Grebogi et al. 1983) for the CVHN networks and the
+Durand–Kerner iteration (`cvhn_sensitivity.py`), and α = 1 is proved for one neuron. This is a
+useful observation, not a new theorem.
+
 ## Known: the method is standard; applying it to this network may still be worth a remark
 
 | Result | Prior work |

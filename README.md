@@ -33,6 +33,9 @@ It reproduces:
    precision; and degenerate "monkey-saddle" ghosts, which exist but only for a measure-zero set of
    polynomials. See [the section in `results.md`](results.md#remaining-analyses-standard-solvers-discrete-time-noise-weight-precision-degenerate-ghosts).
 
+**Paper draft:** [`paper/paper.pdf`](paper/paper.pdf) (LaTeX source [`paper/paper.tex`](paper/paper.tex);
+figures redrawn by `paper/make_figures.py`).
+
 **What is new and what is not:** see [`NOVELTY.md`](NOVELTY.md), a check of each result against the
 literature, with corrections to earlier summaries.
 
@@ -122,6 +125,8 @@ cvhn_precond.py       preconditioned / Weierstrass network and circle starts (us
 cvhn_ghosts.py        ghost equilibria of the Vieta network and their Hessians
 cvhn_extras.py        solver comparison, discrete step size, noise, weight precision, degenerate ghosts
 cvhn_general.py       general square holomorphic systems: ghost Hessians, complex vs real gradient descent
+cvhn_sensitivity.py   sensitivity to initial conditions: uncertainty exponents, flows vs discrete methods
+paper/                paper draft (LaTeX + PDF) and its figures
 requirements.txt      numpy, scipy, matplotlib
 results.md            results tables, compared with the values in the papers
 output/               reference run: 8 figures, results.json (seed 2026, full run),

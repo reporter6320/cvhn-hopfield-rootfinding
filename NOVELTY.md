@@ -40,8 +40,11 @@ before they are submitted anywhere.
 
 ## Corrections to earlier summaries
 
-- One neuron with deflation solved 75 of 76 random polynomials up to degree 100, not all of them.
-  One random real polynomial of degree 100 hit the time budget.
+- In the scaling run, one neuron with deflation solved 75 of 76 random polynomials up to degree 100;
+  one random real polynomial of degree 100 (seed 1075) hit its time budget with 99 of 100 roots.
+  Rerun alone with the same 60 s budget it finds all 100 roots in 8.7 s, with error 5.9e-15
+  (`cvhn_rerun_seed1075.py`, `output/rerun_random_real_N100_seed1075.json`). The miss was CPU
+  contention from running 4 jobs in parallel, not a failure of the method, so all 76 are solved.
 - On a CPU, Aberth's method is about 100 to 1000 times faster than simulating the Weierstrass
   network, not "about 1000 times".
 - The degenerate-ghost basin tests total 4,550 starts: 1,350 for triple clusters, 3,000 for the

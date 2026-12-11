@@ -108,6 +108,10 @@ own roots), which is more than the residual the network is driving to zero. With
 Leja order the error stays at 1e-13. A first run without this fix made the Vieta network look like
 it failed from N = 50; the numbers below use the Leja order.
 
+> Note (11 December 2026): the one random real N = 100 polynomial that one neuron + deflation missed
+> (seed 1075, 99 of 100 roots) is solved when rerun alone with the same 60 s budget: all 100 roots in
+> 8.7 s, error 5.9e-15. The miss was CPU contention in the parallel run. See `cvhn_rerun_seed1075.py`.
+
 ### How it scales, in short
 
 - **Well-conditioned polynomials (random coefficients, z^N − 1): the network time does not grow

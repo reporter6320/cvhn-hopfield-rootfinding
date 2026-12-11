@@ -34,7 +34,7 @@ lim = [min(gam.min(), mn.min()) / 1.5, max(gam.max(), mn.max()) * 1.5]
 ax.loglog(lim, lim, "k--", lw=1)
 ax.set_xlabel(r"$|Q_f(v)|$, $v$ a unit vector in $\ker J$")
 ax.set_ylabel(r"$-\lambda_{\min}$ of the Hessian")
-ax.set_title(f"{len(gh)} ghosts of random systems", fontsize=9)
+ax.set_title(f"{len(gh)} spurious equilibria of random systems", fontsize=9)
 fig.tight_layout()
 fig.savefig(HERE / "fig_ghost_hessian.pdf")
 print("ok")

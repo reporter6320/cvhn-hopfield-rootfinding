@@ -19,8 +19,8 @@
 \DeclareMathOperator{\range}{range}
 \DeclareMathOperator{\coker}{coker}
 
-\title{Gradient Descent on Square Holomorphic Systems:\\
-Strict Saddles, Generic Convergence,\\ and the Complex-Valued Hopfield Root Finder}
+\title{Gradient Descent on Complex Polynomial Systems:\\
+Why Complex-Valued Hopfield Networks Find the Roots}
 \author{Prem K. Kalra\\ {\small Director, Dayalbagh Educational Institute, Agra, India}\\ {\small Former Director, Indian Institute of Technology Jodhpur}\\ {\small Professor, Indian Institute of Technology Kanpur}
 \and Saumya Roy\\ {\small KTH Royal Institute of Technology, Stockholm, Sweden}
 \and Deepak Mishra\\ {\small Indian Institute of Space Science and Technology, Thiruvananthapuram, India}}
@@ -30,469 +30,509 @@ Strict Saddles, Generic Convergence,\\ and the Complex-Valued Hopfield Root Find
 \maketitle
 
 \begin{abstract}
-We study the gradient flow $\dot z=-J(z)^H(F(z)-c)$ of the energy $\E_c=\tfrac12\lVert F(z)-c\rVert^2$
-for a square holomorphic system $F:\C^n\to\C^n$. This flow is the dynamics of complex-valued
-Hopfield networks used as equation solvers. It always converges to a single equilibrium, and every
-local minimum is a solution; the remaining equilibria (``ghosts'') are unstable. We show that at a
-ghost the Hessian restricted to $\ker J$ is the real part of the complex quadratic form
-$Q_f(w)=f^H D^2F[w,w]$, so a ghost has at least $\operatorname{rank}_\C Q_f|_{\ker J}$ negative
-eigenvalues and is a strict saddle unless that form vanishes. Under a dimension condition on the
-singular set of $F$, which holds for almost every square polynomial system of degree $\ge2$, every
-ghost is a strict saddle for almost every right-hand side, and the flow reaches a solution from almost
-every start. In real variables the same systems have spurious local minima: on random test systems,
-640 of 640 complex runs reached a solution, against 414 of 640 real runs. The returned solution also
-depends tamely on the start: basin boundaries of the flow are smooth (uncertainty exponent $1$, proved in
-one variable), whereas discrete Newton and Durand--Kerner have fractal ones. We then treat in detail the
-Vieta network, whose equilibria are the roots of a univariate polynomial. Its ghosts lie on the
-diagonals where neurons coincide; we classify their Hessians, show that degenerate (monkey-saddle)
-ghosts exist but only for a measure-zero set of polynomials, and prove that degenerate ghosts made of
-odd-sized clusters still attract only a null set of starts. We conjecture that no ghost of a proper
-holomorphic system attracts a set of positive measure.
+A complex-valued Hopfield network can solve a system of equations $F(z)=c$ by gradient descent on the
+energy $\E_c=\tfrac12\lVert F(z)-c\rVert^2$, that is, by following $\dot z=-J(z)^H(F(z)-c)$, where $J$ is the
+Jacobian and $F:\C^n\to\C^n$ is complex-differentiable (holomorphic). We ask when this network can stop
+at a point that is not a solution. Every trajectory settles at one equilibrium, every local minimum
+is a solution, and the other equilibria, which we call \emph{spurious equilibria}, are unstable. We
+give a formula for the Hessian of the energy at a spurious equilibrium and show that it always has a
+direction of descent unless a certain complex quadratic form vanishes. For almost every polynomial
+system of degree at least two and almost every right-hand side, this holds at every spurious
+equilibrium, and the network reaches a solution from almost every starting point. In real variables
+the same systems often get stuck: on random test systems, 640 of 640 complex runs reached a solution,
+against 414 of 640 real runs. The solution found also depends smoothly on the starting point: the
+boundaries between the regions that lead to different solutions are smooth curves and surfaces for the
+network, but fractal for Newton's method and the Durand--Kerner iteration. We then study in detail the
+Vieta network, which finds all roots of a polynomial at once. Its spurious equilibria are the points
+where two or more neurons take the same value. We describe their Hessians, show that equilibria
+without a direction of descent exist but only for a measure-zero set of polynomials, and prove that
+when the equal neurons come in groups of odd size, such equilibria still attract only a measure-zero
+set of starting points. We conjecture that this is true in general.
 \end{abstract}
 
 \section{Introduction}
 
-Hopfield-type networks solve equations by descending an energy. For a system $F(z)=c$ the natural
-energy is the squared residual $\E_c(z)=\tfrac12\lVert F(z)-c\rVert^2$, and the network is its gradient flow.
-For a linear system $F(z)=Az$ the energy is the quadratic $\tfrac12z^HWz-\Re(z^H\theta)+\text{const}$ with
-$W=A^HA$, $\theta=A^Hc$, the classical Hopfield form. For nonlinear $F$, and in particular for polynomial
-root finding, the main question is whether the flow can stop at an equilibrium that is not a solution.
+Hopfield-type networks solve equations by decreasing an energy. For a system $F(z)=c$ the natural
+energy is the squared error $\E_c(z)=\tfrac12\lVert F(z)-c\rVert^2$, and the network follows the steepest
+descent direction of this energy. For a linear system $F(z)=Az$ the energy is
+$\tfrac12z^HWz-\Re(z^H\theta)+\text{const}$ with $W=A^HA$ and $\theta=A^Hc$, the classical Hopfield form. For
+a nonlinear $F$, and in particular for finding the roots of polynomials, the main question is whether
+the network can stop at an equilibrium that is not a solution.
 
-In real variables it can, and often does: $\tfrac12\lVert F\rVert^2$ for a real polynomial system typically
-has spurious local minima. This paper is about why complex variables are different, and how
-different. The mechanism is simple. At an equilibrium $z^*$ that is not a solution, the Jacobian $J$
-is singular, and along a null direction $w$ the energy changes at second order by $\tfrac12\Re Q_f(w)$,
-where $Q_f$ is a \emph{holomorphic} quadratic form. The real part of a nonzero holomorphic form always
-takes both signs ($Q_f(e^{i\varphi}w)=e^{2i\varphi}Q_f(w)$), so such an equilibrium is a strict saddle.
+In real variables it can, and often does: for a real polynomial system, $\tfrac12\lVert F\rVert^2$ usually
+has local minima that are not solutions. This paper explains why complex variables behave differently,
+and how much. The reason is simple. At an equilibrium $z^*$ that is not a solution, the Jacobian $J$
+is singular, and if $w$ is a direction with $Jw=0$, the energy changes to second order by
+$\tfrac12\Re Q_f(w)$, where $Q_f$ is a quadratic form with complex coefficients. Rotating $w$ by a phase,
+$Q_f(e^{i\varphi}w)=e^{2i\varphi}Q_f(w)$, so the real part of a nonzero $Q_f$ is positive in some directions and
+negative in others. Hence such an equilibrium is a saddle point, with a direction in which the energy
+decreases, and the network does not stay there.
+
+\paragraph{Terminology.} An \emph{equilibrium} is a point where $J^H(F-c)=0$. A \emph{solution} is a point
+where $F=c$. A \emph{spurious equilibrium} is an equilibrium that is not a solution. A \emph{strict saddle}
+is an equilibrium at which the Hessian of the energy has at least one negative eigenvalue; gradient
+descent leaves a strict saddle from almost every nearby starting point. \emph{Almost every} means
+``outside a set of measure zero''.
 
 \paragraph{Contributions.}
 \begin{enumerate}
-\item A Hessian formula for ghosts of any square holomorphic system, with a lower bound on the
-number of negative eigenvalues (Theorem~\ref{thm:hess}).
-\item A dimension condition (\emph{tameness}) on the singular set of $F$ under which, for almost every $c$,
-all ghosts are strict saddles and the gradient flow reaches a solution from almost every start
-(Theorems~\ref{thm:generic-c} and~\ref{thm:ae}). Almost every square polynomial system of degree $\ge2$
-is tame (Proposition~\ref{prop:tame}).
-\item A detailed analysis of the \emph{Vieta network}, which finds all roots of a univariate polynomial
-at once. We locate its ghosts, classify their Hessians (Theorem~\ref{thm:vieta-hess}), construct
-degenerate ghosts and show they are non-generic (Theorem~\ref{thm:vieta-generic}), and prove that
-degenerate ghosts made of odd-sized clusters attract only a null set (Theorem~\ref{thm:odd}).
-\item Sensitivity to initial conditions: smooth basin boundaries for the flows (uncertainty exponent
-$\alpha\approx1$, proved for one unknown) against fractal ones for discrete Newton and Durand--Kerner
-($\alpha\approx0.5$--$0.74$) (Section~\ref{sec:sens}).
-\item A conjecture that no ghost of a proper holomorphic system attracts a set of positive measure
+\item A formula for the Hessian at a spurious equilibrium of any square complex system, and a lower bound
+on the number of its negative eigenvalues (Theorem~\ref{thm:hess}).
+\item A condition on the dimension of the set where $J$ is singular (Condition~(D)) under which, for
+almost every $c$, every spurious equilibrium is a strict saddle and the network reaches a solution from
+almost every start (Theorems~\ref{thm:generic-c} and~\ref{thm:ae}). Almost every square polynomial
+system of degree $\ge2$ satisfies Condition~(D) (Proposition~\ref{prop:tame}).
+\item A detailed study of the \emph{Vieta network}, which finds all roots of a polynomial in one variable
+at once. We locate its spurious equilibria, describe their Hessians (Theorem~\ref{thm:vieta-hess}),
+construct spurious equilibria with no direction of descent and show that they are exceptional
+(Theorem~\ref{thm:vieta-generic}), and prove that when they consist of groups of equal neurons of odd
+size they attract only a measure-zero set of starts (Theorem~\ref{thm:odd}).
+\item Sensitivity to the starting point: the boundaries between the regions leading to different
+solutions are smooth for the network (uncertainty exponent $\alpha\approx1$, proved for one unknown) and
+fractal for Newton's method and Durand--Kerner ($\alpha\approx0.5$--$0.74$) (Section~\ref{sec:sens}).
+\item A conjecture that no spurious equilibrium attracts a set of starts of positive measure
 (Conjecture~\ref{conj:main}), with the cases we can prove and numerical evidence for the rest.
 \end{enumerate}
 
 \paragraph{Related work.}
-Convergence of gradient flows of real-analytic functions to a single critical point is due to
-\L{}ojasiewicz \cite{loj}; that stable equilibria of such flows are local minima is due to Absil and
-Kurdyka \cite{absil-kurdyka}. Avoidance of strict saddles from almost every start follows from the
-centre-stable manifold theorem \cite{shub}; see Lee et al.\ \cite{lee} and, for non-isolated saddles,
-Panageas and Piliouras \cite{panageas}. For non-strict saddles, Achour, Hryniewicz and Westdickenberg
-\cite{ahw} introduced a blow-up criterion; we use their idea in Section~\ref{sec:odd}, where their theorem
-does not apply directly. Liu \cite{liu} showed that shallow networks with complex weights and quadratic
-activations have no spurious local minima, a special instance of the phenomenon studied here. For one
-variable, the flow is a time change of the continuous Newton flow, whose phase portrait is classical
-\cite{stw}. The Vieta system is the one on which Newton's method gives the Weierstrass (Durand--Kerner)
-iteration \cite{kerner}; the discrete iteration is not generally convergent \cite{rss}. Neural root
-finders based on related constraints were studied by Huang and coauthors \cite{huang}.
+That gradient descent on a real-analytic function settles at a single equilibrium is due to
+\L{}ojasiewicz \cite{loj}; that its stable equilibria are local minima is due to Absil and Kurdyka
+\cite{absil-kurdyka}. That gradient descent avoids strict saddles from almost every start follows from
+the stable manifold theorem \cite{shub}; see Lee et al.\ \cite{lee} and, for saddles that are not
+isolated, Panageas and Piliouras \cite{panageas}. For saddles without a direction of descent, Achour,
+Hryniewicz and Westdickenberg \cite{ahw} gave a criterion based on a change of coordinates around the
+saddle; we use their idea in Section~\ref{sec:odd}, where their theorem does not apply directly. Liu
+\cite{liu} showed that shallow networks with complex weights and quadratic activations have no spurious
+local minima, a special case of what we study here. In one variable the network follows the same paths
+as the continuous Newton method, which is well understood \cite{stw}. Newton's method applied to the
+Vieta system gives the Weierstrass (Durand--Kerner) iteration \cite{kerner}, which does not converge for
+every polynomial \cite{rss}. Neural root finders of a related kind were studied by Huang and coauthors
+\cite{huang}.
 
-\section{The flow and what always happens}\label{sec:basic}
+\section{The network and what always happens}\label{sec:basic}
 
 Let $F:\C^n\to\C^n$ be holomorphic, $J=\partial F/\partial z$, $c\in\C^n$, $f(z)=F(z)-c$ and
 \begin{equation}\label{eq:flow}
 \E_c(z)=\tfrac12\lVert f(z)\rVert^2,\qquad \dot z=-J(z)^Hf(z).
 \end{equation}
-With Wirtinger derivatives $\partial_{\bar z}=\tfrac12(\partial_x+i\partial_y)$, holomorphy gives
-$\partial\E_c/\partial\bar z=\tfrac12J^Hf$, and $2\,\partial\E_c/\partial\bar z$ is the real gradient of
-$\E_c$ on $\R^{2n}$ written as a complex vector. So \eqref{eq:flow} \emph{is} the real gradient flow of
-$\E_c$, and
+Writing $z=x+iy$ and using the Wirtinger derivative $\partial_{\bar z}=\tfrac12(\partial_x+i\partial_y)$, we get
+$\partial\E_c/\partial\bar z=\tfrac12J^Hf$, and $2\,\partial\E_c/\partial\bar z$ is the ordinary gradient of
+$\E_c$ in the real variables $(x,y)$. So \eqref{eq:flow} is ordinary gradient descent on $\E_c$, and
 \[
 \frac{d}{dt}\E_c(z(t))=2\Re\Big\langle\frac{\partial\E_c}{\partial\bar z},\dot z\Big\rangle=-\lVert J^Hf\rVert^2\le0 .
 \]
-(A frequent error is to write $\dot\E=\frac{\partial\E}{\partial z}\dot z$, which omits the $\bar z$ half of the
-chain rule and is not real.)
+(A common mistake is to write $\dot\E=\frac{\partial\E}{\partial z}\dot z$; this leaves out the $\bar z$ part of the
+chain rule and is not even real.)
 
-\begin{theorem}[Convergence to one equilibrium]\label{thm:conv}
-If $F$ is proper, then for every start the solution of \eqref{eq:flow} exists for all $t\ge0$, has finite
-length, and converges to a single equilibrium $z^*$, i.e.\ $J(z^*)^Hf(z^*)=0$.
+\begin{theorem}[Every trajectory settles at one equilibrium]\label{thm:conv}
+Suppose $\lVert F(z)\rVert\to\infty$ as $\lVert z\rVert\to\infty$. Then for every start the solution of
+\eqref{eq:flow} exists for all $t\ge0$, has finite length, and converges to a single equilibrium $z^*$, that
+is, $J(z^*)^Hf(z^*)=0$.
 \end{theorem}
 \begin{proof}
-Properness makes the sublevel sets of $\E_c$ compact, and $\E_c$ is non-increasing, so the solution is
-global and bounded. $\E_c$ is real-analytic, so \L{}ojasiewicz's theorem \cite{loj,absil-mahony} gives
-finite length and a single limit.
+The growth condition makes the sets $\{\E_c\le C\}$ bounded and closed, and $\E_c$ never increases, so the
+trajectory exists for all time and stays bounded. $\E_c$ is real-analytic, so \L{}ojasiewicz's theorem
+\cite{loj,absil-mahony} gives finite length and a single limit.
 \end{proof}
 
-If $J(z^*)$ is invertible, $J^Hf=0$ forces $f=0$. The other equilibria are the \emph{ghosts}:
-$\det J(z^*)=0$ and $f(z^*)\ne0$, with $f(z^*)\in K(z^*):=(\range J(z^*))^\perp$.
+If $J(z^*)$ is invertible, $J^Hf=0$ forces $f=0$, so $z^*$ is a solution. The spurious equilibria are
+therefore the points with $\det J(z^*)=0$ and $f(z^*)\ne0$; there $f(z^*)$ is orthogonal to the range of
+$J(z^*)$. We write $K(z^*)=(\range J(z^*))^\perp$.
 
 \begin{proposition}[Only solutions are stable]\label{prop:stable}
-Suppose $z^*$ is isolated in its fibre $F^{-1}(F(z^*))$. Then $z^*$ is a local minimum of $\E_c$ only if
-$f(z^*)=0$. Consequently a ghost with this property is not Lyapunov stable.
+Suppose no other point near $z^*$ has the same value $F(z^*)$. Then $z^*$ is a local minimum of $\E_c$ only if
+$f(z^*)=0$. So a spurious equilibrium with this property is unstable.
 \end{proposition}
 \begin{proof}
-A holomorphic map germ $(\C^n,z^*)\to\C^n$ with $z^*$ isolated in its fibre is open \cite{gunning}. If
-$f(z^*)=w\ne0$, every neighbourhood of $z^*$ is mapped onto a neighbourhood of $w$, which contains
-$(1-\varepsilon)w$, so $\E_c$ takes smaller values arbitrarily close to $z^*$. For a real-analytic gradient
-flow, stable equilibria are local minima \cite{absil-kurdyka}.
+A holomorphic map with this property maps every neighbourhood of $z^*$ onto a neighbourhood of $F(z^*)$
+\cite{gunning}. If $f(z^*)=w\ne0$, the image of any neighbourhood therefore contains $(1-\varepsilon)w$, so $\E_c$
+takes smaller values arbitrarily close to $z^*$. For gradient descent on a real-analytic function, stable
+equilibria are local minima \cite{absil-kurdyka}.
 \end{proof}
 
-Openness is essential: for $F(z_1,z_2)=(z_1+z_2,(z_1+z_2)^2)$ the fibres are lines and non-solution
-minima occur. Proposition~\ref{prop:stable} says ghosts are unstable; it does not say that few starts
-converge to them. That is the subject of the rest of the paper.
+The assumption matters: for $F(z_1,z_2)=(z_1+z_2,(z_1+z_2)^2)$, $F$ is constant along lines, and local minima
+that are not solutions do occur. Proposition~\ref{prop:stable} says that spurious equilibria are unstable;
+it does not say that few starts end there. That is the subject of the rest of the paper.
 
-\section{The Hessian at a ghost}\label{sec:hess}
+\section{The Hessian at a spurious equilibrium}\label{sec:hess}
 
-\begin{theorem}[Hessian at a ghost]\label{thm:hess}
-Let $z^*$ be a ghost, $f=f(z^*)$, $T=D^2F(z^*)$ and $Q_f(w)=f^HT[w,w]$. Then
+\begin{theorem}[Hessian at a spurious equilibrium]\label{thm:hess}
+Let $z^*$ be a spurious equilibrium, $f=f(z^*)$, $T=D^2F(z^*)$ the second derivative of $F$, and
+$Q_f(w)=f^HT[w,w]$. Then
 \[
 \E_c(z^*+w)=\E_c(z^*)+\tfrac12\Re Q_f(w)+\tfrac12\lVert J w\rVert^2+O(\lVert w\rVert^3).
 \]
-The real Hessian has at least $\rho$ negative eigenvalues, where $\rho$ is the complex rank of $Q_f$
-restricted to $\ker J$. In particular $z^*$ is a strict saddle unless $f^HT[v,w]=0$ for all
-$v,w\in\ker J$.
+The Hessian of $\E_c$ has at least $\rho$ negative eigenvalues, where $\rho$ is the rank of $Q_f$ on the null
+space $\ker J$. In particular $z^*$ is a strict saddle unless $f^HT[v,w]=0$ for all $v,w\in\ker J$.
 \end{theorem}
 \begin{proof}
-Taylor expansion gives $f(z^*+w)=f+Jw+\tfrac12T[w,w]+O(\lVert w\rVert^3)$, and the linear term of the energy,
-$\Re(f^HJw)=\Re((J^Hf)^Hw)$, vanishes. On $\ker J$ the quadratic part is $\tfrac12\Re Q_f$. A complex
-symmetric matrix of rank $\rho$ has a Takagi factorisation $U^T\operatorname{diag}(s_1,\dots,s_\rho,0,\dots)U$
-with $U$ unitary and $s_i>0$, and $\Re(s\,w^2)$ has eigenvalues $\pm s$ on $\C\cong\R^2$. So $\Re Q_f|_{\ker J}$
-has exactly $\rho$ negative eigenvalues, and by Courant--Fischer the full Hessian has at least as many.
+By Taylor's theorem $f(z^*+w)=f+Jw+\tfrac12T[w,w]+O(\lVert w\rVert^3)$, and the linear term of the energy,
+$\Re(f^HJw)=\Re((J^Hf)^Hw)$, is zero. On $\ker J$ the quadratic part is $\tfrac12\Re Q_f$. A complex symmetric
+matrix of rank $\rho$ can be written as $U^T\operatorname{diag}(s_1,\dots,s_\rho,0,\dots)U$ with $U$ unitary and
+$s_i>0$ (Takagi factorisation), and $\Re(s\,w^2)$ has eigenvalues $+s$ and $-s$ on $\C\cong\R^2$. So
+$\Re Q_f$ on $\ker J$ has exactly $\rho$ negative eigenvalues, and by the min-max (Courant--Fischer)
+principle the full Hessian has at least as many.
 \end{proof}
 
 \begin{remark}
-In real variables the analogous form $f^TT[w,w]$ on $\ker J$ is a real quadratic form that may be
-positive definite, and then the equilibrium is a spurious local minimum. Holomorphy is exactly what
-forbids this.
+In real variables the corresponding form $f^TT[w,w]$ on $\ker J$ is a real quadratic form, which can be
+positive definite; then the equilibrium is a local minimum that is not a solution. Complex
+differentiability is exactly what rules this out.
 \end{remark}
 
-\section{Generic convergence}\label{sec:generic}
+\section{Convergence for almost every system}\label{sec:generic}
 
-A ghost that is not a strict saddle has $0\ne f\in D(z):=K(z)\cap N(z)^\perp$, where
-$N(z)=\operatorname{span}\{T[v,w]:v,w\in\ker J(z)\}$. Let $\delta(z)=\dim_\C D(z)$. If $J(z)$ has corank $r$,
-then $\delta(z)=r-\operatorname{rank}\sigma_z$, where $\sigma_z:\ker J\times\ker J\to\coker J$ is the intrinsic
-second derivative.
+By Theorem~\ref{thm:hess}, a spurious equilibrium that is not a strict saddle has $f\ne0$ in
+$D(z):=K(z)\cap N(z)^\perp$, where $N(z)=\operatorname{span}\{T[v,w]:v,w\in\ker J(z)\}$. Let $\delta(z)=\dim_\C D(z)$.
+If $J(z)$ has rank $n-r$, then $\delta(z)=r-\operatorname{rank}\sigma_z$, where
+$\sigma_z:\ker J\times\ker J\to\C^n/\range J$ is the second derivative of $F$ taken along $\ker J$ and
+modulo the range of $J$.
 
-\begin{definition}
-$F$ is \emph{tame} if $\det J\not\equiv0$ and, for every $j\ge1$, the set $\Sigma_{(j)}=\{z:\det J(z)=0,\
-\delta(z)=j\}$ has complex dimension at most $n-1-j$.
+\begin{definition}[Condition (D)]
+$F$ satisfies \emph{Condition~(D)} if $\det J$ is not identically zero and, for every $j\ge1$, the set
+$\Sigma_{(j)}=\{z:\det J(z)=0,\ \delta(z)=j\}$ has complex dimension at most $n-1-j$.
 \end{definition}
 
-\begin{theorem}[Generic right-hand sides]\label{thm:generic-c}
-If $F$ is tame, then for almost every $c\in\C^n$ every ghost of $\E_c$ is a strict saddle.
+In words: the points where many directions are ``flat to second order'' form a small set, and the more
+such directions, the smaller the set.
+
+\begin{theorem}[Almost every right-hand side]\label{thm:generic-c}
+If $F$ satisfies Condition~(D), then for almost every $c\in\C^n$ every spurious equilibrium of $\E_c$ is a
+strict saddle.
 \end{theorem}
 \begin{proof}
-If $\E_c$ has a ghost that is not a strict saddle at $z\in\Sigma_{(j)}$, then $c=F(z)-f$ with $0\ne f\in D(z)$.
-The pairs $(z,f)$ with $z\in\Sigma_{(j)}$ and $f\in D(z)$ form a constructible set of complex dimension at most
-$(n-1-j)+j=n-1$, a countable union of manifolds of real dimension at most $2n-2$. Its image under the
-smooth map $(z,f)\mapsto F(z)-f$ has measure zero. Take the union over $j=1,\dots,n$.
+If $\E_c$ has a spurious equilibrium at $z\in\Sigma_{(j)}$ that is not a strict saddle, then $c=F(z)-f$ with
+$0\ne f\in D(z)$. The pairs $(z,f)$ with $z\in\Sigma_{(j)}$ and $f\in D(z)$ form a set of complex dimension at
+most $(n-1-j)+j=n-1$, that is, real dimension at most $2n-2$. Its image under the smooth map
+$(z,f)\mapsto F(z)-f$ therefore has measure zero in $\C^n\cong\R^{2n}$. Take the union over $j=1,\dots,n$.
 \end{proof}
 
 \begin{theorem}[Almost every start reaches a solution]\label{thm:ae}
-If $F$ is tame and proper, then for almost every $c$ the flow \eqref{eq:flow} converges to a solution
-of $F(z)=c$ from every start outside a set of measure zero.
+Suppose $F$ satisfies Condition~(D) and $\lVert F(z)\rVert\to\infty$ as $\lVert z\rVert\to\infty$. Then for almost
+every $c$, the network \eqref{eq:flow} converges to a solution of $F(z)=c$ from every start outside a set of
+measure zero.
 \end{theorem}
 \begin{proof}
-By Theorem~\ref{thm:conv} every trajectory converges to an equilibrium, and by
-Theorem~\ref{thm:generic-c} every ghost is a strict saddle for almost every $c$. The set of starts
-whose trajectory converges to a strict saddle has measure zero: each strict saddle $p$ has a
-neighbourhood $B_p$ such that orbits staying in $B_p$ lie in a $C^1$ submanifold of positive codimension
-(centre-stable manifold theorem \cite{shub}); cover the compact set of ghosts in a sublevel set by
-countably many $B_p$, and pull back by the time-$n$ maps, which are diffeomorphisms onto their images
-\cite{panageas}.
+By Theorem~\ref{thm:conv} every trajectory converges to an equilibrium, and by Theorem~\ref{thm:generic-c}
+every spurious equilibrium is a strict saddle for almost every $c$. The starts whose trajectory converges
+to a strict saddle form a set of measure zero: near each strict saddle $p$, the trajectories that stay near
+$p$ lie on a smooth surface of lower dimension (stable manifold theorem \cite{shub}). Countably many such
+neighbourhoods cover the spurious equilibria, and following the flow backwards in time maps sets of
+measure zero to sets of measure zero \cite{panageas}.
 \end{proof}
 
-\begin{proposition}[Polynomial systems are generically tame]\label{prop:tame}
-For polynomial maps $F:\C^n\to\C^n$ of degree $d\ge2$, the coefficient vectors outside a set of measure
-zero give tame, proper maps. Hence for almost every square polynomial system $F(z)=0$ of degree $\ge2$
-(the constant term being one of the coefficients), the gradient flow of $\tfrac12\lVert F\rVert^2$ reaches a
-solution from almost every start.
+\begin{proposition}[Almost every polynomial system satisfies Condition (D)]\label{prop:tame}
+For polynomial maps $F:\C^n\to\C^n$ of degree $d\ge2$, all coefficient vectors outside a set of measure zero
+give maps that satisfy Condition~(D) and grow at infinity. Hence for almost every square polynomial system
+$F(z)=0$ of degree $\ge2$ (the constant term being one of the coefficients), gradient descent on
+$\tfrac12\lVert F\rVert^2$ reaches a solution from almost every start.
 \end{proposition}
 \begin{proof}
-Adding polynomials of degree $\le2$ moves the 2-jet of $F$ at any point onto every 2-jet, so
-$(\text{coefficients},z)\mapsto j^2F(z)$ is a submersion. By parametric transversality (with Sard's
-theorem, the exceptional coefficients have measure zero), $j^2F$ is transverse to the Thom--Boardman
-strata: the corank-$r$ set $\Sigma^r$ has codimension $r^2$, and inside $\Sigma^1$ the non-fold points
-$\Sigma^{1,1}$, where $\sigma_z=0$, have codimension $2$ in $\C^n$ \cite{golubitsky}. For corank $1$,
-$\delta=1$ exactly on $\Sigma^{1,1}$, of dimension $n-2$. For corank $r\ge2$, $\delta\le r$ and
-$\dim\Sigma^r=n-r^2\le n-1-r$. So $F$ is tame. $F$ is proper when its top-degree parts have no common
-zero other than $0$, which fails only on the zero set of a resultant. Fubini over the constant term
-gives the last statement.
+Adding polynomials of degree $\le2$ can move the value, first and second derivatives of $F$ at any point to
+any prescribed values. A transversality argument (with Sard's theorem, so that the exceptional
+coefficients have measure zero) then shows that, for almost every choice of coefficients, the sets where
+$J$ loses rank behave as expected from counting equations \cite{golubitsky}: the set where $J$ loses
+rank by $r$ has codimension $r^2$, and inside the set where $J$ loses rank by one, the points with
+$\sigma_z=0$ have codimension $2$ in $\C^n$. Where $J$ loses rank by one, $\delta=1$ exactly when $\sigma_z=0$,
+on a set of dimension $n-2$. Where it loses rank by $r\ge2$, $\delta\le r$ and the dimension is
+$n-r^2\le n-1-r$. So Condition~(D) holds. $F$ grows at infinity when its highest-degree parts have no
+common zero other than $0$, which fails only when a resultant vanishes. Integrating over the constant term
+(Fubini) gives the last statement.
 \end{proof}
 
-\begin{example}[Tameness is needed for Theorem~\ref{thm:generic-c}]\label{ex:cube}
-For $F(z_1,z_2)=(z_1,z_2^3)$, $\det J=3z_2^2$ vanishes on $\{z_2=0\}$ and $\delta=1$ there, so $F$ is not
-tame. For every $c$ with $c_2\ne0$, $(c_1,0)$ is a ghost that is not a strict saddle: in $z_2$ it is the
-monkey saddle of $\tfrac12\lvert z_2^3-c_2\rvert^2=\tfrac12|c_2|^2-\Re(\bar c_2z_2^3)+O(|z_2|^6)$. Yet only the three
-rays $\{\Re(\bar c_2z_2^3)>0,\ \Im(\bar c_2z_2^3)=0\}$ of the $z_2$-plane flow into it, a null set. This is
-the phenomenon that the conjecture below asserts in general.
+\begin{example}[Condition (D) is needed in Theorem~\ref{thm:generic-c}]\label{ex:cube}
+For $F(z_1,z_2)=(z_1,z_2^3)$, $\det J=3z_2^2$ vanishes on $\{z_2=0\}$ and $\delta=1$ there, so Condition~(D)
+fails. For every $c$ with $c_2\ne0$, $(c_1,0)$ is a spurious equilibrium that is not a strict saddle: in $z_2$
+the energy is $\tfrac12\lvert z_2^3-c_2\rvert^2=\tfrac12|c_2|^2-\Re(\bar c_2z_2^3)+O(|z_2|^6)$, a ``monkey saddle''
+with three downhill and three uphill directions and a flat Hessian. Yet only three half-lines in the
+$z_2$-plane flow into it, a set of measure zero. Conjecture~\ref{conj:main} below says this is what always
+happens.
 \end{example}
 
 \section{One unknown}\label{sec:one}
 
-For $n=1$ and $F=p$ a polynomial of degree $N\ge1$, the flow is $\dot z=-\overline{p'(z)}\,p(z)$ and
+For $n=1$ and $F=p$ a polynomial of degree $N\ge1$, the network is $\dot z=-\overline{p'(z)}\,p(z)$ and
 \[
 \frac{d}{dt}p(z(t))=-|p'(z)|^2p(z),\qquad p(z(t))=p(z_0)e^{-S(t)},\quad S(t)=\int_0^t|p'|^2 .
 \]
-So $\arg p$ is constant along trajectories; they are those of the continuous Newton flow, reparametrised
-\cite{stw}.
+So $\arg p$ stays constant along each trajectory; the trajectories are those of the continuous Newton
+method, run at a different speed \cite{stw}.
 
 \begin{proposition}\label{prop:one}
-Let $c_1,\dots,c_m$ be the critical points of $p$ with $p(c_j)\ne0$. The starts that do not converge to a
-root form the set $\bigcup_j\{z_0:p(z_0)\in p(c_j)[1,\infty)\}$, a finite union of real-analytic arcs.
+Let $c_1,\dots,c_m$ be the critical points of $p$ (zeros of $p'$) with $p(c_j)\ne0$. The starts that do not
+converge to a root are exactly those with $p(z_0)\in p(c_j)[1,\infty)$ for some $j$, a finite union of smooth
+curves.
 \end{proposition}
 \begin{proof}
-If $z(t)\to c_j$, then $S(t)\to S_\infty<\infty$ and $p(c_j)=p(z_0)e^{-S_\infty}$. Conversely such $z_0$ lie on
-preimages of rays under $p$.
+If $z(t)\to c_j$, then $S(t)\to S_\infty<\infty$ and $p(c_j)=p(z_0)e^{-S_\infty}$. Conversely such $z_0$ lie on the
+preimages of half-lines under $p$.
 \end{proof}
-A proper holomorphic $F:\C\to\C$ is a polynomial, so Conjecture~\ref{conj:main} holds for $n=1$.
+A holomorphic $F:\C\to\C$ that grows at infinity is a polynomial, so Conjecture~\ref{conj:main} holds for $n=1$.
 
 \section{The Vieta network}\label{sec:vieta}
 
 Let $p(x)=a_N\prod(x-r_i)$ and $c_k=(-1)^ka_{N-k}/a_N$. The \emph{Vieta network} is \eqref{eq:flow} with
-$F=e=(e_1,\dots,e_N)$, the elementary symmetric polynomials, so $f(z)=0$ exactly when $z_1,\dots,z_N$ are the
-roots of $p$ in some order. It finds all roots at once.
+$F=e=(e_1,\dots,e_N)$, the elementary symmetric polynomials ($e_1=\sum z_i$, $e_2=\sum_{i<j}z_iz_j$, \dots), so
+$f(z)=0$ exactly when $z_1,\dots,z_N$ are the roots of $p$ in some order. Each neuron converges to one root,
+and the network finds all roots at once.
 
 \begin{proposition}\label{prop:vieta-basic}
 \begin{enumerate}
-\item $\det J=\pm\prod_{i<j}(z_i-z_j)$, so ghosts lie on the diagonals $\{z_i=z_j\}$; each diagonal is
-invariant under the flow.
-\item $e$ is proper and has finite fibres, so Theorem~\ref{thm:conv} and Proposition~\ref{prop:stable} apply.
+\item $\det J=\pm\prod_{i<j}(z_i-z_j)$, so the spurious equilibria are points where two or more neurons are
+equal. If two neurons start equal, they stay equal.
+\item $e$ grows at infinity, and only finitely many points share each value, so Theorem~\ref{thm:conv} and
+Proposition~\ref{prop:stable} apply.
 \item Where $J$ is invertible, $(J^{-1}f)_i=p(z_i)/(a_N\prod_{j\ne i}(z_i-z_j))$, the Weierstrass correction.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-Up to the unitary sign map $\operatorname{diag}((-1)^k)$, column $i$ of $J$ is the coefficient vector of
-$-\prod_{j\ne i}(x-z_j)=-\ell_i(x)\prod_{j\ne i}(z_i-z_j)$, with $\ell_i$ the Lagrange basis polynomials, whose
-coefficient matrix is $V^{-1}$ ($V$ Vandermonde). Hence $\det J=\pm(\det V)^{-1}(\det V)^2$. Invariance: the
-flow commutes with permutations, and a transposition fixing $z$ fixes $\dot z$. Properness: Cauchy's root
-bound. For 3, $Jw=f$ reads $-\sum_iw_i\prod_{j\ne i}(x-z_j)=\prod_j(x-z_j)-p(x)/a_N$; evaluate at $x=z_i$.
+Up to the signs $\operatorname{diag}((-1)^k)$, column $i$ of $J$ is the coefficient vector of
+$-\prod_{j\ne i}(x-z_j)=-\ell_i(x)\prod_{j\ne i}(z_i-z_j)$, where $\ell_i$ are the Lagrange basis polynomials, whose
+coefficient matrix is $V^{-1}$ ($V$ the Vandermonde matrix). Hence $\det J=\pm(\det V)^{-1}(\det V)^2$. Equal
+neurons stay equal because the network treats all neurons the same way: swapping two equal neurons
+changes neither $z$ nor $\dot z$. Growth: Cauchy's bound on the roots. For part 3, $Jw=f$ reads
+$-\sum_iw_i\prod_{j\ne i}(x-z_j)=\prod_j(x-z_j)-p(x)/a_N$; evaluate at $x=z_i$.
 \end{proof}
 
-\paragraph{Cluster coordinates.} At a ghost $z^*$, group equal entries into clusters with values
-$u_1,\dots,u_K$ and multiplicities $m_a$, and write the neurons of cluster $a$ as $u_a+v_{a,i}$ with
-$\sum_iv_{a,i}=0$. Then $\prod_j(x-z_j)=\prod_aQ_a(x)$ with $Q_a=\sum_k(-1)^ke_k(v_a)(x-u_a)^{m_a-k}$. The map
-from the coefficients of the monic factors $Q_a$ to $\C^N$ is a local diffeomorphism at $z^*$: its Jacobian
-determinant is $\prod_{a<b}\operatorname{Res}(Q_a,Q_b)=\prod_{a<b}(u_a-u_b)^{m_am_b}\ne0$. Let $\beta^{(a)}_k$ be
-the derivative of $\E_c$ along the coefficient of $(x-u_a)^{m_a-k}$ in $Q_a$, so that $\E_c$ changes to first
-order by $\Re(\overline{\beta}\,\delta q)$. At a ghost $\beta^{(a)}_1=0$, and some $\beta^{(a)}_k$ with $k\ge2$
-is nonzero (otherwise the local diffeomorphism would force $f=0$).
+\paragraph{Groups of equal neurons.} At a spurious equilibrium $z^*$, collect equal neurons into groups,
+with common values $u_1,\dots,u_K$ and sizes $m_a$. Near $z^*$, write the neurons of group $a$ as
+$u_a+v_{a,i}$ with $\sum_iv_{a,i}=0$, so that $u_a$ is the group's average and $v_a$ describes how the group spreads
+out. Then $\prod_j(x-z_j)=\prod_aQ_a(x)$ with $Q_a=\sum_k(-1)^ke_k(v_a)(x-u_a)^{m_a-k}$. The coefficients of the
+factors $Q_a$ are good local coordinates near $z^*$: the Jacobian of the change of coordinates is
+$\prod_{a<b}(u_a-u_b)^{m_am_b}\ne0$. Let $\beta^{(a)}_k$ be the derivative of $\E_c$ with respect to the coefficient of
+$(x-u_a)^{m_a-k}$ in $Q_a$, so that $\E_c$ changes to first order by $\Re(\overline{\beta}\,\delta q)$. At a spurious
+equilibrium $\beta^{(a)}_1=0$, and some $\beta^{(a)}_k$ with $k\ge2$ is nonzero (otherwise $f$ would be $0$).
+We call the directions that move the $u_a$ (and the single neurons) the \emph{diagonal directions}, and
+the directions $v_a$ that spread a group apart the \emph{splitting directions}.
 
-\begin{theorem}[Hessians of Vieta ghosts]\label{thm:vieta-hess}
-At a ghost, the Hessian is block diagonal between the stratum directions (moving the $u_a$ and the
-simple neurons) and the in-cluster directions. On the in-cluster directions of cluster $a$ it is the
-real quadratic form of $\Re(\overline{\beta^{(a)}_2}e_2(v_a))$, with eigenvalues $\pm|\beta^{(a)}_2|$, each
-$m_a-1$ times. In particular:
+\begin{theorem}[Hessians at spurious equilibria of the Vieta network]\label{thm:vieta-hess}
+At a spurious equilibrium, the Hessian has no cross terms between the diagonal directions and the
+splitting directions. On the splitting directions of group $a$ it is the real quadratic form
+$\Re(\overline{\beta^{(a)}_2}e_2(v_a))$, with eigenvalues $+|\beta^{(a)}_2|$ and $-|\beta^{(a)}_2|$, each $m_a-1$ times. In
+particular:
 \begin{enumerate}
-\item if some $\beta^{(a)}_2\ne0$, the ghost is a strict saddle with at least $m_a-1$ negative eigenvalues;
-\item a ghost whose only coincidence is one pair is always a strict saddle, with eigenvalues $\pm|\gamma|$ on
-the plane $(v,-v,0,\dots)$, $\gamma=f^Hb$, $b_k=-(-1)^k[x^{N-k}]\prod_{j\ge3}(x-z^*_j)$.
+\item if some $\beta^{(a)}_2\ne0$, the equilibrium is a strict saddle with at least $m_a-1$ negative eigenvalues;
+\item if exactly two neurons are equal and all others are distinct, the equilibrium is always a strict
+saddle, with eigenvalues $\pm|\gamma|$ in the directions $(v,-v,0,\dots)$, where $\gamma=f^Hb$ and
+$b_k=-(-1)^k[x^{N-k}]\prod_{j\ge3}(x-z^*_j)$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Block diagonality: $\E_c$ is invariant under permutations within a cluster, which fix $z^*$; the stratum
-directions are fixed by them and the in-cluster directions carry nontrivial representations, so
-Schur's lemma excludes cross terms. Along in-cluster directions $Q_a$ changes by $e_2(v_a)(x-u_a)^{m_a-2}$
-plus cubic terms, and $e_2(v)=-\tfrac12\sum v_i^2$ on $\{\sum v_i=0\}$ is a nondegenerate complex quadratic
-form; the real part of $\bar\omega$ times such a form has eigenvalues $\pm|\omega|$. For a pair, $\beta_2$ is
-the only $k\ge2$ coefficient, so it is nonzero. This is Theorem~\ref{thm:hess} with $\rho=\sum_a(m_a-1)$
-when all $\beta^{(a)}_2\ne0$.
+No cross terms: $\E_c$ does not change when equal neurons are swapped. These swaps leave the diagonal
+directions unchanged and act nontrivially on the splitting directions, so by Schur's lemma the Hessian
+has no terms mixing the two. Along splitting directions, $Q_a$ changes by $e_2(v_a)(x-u_a)^{m_a-2}$ plus
+cubic terms, and $e_2(v)=-\tfrac12\sum v_i^2$ on $\{\sum v_i=0\}$ is a nondegenerate complex quadratic form; the
+real part of $\bar\omega$ times such a form has eigenvalues $\pm|\omega|$. For a pair, $\beta_2$ is the only
+coefficient with $k\ge2$, so it is nonzero. This is Theorem~\ref{thm:hess} with $\rho=\sum_a(m_a-1)$ when all
+$\beta^{(a)}_2\ne0$.
 \end{proof}
 
-\begin{theorem}[Degenerate ghosts are non-generic]\label{thm:vieta-generic}
-Ghosts with $\beta^{(a)}_2=0$ for every cluster of size $\ge2$ exist, but the set of $c$ for which $\E_c$
-has one has measure zero. Equivalently, $e$ is tame. Hence, for almost every polynomial $p$, the Vieta
-network reaches the roots from almost every start.
+\begin{theorem}[Flat spurious equilibria are exceptional]\label{thm:vieta-generic}
+Spurious equilibria with $\beta^{(a)}_2=0$ for every group of size $\ge2$ (so that the Hessian is flat in all
+splitting directions) exist, but the set of $c$ for which $\E_c$ has one has measure zero. Equivalently,
+$e$ satisfies Condition~(D). Hence, for almost every polynomial $p$, the Vieta network finds the roots
+from almost every start.
 \end{theorem}
 \begin{proof}
-Fix a pattern with $K$ distinct values and $s\ge1$ clusters of size $\ge2$; write $L=\prod_a(x-u_a)$ and
-$Q=\prod_a(x-u_a)^{m_a-1}$. Up to the sign map, the columns of $J$ span $V=Q\cdot\mathcal P_{K-1}$ (as
-$-QL/(x-u_a)$, $a=1,\dots,K$), and $\partial/\partial q^{(a)}_2$ is $d_a=QL/(x-u_a)^2$. The $d_a$ are independent
-modulo $V$: elements of $V$ vanish to order $\ge m_a-1$ at $u_a$, $d_b$ ($b\ne a$) to order $\ge m_a$, and $d_a$ to
-order exactly $m_a-2$. So degenerate ghosts with this pattern are exactly $c=e(z^*(u))-f$ with $u\in\C^K$
-and $f\perp V+\operatorname{span}\{d_a\}$, a family of complex dimension $K+(N-K-s)=N-s\le N-1$; its image has
-measure zero. In the language of Section~\ref{sec:generic}: $\ker J$ is the in-cluster space, $T[v,w]=0$ for
-$v,w$ in different clusters and is a multiple of $d_a$ within cluster $a$, so $\delta=r-s$ on a stratum of
-dimension $N-r$, and $N-r\le N-1-\delta$. For the explicit construction, choose $z^*=(u,u,u,z_4,\dots)$ and
-$f$ in the orthogonal complement above; then $c=e(z^*)-f$.
+Fix a pattern with $K$ distinct values and $s\ge1$ groups of size $\ge2$; write $L=\prod_a(x-u_a)$ and
+$Q=\prod_a(x-u_a)^{m_a-1}$. Up to signs, the columns of $J$ span $V=Q\cdot\mathcal P_{K-1}$ (as $-QL/(x-u_a)$,
+$a=1,\dots,K$), and $\partial/\partial q^{(a)}_2$ is $d_a=QL/(x-u_a)^2$. The $d_a$ are linearly independent modulo
+$V$: elements of $V$ vanish to order $\ge m_a-1$ at $u_a$, $d_b$ ($b\ne a$) to order $\ge m_a$, and $d_a$ to order
+exactly $m_a-2$. So the flat spurious equilibria with this pattern are exactly $c=e(z^*(u))-f$ with
+$u\in\C^K$ and $f\perp V+\operatorname{span}\{d_a\}$, a family of complex dimension $K+(N-K-s)=N-s\le N-1$, whose
+image has measure zero. In the language of Section~\ref{sec:generic}: $\ker J$ is spanned by the splitting
+directions, $T[v,w]=0$ for $v,w$ in different groups and is a multiple of $d_a$ within group $a$, so
+$\delta=r-s$ on a set of dimension $N-r$, and $N-r\le N-1-\delta$. For an explicit example, choose
+$z^*=(u,u,u,z_4,\dots)$ and $f$ in the orthogonal complement above, and set $c=e(z^*)-f$.
 \end{proof}
 
-\section{Degenerate ghosts of odd-sized clusters}\label{sec:odd}
+\section{Flat spurious equilibria with groups of odd size}\label{sec:odd}
 
-\begin{theorem}[Odd-cluster degenerate ghosts attract a null set]\label{thm:odd}
-Let $z^*$ be a Vieta ghost whose coincidences are clusters of odd sizes $m_1,\dots,m_s\ge3$, with
-$\beta^{(a)}_2=0$ and $\beta^{(a)}_3\ne0$ for every cluster, and with a nonsingular Hessian along the
-stratum. Then the set of starts from which the flow converges to $z^*$ has measure zero.
+\begin{theorem}[Odd-size groups attract a set of measure zero]\label{thm:odd}
+Let $z^*$ be a spurious equilibrium of the Vieta network whose equal neurons form groups of odd sizes
+$m_1,\dots,m_s\ge3$, with $\beta^{(a)}_2=0$ and $\beta^{(a)}_3\ne0$ for every group, and with a nonsingular Hessian in
+the diagonal directions. Then the set of starts from which the network converges to $z^*$ has measure zero.
 \end{theorem}
 \begin{proof}
-\emph{Reduction.} The in-cluster Hessian blocks vanish. If the stratum block has a negative eigenvalue
-the ghost is a strict saddle; so assume it is positive definite. The centre subspace is the product of
-the in-cluster spaces $V_a=\{v\in\C^{m_a}:\sum v_i=0\}$, of real dimension $d=2\sum_a(m_a-1)$, and the stratum
-directions are stable.
+\emph{Setting up.} The Hessian is zero in the splitting directions. If it has a negative eigenvalue in
+the diagonal directions, $z^*$ is a strict saddle and we are done; so assume it is positive definite
+there. Then the diagonal directions are attracting, and the behaviour near $z^*$ is decided by the
+splitting directions $V_a=\{v\in\C^{m_a}:\sum v_i=0\}$, of total real dimension $d=2\sum_a(m_a-1)$.
 
-\emph{Centre manifold and fibres.} After a cut-off there is a $C^k$ centre manifold $W^c=\{x=h(v)\}$,
-$h=O(|v|^2)$, carrying a $C^1$ invariant foliation by stable fibres \cite{fenichel,hps}; in fibre coordinates
-the base dynamics is the flow on $W^c$. A trajectory converging to $z^*$ has a base point converging to
-$z^*$, so by Fubini it suffices to show that the set of such base points has measure zero in $W^c$.
+\emph{Reducing to the splitting directions.} By centre manifold theory there is a smooth invariant surface
+$W^c=\{x=h(v)\}$, $h=O(|v|^2)$, parametrised by the splitting directions, and every nearby trajectory follows
+a trajectory on $W^c$ while approaching it along an attracting fibre; the fibres depend smoothly on their
+base point \cite{fenichel,hps}. A trajectory converging to $z^*$ has its base point converging to $z^*$, so by
+Fubini it is enough to show that these base points form a set of measure zero in $W^c$.
 
-\emph{Flow on $W^c$.} Writing $\E_c=H(y)$ in factor coordinates $y$ and using $y-y^*=O(|v|^2)$ on $W^c$,
+\emph{The network on $W^c$.} Writing $\E_c$ in the factor coordinates and using that these differ from
+their values at $z^*$ by $O(|v|^2)$ on $W^c$,
 \[
-\dot v=-\nabla F(v)+O(|v|^3),\qquad F(v)=\sum_a\Re\big(\overline{\beta^{(a)}_3}\,e_3(v_a)\big).
+\dot v=-\nabla G(v)+O(|v|^3),\qquad G(v)=\sum_a\Re\big(\overline{\beta^{(a)}_3}\,e_3(v_a)\big).
 \]
+So near $z^*$ the energy looks like the cubic $G$, and the question is which directions on the unit sphere
+$S\subset\prod V_a$ lead into $z^*$.
 
-\emph{The cubic on the sphere $S\subset\prod V_a$.} (i) No critical point of $F|_S$ has $F=0$: at a critical
-point $\nabla F=\lambda\theta$ and Euler's identity gives $3F=\lambda$, so $F=0$ forces $\nabla F(\theta)=0$. On
-$V_a$, $\partial e_3/\partial v_i=e_2(v)+v_i^2$, so the projected gradient vanishes only if all $v_i^2$ are
-equal, $v_i=\pm\alpha$; with $\sum v_i=0$ and $m_a$ odd, $\alpha=0$. (ii) At a critical point with $F>0$, the great
-circle $e^{i\varphi}\theta$ gives $F=F(\theta)\cos3\varphi$, so the spherical Hessian has an eigenvalue
-$\le-9F(\theta)<0$. (iii) $F|_S$ has finitely many critical values.
+\emph{The cubic on the sphere.} (i) No critical point of $G$ on $S$ has $G=0$: at a critical point
+$\nabla G=\lambda\theta$, and since $G$ is cubic, $3G=\lambda$, so $G=0$ would force $\nabla G(\theta)=0$. On $V_a$,
+$\partial e_3/\partial v_i=e_2(v)+v_i^2$, so the gradient (projected onto $V_a$) vanishes only if all $v_i^2$ are
+equal, i.e.\ $v_i=\pm\alpha$; with $\sum v_i=0$ and $m_a$ odd, this forces $\alpha=0$. (ii) At a critical point with
+$G>0$, the circle $e^{i\varphi}\theta$ gives $G=G(\theta)\cos3\varphi$, so moving along it decreases $G$: the Hessian of
+$G$ on $S$ has an eigenvalue $\le-9G(\theta)<0$. (iii) $G$ takes only finitely many critical values on $S$.
 
-\emph{Blow-up} \cite{ahw}. With $v=r\theta$ and $d\tau=r\,dt$:
-$r'=-3rF(\theta)+O(r^2)$, $\theta'=-\nabla_SF(\theta)+O(r)$. A base orbit with $v\to0$ has $\tau\to\infty$; its
-$\omega$-limit set is internally chain transitive \cite{conley}, lies in $\{r=0\}$, consists of critical points
-of $F|_S$ and lies in one critical level. That level is not $0$ by (i) and not negative (else $r$ would
-grow), so it is positive; then $r=O(e^{-c\tau})$, and the $\theta$-equation is an exponentially perturbed
-analytic gradient flow, so $\theta$ converges \cite{chill}. The limit $(0,\theta^*)$ has an unstable direction by
-(ii). By the centre-stable manifold theorem and a finite cover of the compact set of such points, the
-orbit eventually lies in one of finitely many $C^1$ submanifolds of positive codimension; pulling back
-by the flow gives a null set in $W^c$.
+\emph{Polar coordinates} \cite{ahw}. Write $v=r\theta$ with $r=|v|$ and $\theta\in S$, and slow down time near
+$z^*$ by $d\tau=r\,dt$:
+$r'=-3rG(\theta)+O(r^2)$, $\theta'=-\nabla_SG(\theta)+O(r)$. A trajectory with $v\to0$ has $\tau\to\infty$. Its limit
+points lie on $\{r=0\}$, consist of critical points of $G$ on $S$ and share one critical value of $G$
+\cite{conley}. That value is not $0$ by (i), and not negative (otherwise $r$ would grow), so it is positive.
+Then $r$ decays exponentially in $\tau$, the $\theta$-equation is gradient descent on $G$ plus an exponentially
+small term, and $\theta$ converges \cite{chill}. By (ii) the limit direction has a direction of descent, so it
+is a saddle of the reduced system. By the stable manifold theorem, applied at finitely many such limit
+points, the trajectory eventually lies on one of finitely many smooth surfaces of lower dimension;
+following the flow backwards gives a set of measure zero in $W^c$.
 \end{proof}
 
 \begin{remark}
-For a single triple cluster, $F|_S$ has exactly $30$ critical points ($15$ with $F>0$), explicitly
-computable in the coordinates $v_j=(w\omega^j+w'\omega^{-j})/\sqrt3$, where $e_3=(w^3+w'^3)/(3\sqrt3)$. For even
-$m\ge4$, (i) fails on $v=\alpha(1,\dots,1,-1,\dots,-1)$, the directions in which the cluster splits into two
-coincident halves; this is the open case.
+For a single group of three equal neurons, $G$ has exactly $30$ critical points on $S$ ($15$ with $G>0$),
+which can be computed explicitly in the coordinates $v_j=(w\omega^j+w'\omega^{-j})/\sqrt3$, where
+$e_3=(w^3+w'^3)/(3\sqrt3)$. For groups of even size $m\ge4$, step (i) fails on $v=\alpha(1,\dots,1,-1,\dots,-1)$,
+the directions in which the group splits into two equal halves; this case is open.
 \end{remark}
 
 \begin{conjecture}\label{conj:main}
-Let $F:\C^n\to\C^n$ be holomorphic and proper with $\det J\not\equiv0$. For every $c$, the set of starts from
-which \eqref{eq:flow} converges to a ghost has Lebesgue measure zero.
+Let $F:\C^n\to\C^n$ be holomorphic, with $\lVert F(z)\rVert\to\infty$ as $\lVert z\rVert\to\infty$ and $\det J$ not
+identically zero. For every $c$, the set of starts from which \eqref{eq:flow} converges to a spurious
+equilibrium has measure zero.
 \end{conjecture}
-Proved: for $n=1$ (Section~\ref{sec:one}); for tame $F$ and almost every $c$ (Theorem~\ref{thm:ae}); for the
-Vieta map at strict-saddle ghosts and at odd-cluster degenerate ghosts with nonsingular stratum Hessian
-(Theorems~\ref{thm:vieta-hess} and~\ref{thm:odd}).
+Proved: for $n=1$ (Section~\ref{sec:one}); under Condition~(D) for almost every $c$ (Theorem~\ref{thm:ae});
+for the Vieta network at spurious equilibria that are strict saddles, and at flat ones made of odd-size
+groups with a nonsingular Hessian in the diagonal directions (Theorems~\ref{thm:vieta-hess}
+and~\ref{thm:odd}).
 
 \section{Numerical experiments}\label{sec:num}
 
 All code and data are public \cite{repo}. Trajectories are integrated with LSODA (relative tolerance
 $10^{-8}$ to $10^{-10}$).
 
-\paragraph{Ghosts of random systems.} For 30 random square polynomial systems with complex coefficients
-($n=2,3,4$; degree 2 and 3), Newton's method on $\nabla\E_c=0$ from 300 starts each found 670 ghosts. All
-have corank 1 and $Q_f\ne0$ on $\ker J$, and all are strict saddles, with
-$-\lambda_{\min}\ge|Q_f(v)|$ as Theorem~\ref{thm:hess} predicts (Figure~\ref{fig:hess}).
+\paragraph{Spurious equilibria of random systems.} For 30 random square polynomial systems with complex
+coefficients ($n=2,3,4$; degree 2 and 3), Newton's method on $\nabla\E_c=0$ from 300 starts each found 670
+spurious equilibria. At all of them $J$ loses rank by exactly one and $Q_f\ne0$ on $\ker J$, and all are strict
+saddles, with $-\lambda_{\min}\ge|Q_f(v)|$ as Theorem~\ref{thm:hess} predicts (Figure~\ref{fig:hess}).
 
-\paragraph{Complex against real variables.} For 16 systems we ran the flow from 40 random starts, and ran
-the same systems with real coefficients in real variables, with a right-hand side $c=F(x_{\rm true})$ for a
+\paragraph{Complex against real variables.} For 16 systems we ran the network from 40 random starts, and ran
+the same systems with real coefficients in real variables, with right-hand side $c=F(x_{\rm true})$ for a
 random real $x_{\rm true}$, so that a real solution exists. All 640 complex runs reached a solution. Of the
-640 real runs, 414 reached a solution and 154 stopped at a spurious local minimum; the rest had not
-converged by $t=200$ (Figure~\ref{fig:cr}).
+640 real runs, 414 reached a solution and 154 stopped at a local minimum that is not a solution; the rest
+had not converged by $t=200$ (Figure~\ref{fig:cr}).
 
 \begin{figure}[t]\centering
 \includegraphics[width=\textwidth]{fig_complex_vs_real.pdf}
-\caption{Gradient flow of $\tfrac12\lVert F-c\rVert^2$ from 40 random starts on 16 random polynomial systems,
+\caption{Gradient descent on $\tfrac12\lVert F-c\rVert^2$ from 40 random starts on 16 random polynomial systems,
 in complex variables and, for the same systems with real coefficients, in real variables.}\label{fig:cr}
 \end{figure}
 
 \begin{figure}[t]\centering
 \includegraphics[width=0.55\textwidth]{fig_ghost_hessian.pdf}
-\caption{At each of 670 ghosts of random systems, the most negative Hessian eigenvalue against the bound
-$|Q_f(v)|$ of Theorem~\ref{thm:hess}. All points lie on or above the diagonal.}\label{fig:hess}
+\caption{At each of 670 spurious equilibria of random systems, the most negative Hessian eigenvalue
+against the bound $|Q_f(v)|$ of Theorem~\ref{thm:hess}. All points lie on or above the diagonal.}\label{fig:hess}
 \end{figure}
 
-\paragraph{Vieta ghosts.} Integrating the flow \emph{inside} coincidence strata (in full coordinates the
-ghosts cannot be held: rounding breaks the symmetry and the neurons separate) gave 324 ghosts for
-$N=3,\dots,12$ and eight coincidence patterns. All are strict saddles with exactly $\sum_a(m_a-1)$ negative
-eigenvalues; for the 84 single-pair ghosts the eigenvalues equal $\pm|\gamma|$ to relative accuracy
-$2\times10^{-10}$.
+\paragraph{Spurious equilibria of the Vieta network.} In ordinary runs the network never stays at a point
+with equal neurons: rounding errors separate them. To find these equilibria we therefore ran the network
+with the equal neurons tied together. This gave 324 spurious equilibria for $N=3,\dots,12$ and eight
+patterns of equal neurons. All are strict saddles with exactly $\sum_a(m_a-1)$ negative eigenvalues; for the 84
+with a single equal pair, the eigenvalues equal $\pm|\gamma|$ to relative accuracy $2\times10^{-10}$.
 
-\paragraph{Degenerate Vieta ghosts.} Using the construction of Theorem~\ref{thm:vieta-generic} we built
-degenerate ghosts with one triple cluster ($N=5,6,8$), two triple clusters ($N=7,8$), a 5-cluster
-($N=7$) and a 4-cluster ($N=6,8$). In each case $\lVert J^Hf\rVert\le10^{-13}$, $|\beta_2|\le10^{-16}$, the Hessian
-has exactly $2\sum(m_a-1)$ zero eigenvalues and no negative one, and the stratum Hessian is positive
-definite. From 150 starts at each of several distances between $10^{-3}$ and $1$ (4,350 runs), and 200
-further starts placed on the flat directions $v=r\alpha(1,1,-1,-1)$ of the 4-cluster with perturbations of
-size $10^{-8}$ and $10^{-5}$, every run reached the roots; none converged to a ghost.
+\paragraph{Flat spurious equilibria of the Vieta network.} Using the construction in
+Theorem~\ref{thm:vieta-generic} we built flat spurious equilibria with one group of three ($N=5,6,8$), two
+groups of three ($N=7,8$), a group of five ($N=7$) and a group of four ($N=6,8$). In each case
+$\lVert J^Hf\rVert\le10^{-13}$, $|\beta_2|\le10^{-16}$, the Hessian has exactly $2\sum(m_a-1)$ zero eigenvalues and no
+negative one, and the Hessian in the diagonal directions is positive definite. From 150 starts at each of
+several distances between $10^{-3}$ and $1$ (4,350 runs), and 200 further starts placed on the directions
+$v=r\alpha(1,1,-1,-1)$ where the group of four splits into two pairs, with perturbations of size $10^{-8}$ and
+$10^{-5}$, every run reached the roots; none converged to the spurious equilibrium.
 
-\paragraph{The Vieta network in practice.} On 138 test polynomials of degree 5 to 100 the Vieta flow
-converges in network time $t\approx30/\sigma_{\min}(J)^2$ at the roots, so it is limited by the conditioning of
-the root configuration, not by ghosts: it fails within the time budget on Wilkinson polynomials from
-degree 10 and on clustered roots. Preconditioning by $J^{-1}$ gives the continuous Weierstrass flow, with
-$f(t)=f_0e^{-t}$ for every polynomial \cite{kerner,mpt}; in our tests it solved every random polynomial
-up to degree 100.
+\paragraph{The Vieta network in practice.} On 138 test polynomials of degree 5 to 100 the network converges
+in time $t\approx30/\sigma_{\min}(J)^2$, where $\sigma_{\min}(J)$ is the smallest singular value of $J$ at the roots.
+So its speed is limited by how close the roots are to each other, not by spurious equilibria: within the
+time budget it fails on Wilkinson polynomials from degree 10 and on polynomials with closely spaced roots.
+Multiplying the right-hand side by $J^{-1}$ gives the continuous Weierstrass method, with $f(t)=f_0e^{-t}$ for
+every polynomial \cite{kerner,mpt}; in our tests it solved every random polynomial up to degree 100.
 
-\section{Sensitivity to initial conditions}\label{sec:sens}
+\section{Sensitivity to the starting point}\label{sec:sens}
 
-A root finder should not only converge; the root it returns should depend on the start in a tame way.
-Gradient flows have no chaos (every trajectory converges), but basin boundaries can still be complicated.
-We measure this with the \emph{uncertainty exponent} \cite{grebogi}: draw a random start $x$ and a random
-unit vector $u$, and call $x$ $\varepsilon$-uncertain if $x$ and $x+\varepsilon u$ end at different outcomes.
-If the uncertain fraction scales as $f(\varepsilon)\sim\varepsilon^\alpha$, then $\alpha=1$ for smooth basin
-boundaries and $\alpha<1$ for fractal ones (the box dimension of the boundary is $2n-\alpha$).
+A root finder should not only converge; the root it returns should not jump around when the start
+changes slightly. Gradient descent cannot be chaotic (every trajectory converges), but the boundaries
+between the regions leading to different roots can still be complicated. We measure this with the
+\emph{uncertainty exponent} \cite{grebogi}: pick a random start $x$ and a random unit vector $u$, and call $x$
+$\varepsilon$-uncertain if $x$ and $x+\varepsilon u$ lead to different results. If the fraction of uncertain starts
+behaves like $f(\varepsilon)\sim\varepsilon^\alpha$, then $\alpha=1$ when the boundaries are smooth and $\alpha<1$ when they
+are fractal (the boundary then has dimension $2n-\alpha$).
 
 \begin{proposition}\label{prop:sens}
 \begin{enumerate}
-\item Near a simple solution the flow contracts: two starts in its basin satisfy
-$\lVert z_1(t)-z_2(t)\rVert=O(e^{-\sigma_{\min}(J)^2t})$, so small perturbations of a start do not change the
-answer and are forgotten exponentially fast.
-\item For one unknown, the set of starts at which the returned root changes is contained in the finite
-union of analytic arcs of Proposition~\ref{prop:one}. Hence, for starts drawn from any density that is
-bounded on compact sets, $f(\varepsilon)=O(\varepsilon)$: the uncertainty exponent is $1$.
-\item For tame proper $F$ and almost every $c$, the starts at which the returned solution changes lie in
-the union of the stable sets of the ghosts, which has measure zero (Theorem~\ref{thm:ae}).
+\item Near a simple solution the network pulls trajectories together: two starts in its region of
+attraction satisfy $\lVert z_1(t)-z_2(t)\rVert=O(e^{-\sigma_{\min}(J)^2t})$, so a small change of the start does not
+change the answer and is forgotten exponentially fast.
+\item For one unknown, the starts at which the returned root changes lie on the finitely many smooth
+curves of Proposition~\ref{prop:one}. Hence, for starts drawn from any density that is bounded on bounded
+sets, $f(\varepsilon)=O(\varepsilon)$: the uncertainty exponent is $1$.
+\item If $F$ satisfies Condition~(D) and grows at infinity, then for almost every $c$ the starts at which the
+returned solution changes lie in the set of starts that converge to spurious equilibria, which has
+measure zero (Theorem~\ref{thm:ae}).
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-1. At a simple solution the linearisation is $-J^HJ$, negative definite. 2. If $z_0\notin B$ the trajectory
-enters any small neighbourhood of its root $r$ and stays there ($r$ is a strict local minimum, hence
-Lyapunov stable); by continuous dependence so does every nearby trajectory, so the returned root is locally
-constant off $B$. If $x$ is $\varepsilon$-uncertain, the segment $[x,x+\varepsilon u]$ meets $B$, so $x$ lies in the
-$\varepsilon$-neighbourhood of $B$. In a disc, $B$ has finite length $\ell$, and its $\varepsilon$-neighbourhood has area
-at most $2\varepsilon\ell+O(\varepsilon^2)$. 3. The same argument, with the basin of each hyperbolic sink open.
+1. At a simple solution the linearised network is $\dot w=-J^HJw$, and $J^HJ$ is positive definite. 2. Call
+the set of curves $B$. If $z_0\notin B$, the trajectory enters any small neighbourhood of its root $r$ and stays
+there ($r$ is a strict local minimum, hence stable); by continuous dependence on the start, so does every
+nearby trajectory, so the returned root does not change near $z_0$. If $x$ is $\varepsilon$-uncertain, the segment
+$[x,x+\varepsilon u]$ meets $B$, so $x$ lies within $\varepsilon$ of $B$. In a disc, $B$ has finite length $\ell$, and the
+points within $\varepsilon$ of it have area at most $2\varepsilon\ell+O(\varepsilon^2)$. 3. The same argument, using that the
+region of attraction of each solution is open.
 \end{proof}
 
-Part 3 does not give $\alpha=1$ in general: that would need the stable sets of the ghosts to have finite
-$(2n-1)$-dimensional volume on compact sets, which we have not proved. Discrete root finders are different:
-the basins of Newton's method for polynomials are bounded by Julia sets, which are fractal
-\cite{hss}.
+Part 3 does not give $\alpha=1$ in general: that would need the set of starts converging to spurious
+equilibria to have finite $(2n-1)$-dimensional area on bounded sets, which we have not proved. Discrete root
+finders behave differently: the regions of attraction of Newton's method for polynomials are bounded by
+Julia sets, which are fractal \cite{hss}.
 
-\paragraph{Numerics.} We measured $f(\varepsilon)$ for $\varepsilon=10^{-1},\dots,10^{-3}$ on three systems: one
-unknown (a random polynomial of degree 6, 8000 starts), the Vieta network ($N=4$, outcome = assignment of
-neurons to roots, 2000 starts) and a random $2\times2$ system of degree 3 (3000 starts). In each case we compare
-the continuous flow with the corresponding discrete method (Newton, or Durand--Kerner for the Vieta
-system). The exponent is fitted where at least five starts changed outcome (Figure~\ref{fig:sens}).
+\paragraph{Numerics.} We measured $f(\varepsilon)$ for $\varepsilon=10^{-1},\dots,10^{-3}$ on three systems: one unknown
+(a random polynomial of degree 6, 8000 starts), the Vieta network ($N=4$; the result is which neuron goes to
+which root; 2000 starts) and a random $2\times2$ system of degree 3 (3000 starts). In each case we compare the
+network with the corresponding discrete method (Newton, or Durand--Kerner for the Vieta system). The
+exponent is fitted only where at least five starts changed result (Figure~\ref{fig:sens}).
 \begin{center}\small
 \begin{tabular}{lcc}\toprule
-system & continuous flow & discrete method\\\midrule
+system & network (continuous) & discrete method\\\midrule
 one unknown, degree 6 & $\alpha=1.19$ & Newton: $\alpha=0.49$\\
 Vieta network, $N=4$ & $\alpha=1.09$ & Durand--Kerner: $\alpha=0.74$\\
 $2\times2$ system, degree 3 & $\alpha=1.10$ & Newton: $\alpha=0.58$\\\bottomrule
 \end{tabular}
 \end{center}
-The continuous flows are consistent with $\alpha=1$ (smooth boundaries; the small excess comes from the low
+The networks are consistent with $\alpha=1$, that is, smooth boundaries (the small excess comes from the low
 counts at small $\varepsilon$), and at $\varepsilon=10^{-3}$ only about $0.1\%$ of starts change their answer. The
 discrete methods have fractal boundaries: at $\varepsilon=10^{-3}$, $0.5$--$1.6\%$ of starts change their answer,
-5 to 30 times more. No start failed to reach a solution with any method.
+5 to 30 times more. Every start reached a solution with every method.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\textwidth]{fig_sensitivity.png}
-\caption{Fraction of starts whose outcome changes under a perturbation of size $\varepsilon$, for the continuous
-flows (circles) and the discrete methods (squares). Dotted: slope 1.}\label{fig:sens}
+\caption{Fraction of starts whose result changes when the start is moved by $\varepsilon$, for the networks
+(circles) and the discrete methods (squares). Dotted: slope 1.}\label{fig:sens}
 \end{figure}
 
 \section{Conclusion}
 
-For square holomorphic systems, the residual energy has no spurious minima, and its non-solution
-equilibria are strict saddles except on a thin set of degenerate configurations. For generic polynomial
-systems and generic right-hand sides, gradient descent in complex variables reaches a solution from
-almost every start, in sharp contrast with real variables, and the answer depends on the start in a
-tame way: basin boundaries are smooth (uncertainty exponent $1$), unlike the fractal boundaries of the
-discrete Newton and Durand--Kerner iterations. The degenerate cases that remain are
-non-generic but real; we resolved the odd-cluster case of the Vieta network and conjecture the general
-statement. The natural next step is the even-cluster case, where the leading cubic is flat along
-directions in which a cluster splits into two halves, and which will need a weighted blow-up.
+For square systems of complex-differentiable equations, the squared-error energy has no local minima
+other than the solutions, and its other equilibria are saddle points with a direction of descent, except
+in rare special cases. For almost every polynomial system and almost every right-hand side, gradient
+descent in complex variables reaches a solution from almost every start, unlike gradient descent in real
+variables. The answer also depends on the start in a well-behaved way: the boundaries between the regions
+leading to different solutions are smooth (uncertainty exponent $1$), unlike the fractal boundaries of
+Newton's method and the Durand--Kerner iteration. The rare special cases do occur; we settled them for
+the Vieta network when the equal neurons form groups of odd size, and conjecture the general statement.
+The natural next step is groups of even size, where the leading cubic term is flat in the directions in
+which a group splits into two halves; this will need a finer change of coordinates.
 
 \paragraph{Acknowledgements.} [To be completed.] The analysis and code were developed with the
 assistance of an AI system (Claude, Anthropic) and verified numerically by the authors.

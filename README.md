@@ -33,6 +33,9 @@ It reproduces:
    precision; and degenerate "monkey-saddle" ghosts, which exist but only for a measure-zero set of
    polynomials. See [the section in `results.md`](results.md#remaining-analyses-standard-solvers-discrete-time-noise-weight-precision-degenerate-ghosts).
 
+**What is new and what is not:** see [`NOVELTY.md`](NOVELTY.md), a check of each result against the
+literature, with corrections to earlier summaries.
+
 The papers themselves are not included in this repository.
 
 A summary of the numbers is in [`results.md`](results.md), and a full write-up is in

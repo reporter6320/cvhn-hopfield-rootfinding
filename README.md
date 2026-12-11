@@ -121,6 +121,7 @@ cvhn_scaling.py       scaling study, degrees 5 to 100 (imports nothing from the 
 cvhn_precond.py       preconditioned / Weierstrass network and circle starts (uses cvhn_scaling.py)
 cvhn_ghosts.py        ghost equilibria of the Vieta network and their Hessians
 cvhn_extras.py        solver comparison, discrete step size, noise, weight precision, degenerate ghosts
+cvhn_general.py       general square holomorphic systems: ghost Hessians, complex vs real gradient descent
 requirements.txt      numpy, scipy, matplotlib
 results.md            results tables, compared with the values in the papers
 output/               reference run: 8 figures, results.json (seed 2026, full run),

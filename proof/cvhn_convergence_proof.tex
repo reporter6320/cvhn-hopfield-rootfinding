@@ -21,7 +21,7 @@
 
 \title{Convergence of the Complex-Valued Hopfield Root Finder:\\ a Lyapunov Proof in the Complex Domain}
 \author{}
-\date{10 December 2026 (Sections 8--11 and the degenerate-ghost theorems added the same day)}
+\date{10 December 2026; general holomorphic systems (Section 12) added 11 December 2026}
 
 \begin{document}
 \maketitle
@@ -207,7 +207,7 @@ $f$ is not open; the energy can then have a non-root minimum. This is the ``dege
 trap in the new section, which the simulation reproduces ($\E=0.5$).
 \end{remark}
 
-\section{One neuron: an exact solution and convergence from almost every start}
+\section{One neuron: an exact solution and convergence from almost every start}\label{sec:one}
 
 \begin{theorem}[Exact formula]\label{thm:exact}
 Along every solution of $\dot z=-\eta\,\overline{p'(z)}\,p(z)$,
@@ -443,7 +443,9 @@ $F(e^{i\varphi}\theta^*)=F(\theta^*)\cos3\varphi$. So the spherical Hessian has 
 \item $F|_S$ is real-analytic on a compact manifold, so it has finitely many critical values.
 \end{itemize}
 
-\emph{Step 4 (blow-up).} Put $v=r\theta$, $\theta\in S$, and $d\tau=r\,dt$. Then
+\emph{Step 4 (blow-up).} The blow-up is the idea of \cite{ahw}; their theorem needs the leading jet
+of $\E$ itself to show the saddle, which fails here because the Hessian is positive semidefinite, so we
+apply it to the flow on $W^c$. Put $v=r\theta$, $\theta\in S$, and $d\tau=r\,dt$. Then
 \[
 r'=-3rF(\theta)+O(r^2),\qquad\theta'=-\nabla_SF(\theta)+O(r),
 \]
@@ -724,6 +726,129 @@ $|\delta r|\le2^{-b}\sum_k|a_k||r|^k/|p'(r)|=\kappa(r)|r|2^{-b}$ to first order.
 \end{proof}
 Script: \texttt{cvhn\_extras.py step|noise|quant}.
 
+\section{General square holomorphic systems}\label{sec:general}
+Everything above used one structural fact: $f$ is \emph{holomorphic}. This section proves the
+corresponding results for any square system. Let $F:\C^n\to\C^n$ be holomorphic with
+$\det J\not\equiv0$, $c\in\C^n$, $f=F(z)-c$, $\E_c=\tfrac12\lVert f\rVert^2$, and consider the flow
+$\dot z=-J^Hf$. A \emph{ghost} is an equilibrium with $f\ne0$. Ghosts lie on $\Sigma=\{\det J=0\}$,
+and at a ghost $f\in K(z):=(\operatorname{range}J)^\perp$. Write $T=D^2F(z)$ for the symmetric
+second derivative, so $T[v,w]\in\C^n$.
+
+\begin{theorem}[Hessian at a ghost]\label{thm:G1}
+At a ghost $z^*$, with $Q_f(w)=f^HT[w,w]$ (a complex quadratic form in $w$),
+\[
+\E_c(z^*+w)=\E_c(z^*)+\tfrac12\Re Q_f(w)+\tfrac12\lVert Jw\rVert^2+O(\lVert w\rVert^3).
+\]
+Consequently the real Hessian has at least $\rho$ negative eigenvalues, where $\rho$ is the complex
+rank of $Q_f$ restricted to $\ker J$. In particular $z^*$ is a strict saddle unless
+$f^HT[v,w]=0$ for all $v,w\in\ker J$.
+\end{theorem}
+\begin{proof}
+Taylor: $F(z^*+w)-c=f+Jw+\tfrac12T[w,w]+O(\lVert w\rVert^3)$, and $\Re(f^HJw)=\Re((J^Hf)^Hw)=0$.
+On $\ker J$ the Hessian is therefore the real quadratic form $\Re Q_f$. A complex symmetric $r\times r$
+matrix of rank $\rho$ can be written $U^T\mathrm{diag}(s_1,\dots,s_\rho,0,\dots)U$ with $U$ unitary and $s_i>0$
+(Takagi), and $\Re(s\,w^2)$ has eigenvalues $\pm s$; so $\Re Q_f|_{\ker J}$ has exactly $\rho$ negative
+eigenvalues. By Courant--Fischer, the full Hessian has at least as many.
+\end{proof}
+
+Theorem~\ref{thm:strict} is the special case $F=e$: for in-cluster directions, $Q_f$ is the form
+$\overline{\beta^{(a)}_2}e_2(v_a)$ up to a constant, of rank $m_a-1$.
+
+\paragraph{Degenerate ghosts and a tameness condition.} By Theorem~\ref{thm:G1}, a ghost that is not
+a strict saddle has $f\ne0$ in
+\[
+D(z):=K(z)\cap N(z)^\perp,\qquad N(z)=\operatorname{span}\{T[v,w]:v,w\in\ker J(z)\}.
+\]
+Let $\delta(z)=\dim_\C D(z)$; it is $r$ minus the rank of the intrinsic second derivative
+$\ker J\times\ker J\to\operatorname{coker}J$, where $r$ is the corank of $J(z)$.
+
+\begin{definition}
+$F$ is \emph{tame} if for every $j\ge1$ the set $\Sigma_{(j)}=\{z\in\Sigma:\delta(z)=j\}$ has complex
+dimension at most $n-1-j$ (it is constructible for polynomial $F$, analytic-constructible in general).
+\end{definition}
+
+\begin{theorem}[Generic right-hand sides]\label{thm:G2}
+If $F$ is tame, then for almost every $c\in\C^n$ every ghost of $\E_c$ is a strict saddle.
+\end{theorem}
+\begin{proof}
+If $\E_c$ has a ghost that is not a strict saddle at $z\in\Sigma_{(j)}$, then $c=F(z)-f$ with
+$0\ne f\in D(z)$. The pairs $(z,f)$ with $z\in\Sigma_{(j)}$, $f\in D(z)$ form a set of complex dimension at
+most $(n-1-j)+j=n-1$, a countable union of manifolds of real dimension $\le2n-2$; its image under the
+smooth map $(z,f)\mapsto F(z)-f$ has measure zero. Take the union over $j=1,\dots,n$.
+\end{proof}
+
+\begin{theorem}[Almost every start finds a solution]\label{thm:G3}
+If $F$ is tame and proper, then for almost every $c$, the flow $\dot z=-J^H(F(z)-c)$ converges from
+almost every start $z_0$ to a solution of $F(z)=c$.
+\end{theorem}
+\begin{proof}
+Properness makes the sublevel sets of $\E_c$ compact, so trajectories are bounded; $\E_c$ is
+real-analytic, so each trajectory converges to one equilibrium (\L{}ojasiewicz, as in
+Theorem~\ref{thm:conv}). By Theorem~\ref{thm:G2}, for almost every $c$ every ghost is a strict saddle.
+The set of starts converging to the (possibly non-isolated) strict saddles has measure zero by the
+centre-stable manifold theorem and a countable cover \cite{panageas}. All other limits are solutions.
+\end{proof}
+
+\begin{proposition}[Who is tame]\label{prop:G4}
+\begin{enumerate}
+\item The Vieta map $e$ is tame and proper. So Theorem~\ref{thm:generic} is the case $F=e$ of
+Theorem~\ref{thm:G2}.
+\item For polynomial maps of degree $d\ge2$, the maps whose coefficients lie outside a set of measure
+zero are tame and proper. Hence, for almost every square polynomial system $F(z)=0$ of degree $\ge2$
+(the constant term is part of the coefficients), the flow of $\tfrac12\lVert F\rVert^2$ reaches a solution
+from almost every start.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+1. On the stratum with $K$ distinct values and $s$ clusters of size $\ge2$, $r=n-K$. For in-cluster
+$v,w$ in different clusters, $T[v,w]=0$ (each column pair contributes the same polynomial and
+$\sum_iv_i=\sum_jw_j=0$); within cluster $a$, $T[v,w]$ is a multiple of $d_a$. So $N$ projects onto
+$\operatorname{span}\{d_a\}$, which has dimension $s$ modulo $\operatorname{range}J$ (proof of
+Theorem~\ref{thm:generic}); hence $\delta=r-s$, and the stratum has dimension $K=n-r\le n-1-\delta$ because
+$s\ge1$. Properness: the roots are bounded in terms of the coefficients.
+
+2. Adding all polynomials of degree $\le2$ to $F$ moves its 2-jet at any point onto every 2-jet, so
+the map (coefficients, $z$) $\mapsto j^2F(z)$ is a submersion. By the parametric transversality theorem
+(with Sard's theorem, the exceptional coefficients have measure zero), $j^2F$ is transverse to the
+Boardman strata of 2-jets: $\Sigma^r$ (corank $r$) has codimension $r^2$, and in $\Sigma^1$ the non-fold
+points $\Sigma^{1,1}$, where the intrinsic second derivative vanishes, have codimension 2. Corank 1 with
+$\delta=1$ is exactly $\Sigma^{1,1}$, of dimension $n-2$. Corank $r\ge2$ has dimension $n-r^2\le n-1-r\le
+n-1-\delta$. So $F$ is tame. Properness holds when the top-degree parts have no common zero besides
+$0$, which fails only on the zero set of a resultant.
+\end{proof}
+
+\begin{example}[Why tameness is needed, and why it is probably not needed]
+For $F(z_1,z_2)=(z_1,z_2^3)$, $\Sigma=\{z_2=0\}$ and $\delta=1$ on all of $\Sigma$, so $F$ is not tame,
+and for every $c$ with $c_2\ne0$ the point $(c_1,0)$ is a ghost that is not a strict saddle (a
+monkey saddle of $\tfrac12\lvert z_2^3-c_2\rvert^2$). Its basin is still null: in $z_2$ it is the
+one-variable case, where only three rays converge to the ghost. Theorem~\ref{thm:monkey} is the
+same phenomenon in several variables.
+\end{example}
+
+\begin{conjecture}[Holomorphic least squares has no bad basins]\label{conj:general}
+Let $F:\C^n\to\C^n$ be holomorphic and proper with $\det J\not\equiv0$. For every $c$, the set of starts
+from which $\dot z=-J^H(F(z)-c)$ converges to a ghost has measure zero.
+\end{conjecture}
+Proved: for almost every $c$ when $F$ is tame (Theorem~\ref{thm:G3}); for $n=1$ (Section~\ref{sec:one}
+argument: a ghost is a $k$-fold monkey saddle whose basin is a finite union of curves); and for the
+Vieta map at odd-cluster ghosts (Theorem~\ref{thm:monkey}). Conjecture~\ref{conj:ghost} is the case
+$F=e$.
+
+The contrast with real variables is sharp: for real polynomial systems in real variables, the
+gradient flow of $\tfrac12\lVert F\rVert^2$ routinely stops at spurious local minima (numerics below).
+Theorem~\ref{thm:G1} is the reason the complex flow does not: at a complex ghost, the second-order term
+along $\ker J$ is the real part of a holomorphic quadratic, which always takes both signs. A related
+observation for complex quadratic networks is in \cite{liu}.
+
+\paragraph{Numerical check.} Random square polynomial systems with complex coefficients, $n=2,3,4$,
+degree 2 and 3, 30 systems: Newton's method on $\nabla\E_c=0$ from 300 starts each found 670 ghosts.
+All have corank 1, $Q_f\ne0$ on $\ker J$, and at least one negative Hessian eigenvalue, as
+Theorem~\ref{thm:G1} predicts. Gradient flow from 40 random starts on 16 systems: 640 of 640 complex
+runs reached a solution. On the same systems with real coefficients, in real variables, with a
+right-hand side chosen so that a real solution exists, only 414 of 640 runs reached a solution, and
+154 stopped at a spurious local minimum. Script: \texttt{cvhn\_general.py}; data:
+\texttt{output/general.json}.
+
 \section{What is proved, and what is not}
 
 \begin{center}
@@ -738,6 +863,7 @@ Ghosts are strict saddles & yes if $p''(c)\ne0$ (a simple critical point; the ex
 Converges to a root from almost every start & proved, exceptional set = finitely many curves & proved for almost every $p$ (Theorem~\ref{thm:generic}); for the exceptional $p$ the ghost can be a degenerate saddle\\
 Degenerate (monkey-saddle) ghosts & --- & exist (explicit examples); only for a measure-zero set of $p$; odd-size clusters attract a null set (Theorem~\ref{thm:monkey}); even-size clusters open (Conjecture~\ref{conj:ghost}); none of 4550 starts reached one\\
 Discrete Weierstrass from every start & --- & \textbf{false} in general \cite{rss}; locally stable for $0<h<2$\\
+\multicolumn{3}{p{14.6cm}}{\emph{General square holomorphic systems (Section~\ref{sec:general}):} ghosts are strict saddles unless $f^HD^2F[\ker J,\ker J]=0$ (proved); for tame proper $F$ and almost every $c$, almost every start reaches a solution (proved); this covers almost every square polynomial system of degree $\ge2$ and the Vieta map (proved); every $c$, every proper $F$: Conjecture~\ref{conj:general}.}\\
 Largest stable step, noise floor & $2/\max|p'|^2$ & $2/\sigma_{\max}^2$; floor $\propto1/\sigma_{\min}$\\
 Exponential rate near simple roots & $|p'(r)|^2$ & $\sigma_{\min}(J)^2$\\
 Preconditioned network \eqref{eq:lm} & --- & same Lyapunov and convergence results\\
@@ -769,6 +895,10 @@ Seminari di Geometria, Bologna, 1984, 115--117.
 methods for analytic cost functions, \emph{SIAM J.\ Optim.} 16 (2005) 531--547.
 \bibitem{absil-kurdyka} P.-A.~Absil, K.~Kurdyka, On the stable equilibrium points of gradient
 systems, \emph{Systems \& Control Letters} 55 (2006) 573--577.
+\bibitem{liu} X.~Liu, Neural networks with complex-valued weights have no spurious local minima,
+arXiv:2103.07287 (2021).
+\bibitem{ahw} E.~M.~Achour, U.~L.~Hryniewicz, M.~Westdickenberg, Avoidance of non-strict saddle points by
+blow-up, arXiv:2511.23268 (2025).
 \bibitem{rss} B.~Reinke, D.~Schleicher, M.~Stoll, The Weierstrass--Durand--Kerner root finder is not
 generally convergent, \emph{Math.\ Comp.} 92 (2023); arXiv:2004.04777.
 \bibitem{fenichel} N.~Fenichel, Asymptotic stability with rate conditions, \emph{Indiana Univ.\ Math.\ J.}

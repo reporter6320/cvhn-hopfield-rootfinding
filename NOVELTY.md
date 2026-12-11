@@ -20,6 +20,20 @@ before they are submitted anywhere.
 | Corrections to the draft "When can a CVHN get stuck?" | `results.md` | A second false minimum of the Mishra–Kalra cubic at x ≈ 2.5774 (a local minimum of p², since p·p″ > 0 there), and a slowdown estimate ln(4λ/10⁻⁸)/(16λ) that fits all three λ values. |
 | Scaling study of the CVHN root finder, degree 5 to 100, 138 polynomials | `results.md` | An empirical result about these networks; no comparable study was found. |
 
+## New in the general section (Section 12 of the proof note), 11 December 2026
+
+| Result | Where | Notes |
+|---|---|---|
+| For any square holomorphic system F(z) = c, a false equilibrium of ½‖F − c‖² has at least ρ negative Hessian eigenvalues, where ρ is the complex rank of Q_f(w) = fᴴD²F[w, w] on ker J. So it is a strict saddle unless that form vanishes | Theorem 30 | Three-line proof (Taylor, Takagi, Courant–Fischer). Closest prior work: X. Liu, [arXiv:2103.07287](https://arxiv.org/abs/2103.07287), shows that complex weights turn spurious minima into saddles for shallow quadratic networks. We found no general statement. |
+| For "tame" proper F and almost every c, every false equilibrium is a strict saddle, and gradient flow reaches a solution from almost every start | Theorems 32, 33 (Proposition 34) | Tameness is a dimension condition on the singular set; it holds for the Vieta map (so Theorem 17 is a special case) and for almost every polynomial system of degree ≥ 2 (Thom–Boardman transversality). |
+| Conjecture: for every proper holomorphic F and every c, false equilibria attract a null set | Conjecture 36 | Proved for n = 1, for tame F with generic c, and for odd-cluster Vieta ghosts. |
+| Numerical contrast between complex and real variables | `cvhn_general.py` | 640 of 640 complex runs reached a solution; on real versions of the same systems, 414 of 640 did, and 154 stopped at spurious minima. |
+
+The blow-up idea in Theorem 19 was published by Achour, Hryniewicz and Westdickenberg
+([arXiv:2511.23268](https://arxiv.org/abs/2511.23268), 2025) and should be cited. Their theorem does not
+apply directly to our degenerate ghosts, because there the leading jet of the energy is a positive
+semidefinite Hessian; we apply the idea to the flow on the centre manifold instead.
+
 ## Known: the method is standard; applying it to this network may still be worth a remark
 
 | Result | Prior work |

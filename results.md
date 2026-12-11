@@ -436,3 +436,25 @@ Median wall clock in seconds for numpy, Aberth and the W network (ODE simulation
 ![step](output/fig12_step.png)
 ![quant](output/fig13_quant.png)
 ![noise](output/fig14_noise.png)
+
+
+## General square holomorphic systems (11 December 2026)
+
+Script: [`cvhn_general.py`](cvhn_general.py) (about 2 min). Data: `output/general.json`. Proofs: Section 12 of
+[`proof/cvhn_convergence_proof.pdf`](proof/cvhn_convergence_proof.pdf).
+
+The ghost results are not special to the Vieta network. For any square system F(z) = c of holomorphic
+equations, gradient descent on ½‖F − c‖² behaves the same way:
+
+- **Theorem 30.** At a false equilibrium, the Hessian along ker J is the real part of the complex
+  quadratic form fᴴD²F[w, w]. The real part of a nonzero complex quadratic form always takes both signs,
+  so the equilibrium is a strict saddle unless that form vanishes.
+- **Theorems 32 and 33, Proposition 34.** For almost every square polynomial system of degree ≥ 2,
+  every false equilibrium is a strict saddle, and gradient flow reaches a solution from almost every
+  start. The Vieta map is a special case, so Theorem 17 follows.
+- **Conjecture 36.** The same holds for every proper holomorphic system and every right-hand side.
+- **Numerics.** On 30 random complex systems (n = 2 to 4, degree 2 and 3), we found 670 false
+  equilibria, and all of them are strict saddles. From 640 random starts, all 640 complex runs reached a
+  solution. On real versions of the same systems (real variables, with a real solution guaranteed),
+  only 414 of 640 did, and 154 stopped at spurious local minima. Holomorphy is what removes the spurious
+  minima.

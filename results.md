@@ -482,3 +482,11 @@ starts scales like ε^α, then α = 1 means smooth basin boundaries and α < 1 m
 - No start failed to reach a solution with any method.
 
 ![sensitivity](output/fig15_sensitivity.png)
+
+## Matrix inversion from eigenvalues
+
+`matrix_inverse_eig.py`. A is invertible iff no eigenvalue is zero. The eigenvalues give the characteristic
+polynomial through the Vieta map, and Cayley-Hamilton gives A^-1 = -(A^{n-1} + a1 A^{n-2} + ... + a_{n-1} I)/a_n.
+Median residual ||XA - I|| over 10 random complex matrices: n = 10: 2e-12, n = 20: 2e-9, n = 40: 2e-3
+(eigenvector route V Λ^-1 V^-1 and LU stay below 2e-13). Exact on a 3x3 Jordan block, where V Λ^-1 V^-1 has error 0.71.
+Fine for small n; numerically unstable for larger n. Paper Section "Application: inverting a matrix from its eigenvalues".

@@ -126,6 +126,7 @@ cvhn_ghosts.py        ghost equilibria of the Vieta network and their Hessians
 cvhn_extras.py        solver comparison, discrete step size, noise, weight precision, degenerate ghosts
 cvhn_general.py       general square holomorphic systems: ghost Hessians, complex vs real gradient descent
 cvhn_sensitivity.py   sensitivity to initial conditions: uncertainty exponents, flows vs discrete methods
+matrix_inverse_eig.py matrix inversion from eigenvalues (Cayley-Hamilton via the Vieta map) vs other routes
 paper/                paper draft (LaTeX + PDF) and its figures
 requirements.txt      numpy, scipy, matplotlib
 results.md            results tables, compared with the values in the papers

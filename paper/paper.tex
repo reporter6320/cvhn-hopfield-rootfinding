@@ -90,6 +90,8 @@ size they attract only a measure-zero set of starts (Theorem~\ref{thm:odd}).
 \item Sensitivity to the starting point: the boundaries between the regions leading to different
 solutions are smooth for the network (uncertainty exponent $\alpha\approx1$, proved for one unknown) and
 fractal for Newton's method and Durand--Kerner ($\alpha\approx0.5$--$0.74$) (Section~\ref{sec:sens}).
+\item A short application: inverting a matrix from its eigenvalues through the Vieta map and the
+Cayley--Hamilton theorem, with its accuracy limits (Section~\ref{sec:inv}).
 \item A conjecture that no spurious equilibrium attracts a set of starts of positive measure
 (Conjecture~\ref{conj:main}), with the cases we can prove and numerical evidence for the rest.
 \end{enumerate}
@@ -520,6 +522,54 @@ discrete methods have fractal boundaries: at $\varepsilon=10^{-3}$, $0.5$--$1.6\
 \caption{Fraction of starts whose result changes when the start is moved by $\varepsilon$, for the networks
 (circles) and the discrete methods (squares). Dotted: slope 1.}\label{fig:sens}
 \end{figure}
+
+\section{Application: inverting a matrix from its eigenvalues}\label{sec:inv}
+
+The Vieta map also connects eigenvalues to matrix inversion. Let $A\in\C^{n\times n}$ have eigenvalues
+$\lambda_1,\dots,\lambda_n$ (with multiplicity). The characteristic polynomial is
+$\prod_i(x-\lambda_i)=x^n+a_1x^{n-1}+\dots+a_n$ with $a_k=(-1)^ke_k(\lambda)$, the same elementary symmetric
+polynomials that define the Vieta network.
+
+\begin{proposition}[Inverse from eigenvalues]\label{prop:inv}
+$A$ is invertible if and only if no eigenvalue is zero, since $\det A=\lambda_1\cdots\lambda_n=(-1)^na_n$. In
+that case
+\[
+A^{-1}=-\frac{1}{a_n}\big(A^{n-1}+a_1A^{n-2}+\dots+a_{n-1}I\big).
+\]
+\end{proposition}
+\begin{proof}
+By the Cayley--Hamilton theorem $A^n+a_1A^{n-1}+\dots+a_nI=0$. Multiply by $A^{-1}$ and divide by $a_n\ne0$.
+\end{proof}
+
+The formula uses only the eigenvalues, not the eigenvectors, and it holds also for matrices that cannot
+be diagonalised. The usual eigenvector formula $A^{-1}=V\Lambda^{-1}V^{-1}$ needs $V^{-1}$, which is itself a
+matrix inversion, and fails when $A$ has too few eigenvectors. For a Hermitian matrix,
+$A^{-1}=\sum_i v_iv_i^H/\lambda_i$ with orthonormal eigenvectors $v_i$, and no inversion is needed.
+
+\paragraph{Accuracy.} Table~\ref{tab:inv} gives the residual $\lVert XA-I\rVert$ (median over 10 random complex
+matrices; script \texttt{matrix\_inverse\_eig.py} in \cite{repo}). The Cayley--Hamilton formula is exact in
+exact arithmetic, but in floating point it adds powers of $A$ that largely cancel, and its error grows
+quickly with $n$: it is accurate to about $10^{-11}$ up to $n=15$ and loses most digits by $n=40$, although
+these matrices are well conditioned. On a $3\times3$ Jordan block, which cannot be diagonalised, it is exact,
+while $V\Lambda^{-1}V^{-1}$ has error $0.71$.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rcccc}\toprule
+$n$ & Cayley--Hamilton & $V\Lambda^{-1}V^{-1}$ & Hermitian $\sum v_iv_i^H/\lambda_i$ & LU (standard)\\\midrule
+5 & $4\times10^{-14}$ & $6\times10^{-15}$ & $6\times10^{-15}$ & $1\times10^{-15}$\\
+10 & $2\times10^{-12}$ & $2\times10^{-14}$ & $2\times10^{-14}$ & $6\times10^{-15}$\\
+15 & $5\times10^{-11}$ & $3\times10^{-14}$ & $3\times10^{-14}$ & $7\times10^{-15}$\\
+20 & $2\times10^{-9}$ & $5\times10^{-14}$ & $5\times10^{-14}$ & $2\times10^{-14}$\\
+30 & $4\times10^{-7}$ & $8\times10^{-14}$ & $9\times10^{-14}$ & $3\times10^{-14}$\\
+40 & $2\times10^{-3}$ & $2\times10^{-13}$ & $2\times10^{-13}$ & $9\times10^{-14}$\\\bottomrule
+\end{tabular}
+\caption{Residual $\lVert XA-I\rVert$ of four ways to compute $X=A^{-1}$ (Hermitian column: $A=BB^H+I$).}\label{tab:inv}
+\end{table}
+
+So eigenvalues decide invertibility and give the inverse, but as a numerical method the Cayley--Hamilton
+route is only suitable for small matrices. For inversion by a Hopfield-type network, the energy
+$\tfrac12\lVert AX-I\rVert^2$ is a better choice: it is quadratic in $X$, its only equilibrium is $A^{-1}$ when $A$
+is invertible, and it does not suffer from this cancellation.
 
 \section{Conclusion}
 

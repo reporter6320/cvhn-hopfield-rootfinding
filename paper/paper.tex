@@ -90,8 +90,9 @@ size they attract only a measure-zero set of starts (Theorem~\ref{thm:odd}).
 \item Sensitivity to the starting point: the boundaries between the regions leading to different
 solutions are smooth for the network (uncertainty exponent $\alpha\approx1$, proved for one unknown) and
 fractal for Newton's method and Durand--Kerner ($\alpha\approx0.5$--$0.74$) (Section~\ref{sec:sens}).
-\item A short application: inverting a matrix from its eigenvalues through the Vieta map and the
-Cayley--Hamilton theorem, with its accuracy limits (Section~\ref{sec:inv}).
+\item An application to matrix inversion: a complex Hopfield network that finds the eigenvalues of a
+matrix from the traces $\operatorname{tr}(A^k)$, decides whether the matrix is invertible, and gives the
+inverse through the Vieta map and the Cayley--Hamilton theorem (Section~\ref{sec:inv}).
 \item A conjecture that no spurious equilibrium attracts a set of starts of positive measure
 (Conjecture~\ref{conj:main}), with the cases we can prove and numerical evidence for the rest.
 \end{enumerate}
@@ -523,7 +524,7 @@ discrete methods have fractal boundaries: at $\varepsilon=10^{-3}$, $0.5$--$1.6\
 (circles) and the discrete methods (squares). Dotted: slope 1.}\label{fig:sens}
 \end{figure}
 
-\section{Application: inverting a matrix from its eigenvalues}\label{sec:inv}
+\section{Application: inverting a matrix through its eigenvalues}\label{sec:inv}
 
 The Vieta map also connects eigenvalues to matrix inversion. Let $A\in\C^{n\times n}$ have eigenvalues
 $\lambda_1,\dots,\lambda_n$ (with multiplicity). The characteristic polynomial is
@@ -566,10 +567,54 @@ $n$ & Cayley--Hamilton & $V\Lambda^{-1}V^{-1}$ & Hermitian $\sum v_iv_i^H/\lambd
 \caption{Residual $\lVert XA-I\rVert$ of four ways to compute $X=A^{-1}$ (Hermitian column: $A=BB^H+I$).}\label{tab:inv}
 \end{table}
 
-So eigenvalues decide invertibility and give the inverse, but as a numerical method the Cayley--Hamilton
-route is only suitable for small matrices. For inversion by a Hopfield-type network, the energy
-$\tfrac12\lVert AX-I\rVert^2$ is a better choice: it is quadratic in $X$, its only equilibrium is $A^{-1}$ when $A$
-is invertible, and it does not suffer from this cancellation.
+\paragraph{Computing the eigenvalues with a complex Hopfield network.} The eigenvalues can themselves be
+found by a network of the kind studied in this paper. Let $c_k=\operatorname{tr}(A^k)$, $k=1,\dots,n$, and
+$p_k(z)=\sum_iz_i^k$. By Newton's identities, $p(z)=c$ holds exactly when $z_1,\dots,z_n$ are the eigenvalues
+of $A$ in some order. The \emph{eigenvalue network} is \eqref{eq:flow} with $F=p$:
+\[
+\dot z=-J(z)^H\big(p(z)-c\big),\qquad J_{ki}=k\,z_i^{k-1},\qquad \det J=n!\prod_{i<j}(z_j-z_i).
+\]
+Like the Vieta network, it has $n$ neurons, one per eigenvalue; its spurious equilibria lie where two
+neurons are equal; and $p$ grows at infinity with finitely many points per value, so
+Theorem~\ref{thm:conv} and Proposition~\ref{prop:stable} apply. (Since $p$ and $e$ are related by an
+invertible polynomial change of coordinates, the two networks have the same solutions but different
+energies.) The resulting procedure for inverting $A$ is: run the eigenvalue network; declare $A$ singular if
+an eigenvalue is zero (to within a tolerance); otherwise form $a_k$ by the Vieta map and apply
+Proposition~\ref{prop:inv}.
+
+\paragraph{A direct inversion network.} For comparison, the network with matrix of neurons $X$ and energy
+$\tfrac12\lVert AX-I\rVert_F^2$ is $\dot X=-A^H(AX-I)$. It is linear; from $X(0)=0$ its solution is
+$X(t)=\sum_j\frac{1-e^{-s_j^2t}}{s_j^2}\,u_ju_j^HA^H$ in terms of the eigenpairs $(s_j^2,u_j)$ of $A^HA$, so it
+converges to $A^{-1}$ with error $O(e^{-\sigma_{\min}(A)^2t})$, and to the Moore--Penrose pseudoinverse
+$A^+$ when $A$ is singular.
+
+\paragraph{Results} (script \texttt{cvhn\_matrix\_inverse.py} in \cite{repo}). We used 30 random complex matrices
+($n=3,4,5,6,8,10$; five of each, entries scaled so that the eigenvalues are of order one) and ran the
+eigenvalue network from 10 random starts each, with time budget $t=2000$.
+\begin{itemize}
+\item The eigenvalue network found all eigenvalues in 270 of 300 runs. For $n\le6$ it succeeded in all 200
+runs, in median time $t\approx30$--$460$. The 30 unfinished runs came from three matrices ($n=8,10$) whose
+eigenvalues are relatively close together, with $\sigma_{\min}(J)=0.03$--$0.08$ at the solution, so that the
+convergence time $t\approx30/\sigma_{\min}(J)^2$ observed for the Vieta network
+(Section~\ref{sec:num}) exceeds the budget. A few Newton steps from the network's final state gave the
+eigenvalues in 24 of these 30 runs.
+\item From the network's eigenvalues, the Cayley--Hamilton inverse had residual $\lVert XA-I\rVert$ between
+$10^{-15}$ and $3\times10^{-13}$ for all 30 matrices, close to the standard method (below $2\times10^{-14}$).
+\item On a singular $4\times4$ matrix the network returned an eigenvalue of size $2\times10^{-15}$, so the matrix
+is correctly reported as singular. The direct network returned $A^+$ to within $2\times10^{-10}$.
+\item A matrix with a repeated eigenvalue (a Jordan block) is the hard case for the eigenvalue network:
+the solution then lies where two neurons are equal and $J$ is singular, convergence becomes slow, and the
+eigenvalues were accurate only to $7\times10^{-3}$, giving an inverse with residual $2\times10^{-4}$. The direct
+network had no difficulty (residual $10^{-10}$).
+\item The direct network reached residual $10^{-10}$ in time $t=\ln(10^{10})/\sigma_{\min}(A)^2$, between $200$ and
+$62{,}000$ on these matrices: its speed depends on how close $A$ is to singular, while the speed of the
+eigenvalue network depends on how close the eigenvalues are to each other.
+\end{itemize}
+
+In short, a complex Hopfield network can invert a nonsingular matrix through its eigenvalues, and it also
+tells whether the matrix is singular. Because of the Cayley--Hamilton step and the traces
+$\operatorname{tr}(A^k)$, this is accurate for small matrices (here $n\le10$); for larger matrices the direct
+network $\dot X=-A^H(AX-I)$ is the more reliable choice.
 
 \section{Conclusion}
 

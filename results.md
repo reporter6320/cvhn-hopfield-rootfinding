@@ -490,3 +490,13 @@ polynomial through the Vieta map, and Cayley-Hamilton gives A^-1 = -(A^{n-1} + a
 Median residual ||XA - I|| over 10 random complex matrices: n = 10: 2e-12, n = 20: 2e-9, n = 40: 2e-3
 (eigenvector route V Λ^-1 V^-1 and LU stay below 2e-13). Exact on a 3x3 Jordan block, where V Λ^-1 V^-1 has error 0.71.
 Fine for small n; numerically unstable for larger n. Paper Section "Application: inverting a matrix from its eigenvalues".
+
+### Matrix inversion with a complex Hopfield network
+
+`cvhn_matrix_inverse.py`. Eigenvalue network: neurons z, energy 1/2 sum_k |sum_i z_i^k - tr(A^k)|^2 (solutions = eigenvalues,
+Newton's identities), then Vieta map + Cayley-Hamilton. 30 random complex matrices, n = 3..10, 10 starts each, budget t = 2000:
+270/300 runs found all eigenvalues (200/200 for n <= 6); the 30 unfinished runs come from 3 matrices with close eigenvalues
+(sigma_min(J) = 0.03-0.08, so t ~ 30/sigma^2 exceeds the budget); Newton polish recovered 24 of them. Inverse residual
+1e-15 to 3e-13. Singular matrix: eigenvalue 2e-15 found, flagged singular; direct network dX/dt = -A^H(AX - I) gives the
+pseudoinverse (2e-10). Repeated eigenvalue (Jordan block): eigenvalue network slow, eigenvalues to 7e-3, inverse residual
+2e-4; direct network fine. Direct network time ln(1e10)/sigma_min(A)^2 = 200 to 62,000.

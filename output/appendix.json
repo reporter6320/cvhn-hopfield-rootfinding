@@ -1,0 +1,555 @@
+{
+ "starts": 100,
+ "T": 200.0,
+ "comparison": [
+  {
+   "tag": "E1",
+   "name": "cubic $z^3-2z+2$",
+   "note": "one real root $-1.769$, two complex roots",
+   "n": 1,
+   "starts": 100,
+   "complex": {
+    "counts": {
+     "solution": 100,
+     "slow solution": 0,
+     "spurious min": 0,
+     "saddle": 0,
+     "not converged": 0
+    },
+    "median_time": 2.0633353574252618,
+    "p90_time": 2.7261056780360082,
+    "distinct_solutions": 3,
+    "distinct_traps": 0,
+    "trap_energy": []
+   },
+   "real": {
+    "counts": {
+     "solution": 27,
+     "slow solution": 0,
+     "spurious min": 73,
+     "saddle": 0,
+     "not converged": 0
+    },
+    "median_time": 0.39298400480603557,
+    "p90_time": 0.5086256071637377,
+    "distinct_solutions": 1,
+    "distinct_traps": 1,
+    "trap_energy": [
+     0.415268
+    ]
+   }
+  },
+  {
+   "tag": "E2",
+   "name": "quintic $z^5-5z^3+4z+3$",
+   "note": "three real roots, two complex",
+   "n": 1,
+   "starts": 100,
+   "complex": {
+    "counts": {
+     "solution": 100,
+     "slow solution": 0,
+     "spurious min": 0,
+     "saddle": 0,
+     "not converged": 0
+    },
+    "median_time": 0.41657074761746987,
+    "p90_time": 0.6917003016424386,
+    "distinct_solutions": 5,
+    "distinct_traps": 0,
+    "trap_energy": []
+   },
+   "real": {
+    "counts": {
+     "solution": 55,
+     "slow solution": 0,
+     "spurious min": 45,
+     "saddle": 0,
+     "not converged": 0
+    },
+    "median_time": 0.28566409110632673,
+    "p90_time": 0.6915461703255803,
+    "distinct_solutions": 3,
+    "distinct_traps": 1,
+    "trap_energy": [
+     1.25026
+    ]
+   }
+  },
+  {
+   "tag": "E3",
+   "name": "random $n=2$, $d=2$",
+   "note": "$c=F(x_{\\rm true})$, $x_{\\rm true}$ real",
+   "n": 2,
+   "starts": 100,
+   "complex": {
+    "counts": {
+     "solution": 100,
+     "slow solution": 0,
+     "spurious min": 0,
+     "saddle": 0,
+     "not converged": 0
+    },
+    "median_time": 51.57539891183826,
+    "p90_time": 83.69255135325066,
+    "distinct_solutions": 4,
+    "distinct_traps": 0,
+    "trap_energy": []
+   },
+   "real": {
+    "counts": {
+     "solution": 100,
+     "slow solution": 0,
+     "spurious min": 0,
+     "saddle": 0,
+     "not converged": 0
+    },
+    "median_time": 50.13333897510175,
+    "p90_time": 79.14172439692673,
+    "distinct_solutions": 4,
+    "distinct_traps": 0,
+    "trap_energy": []
+   }
+  },
+  {
+   "tag": "E4",
+   "name": "random $n=2$, $d=3$",
+   "note": "$c=F(x_{\\rm true})$, $x_{\\rm true}$ real",
+   "n": 2,
+   "starts": 100,
+   "complex": {
+    "counts": {
+     "solution": 100,
+     "slow solution": 0,
+     "spurious min": 0,
+     "saddle": 0,
+     "not converged": 0
+    },
+    "median_time": 17.019074372760763,
+    "p90_time": 31.531176971055256,
+    "distinct_solutions": 9,
+    "distinct_traps": 0,
+    "trap_energy": []
+   },
+   "real": {
+    "counts": {
+     "solution": 100,
+     "slow solution": 0,
+     "spurious min": 0,
+     "saddle": 0,
+     "not converged": 0
+    },
+    "median_time": 30.592046601304837,
+    "p90_time": 34.870766212372295,
+    "distinct_solutions": 3,
+    "distinct_traps": 0,
+    "trap_energy": []
+   }
+  },
+  {
+   "tag": "E5",
+   "name": "random $n=3$, $d=2$",
+   "note": "$c=F(x_{\\rm true})$, $x_{\\rm true}$ real",
+   "n": 3,
+   "starts": 100,
+   "complex": {
+    "counts": {
+     "solution": 79,
+     "slow solution": 20,
+     "spurious min": 0,
+     "saddle": 0,
+     "not converged": 1
+    },
+    "median_time": 86.28493616639484,
+    "p90_time": 159.49306988108412,
+    "distinct_solutions": 8,
+    "distinct_traps": 0,
+    "trap_energy": []
+   },
+   "real": {
+    "counts": {
+     "solution": 40,
+     "slow solution": 16,
+     "spurious min": 44,
+     "saddle": 0,
+     "not converged": 0
+    },
+    "median_time": 30.654046728809288,
+    "p90_time": 36.601108049858546,
+    "distinct_solutions": 4,
+    "distinct_traps": 2,
+    "trap_energy": [
+     0.003964,
+     0.009596
+    ]
+   }
+  },
+  {
+   "tag": "E6",
+   "name": "Vieta, $N=5$",
+   "note": "roots $-2,-1,\\tfrac12,\\tfrac32,3$ (all real)",
+   "n": 5,
+   "starts": 100,
+   "complex": {
+    "counts": {
+     "solution": 100,
+     "slow solution": 0,
+     "spurious min": 0,
+     "saddle": 0,
+     "not converged": 0
+    },
+    "median_time": 35.2349709836748,
+    "p90_time": 37.41709631317192,
+    "distinct_solutions": 1,
+    "distinct_traps": 0,
+    "trap_energy": []
+   },
+   "real": {
+    "counts": {
+     "solution": 100,
+     "slow solution": 0,
+     "spurious min": 0,
+     "saddle": 0,
+     "not converged": 0
+    },
+    "median_time": 34.48213903450676,
+    "p90_time": 39.64973483342125,
+    "distinct_solutions": 1,
+    "distinct_traps": 0,
+    "trap_energy": []
+   }
+  }
+ ],
+ "step": {
+  "h_star": 0.03661016590267994,
+  "h_star_each": [
+   0.03661016590267994,
+   0.19450490274478524,
+   0.19450490274478524
+  ],
+  "rows": [
+   {
+    "ratio": 0.5,
+    "h": 0.01830508295133997,
+    "tally": {
+     "converged": 100
+    }
+   },
+   {
+    "ratio": 0.9,
+    "h": 0.03294914931241195,
+    "tally": {
+     "converged": 100
+    }
+   },
+   {
+    "ratio": 1.1,
+    "h": 0.040271182492947935,
+    "tally": {
+     "converged": 82,
+     "diverged": 5,
+     "period-2 cycle": 13
+    }
+   },
+   {
+    "ratio": 1.5,
+    "h": 0.05491524885401991,
+    "tally": {
+     "converged": 78,
+     "diverged": 22
+    }
+   },
+   {
+    "ratio": 2.5,
+    "h": 0.09152541475669984,
+    "tally": {
+     "converged": 64,
+     "diverged": 36
+    }
+   },
+   {
+    "ratio": 4.0,
+    "h": 0.14644066361071975,
+    "tally": {
+     "diverged": 54,
+     "converged": 46
+    }
+   }
+  ],
+  "traj": {
+   "0.9": {
+    "last": [
+     [
+      -1.7692923542386316,
+      0.0
+     ],
+     [
+      -1.7692923542386312,
+      0.0
+     ],
+     [
+      -1.7692923542386316,
+      0.0
+     ],
+     [
+      -1.7692923542386312,
+      0.0
+     ]
+    ],
+    "amp": 2.220446049250313e-16
+   },
+   "1.1": {
+    "last": [
+     [
+      -1.8531804384220376,
+      0.0
+     ],
+     [
+      -1.6331765366164075,
+      0.0
+     ],
+     [
+      -1.8531804384220376,
+      0.0
+     ],
+     [
+      -1.6331765366164075,
+      0.0
+     ]
+    ],
+    "amp": 0.11000195090281506
+   }
+  }
+ },
+ "ghost_slowdown": {
+  "ghost": 0.816496580927726,
+  "p_at_ghost": 0.9113378920963651,
+  "hess_eigs": [
+   -4.464625637787378,
+   4.464625638075994
+  ],
+  "rows": [
+   {
+    "delta": 0.1,
+    "time": 2.405210436886152
+   },
+   {
+    "delta": 0.01,
+    "time": 2.9232147453685844
+   },
+   {
+    "delta": 0.0001,
+    "time": 3.955018236007712
+   },
+   {
+    "delta": 1e-06,
+    "time": 4.986195404552632
+   },
+   {
+    "delta": 1e-08,
+    "time": 6.017686263024922
+   },
+   {
+    "delta": 1e-10,
+    "time": 7.0495148515316375
+   }
+  ]
+ },
+ "real_axis": [
+  {
+   "eps": 0.0,
+   "outcome": "saddle",
+   "residual": 0.9113378920963651,
+   "time": null,
+   "z": [
+    0.816496580927726,
+    0.0
+   ]
+  },
+  {
+   "eps": 1e-12,
+   "outcome": "solution",
+   "residual": 1.0000003047850353e-09,
+   "time": 8.037001290182722,
+   "z": [
+    0.8846461770516675,
+    0.5897428047177778
+   ]
+  },
+  {
+   "eps": 1e-06,
+   "outcome": "solution",
+   "residual": 1.0000000827422667e-09,
+   "time": 4.93806417780452,
+   "z": [
+    0.8846461770516681,
+    0.5897428047177777
+   ]
+  },
+  {
+   "eps": 0.01,
+   "outcome": "solution",
+   "residual": 9.99999939082404e-10,
+   "time": 2.877013281641988,
+   "z": [
+    0.8846461770569964,
+    0.5897428047166425
+   ]
+  }
+ ],
+ "double_root": [
+  {
+   "name": "simple: $(z-1)(z+2)(z-3)$",
+   "err": {
+    "10": 1.1102230246251565e-16,
+    "100": 1.3322676295669717e-15,
+    "1000": 1.1102230246251565e-16,
+    "10000": 3.672981731365826e-52
+   }
+  },
+  {
+   "name": "double: $(z-1)^2(z+2)$",
+   "err": {
+    "10": 0.05091018104357007,
+    "100": 0.01648852966434252,
+    "1000": 0.0052526290933675775,
+    "10000": 0.0016648804978686735
+   }
+  }
+ ],
+ "collapsed": [
+  {
+   "s": [
+    1.3660254037844388,
+    -5.551115123125783e-17
+   ],
+   "energy": 0.07596189432334205,
+   "count": 61
+  },
+  {
+   "s": [
+    -0.9999999999999999,
+    0.0
+   ],
+   "energy": 2.5,
+   "count": 39
+  }
+ ],
+ "tied": [
+  {
+   "eps": "tied",
+   "method": "LSODA",
+   "z": [
+    [
+     -0.25743757464222694,
+     7.12885828097501e-21
+    ],
+    [
+     -0.25743757464222694,
+     -7.128854736419015e-21
+    ],
+    [
+     -2.185721043026919,
+     -5.424518172341239e-25
+    ],
+    [
+     1.7315748050284994,
+     1.2272312281511395e-24
+    ],
+    [
+     2.946010579266269,
+     -2.7282347082033623e-24
+    ]
+   ],
+   "outcome": "saddle",
+   "residual": 5.421683344559621,
+   "time": null,
+   "gap": 0.0,
+   "n_negative": 1,
+   "min_eig": -64.36802617848514
+  },
+  {
+   "eps": "0.0",
+   "method": "RK45",
+   "outcome": "saddle",
+   "residual": 5.42168334455962,
+   "time": null,
+   "gap": 0.0
+  },
+  {
+   "eps": "1e-12",
+   "method": "RK45",
+   "outcome": "solution",
+   "residual": 3.3795020549307657e-09,
+   "time": null,
+   "gap": 1.4999999999542262
+  },
+  {
+   "eps": "1e-08",
+   "method": "RK45",
+   "outcome": "solution",
+   "residual": 7.962856819575076e-09,
+   "time": null,
+   "gap": 1.4999999998921467
+  },
+  {
+   "eps": "1e-12j",
+   "method": "RK45",
+   "outcome": "saddle",
+   "residual": 5.421683344559621,
+   "time": null,
+   "gap": 0.0
+  },
+  {
+   "eps": "0.0001j",
+   "method": "RK45",
+   "outcome": "saddle",
+   "residual": 5.421683344559621,
+   "time": null,
+   "gap": 0.0
+  }
+ ],
+ "real_trap_e1": {
+  "x": 0.816496580927726,
+  "energy": 0.4152683767853232,
+  "second_derivative": 4.464625637799379
+ },
+ "ill_conditioned": [
+  {
+   "N": 3,
+   "sigma_min": 0.15089373085560706,
+   "pred_time": 1317.5856658983814,
+   "time": 773.5160670975391,
+   "root_err": 4.74839513523856e-09,
+   "residual": 9.999999786640994e-10,
+   "wall": 0.20332622528076172
+  },
+  {
+   "N": 4,
+   "sigma_min": 0.053759056077239055,
+   "pred_time": 10380.493133949987,
+   "time": null,
+   "root_err": 0.019989093757028297,
+   "residual": 0.0013967201061825473,
+   "wall": 0.3979170322418213
+  },
+  {
+   "N": 5,
+   "sigma_min": 0.017924378465878417,
+   "pred_time": 93375.5223150987,
+   "time": null,
+   "root_err": 0.513501388472691,
+   "residual": 0.009637155742797152,
+   "wall": 0.6483950614929199
+  },
+  {
+   "N": 6,
+   "sigma_min": 0.005756472577630621,
+   "pred_time": 905333.0489126132,
+   "time": null,
+   "root_err": 0.6222778481376022,
+   "residual": 0.005613118315572517,
+   "wall": 1.522536039352417
+  }
+ ]
+}

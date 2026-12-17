@@ -1,0 +1,918 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\dz}{\partial_{z}}
+\newcommand{\dzb}{\partial_{\bar z}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\title{Convergence of the Complex-Valued Hopfield Root Finder:\\ a Lyapunov Proof in the Complex Domain}
+\author{}
+\date{10 December 2026; general holomorphic systems (Section 12) added 11 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove what can be proved about the convergence of the continuous complex-valued Hopfield
+network (CVHN) used for root finding: the one-neuron network $\dot z=-\eta\,\overline{p'(z)}\,p(z)$
+and the $N$-neuron Vieta network. The energy $\E=\tfrac12\lVert f\rVert^2$ is a Lyapunov function
+with $\dot\E=-\eta\lVert J^Hf\rVert^2\le0$. From this we prove that (i) every trajectory is bounded,
+exists for all time and converges to a \emph{single} equilibrium; (ii) every stable equilibrium is a
+root, and every equilibrium that is not a root is unstable; (iii) for one neuron, the trajectory
+reaches a root from every start outside a finite union of curves (a set of measure zero), with an
+exact formula $p(z(t))=p(z_0)e^{-S(t)}$. For the Vieta network, the non-root equilibria lie exactly
+where two neurons coincide; every ghost with a single coincident pair is a strict saddle, so the
+Vieta network reaches the roots from almost every start for almost every polynomial: ghosts that are
+not strict saddles exist, but only for a measure-zero set of polynomials, and the simplest of them
+(degenerate clusters of odd size) still attract only a measure-zero set of starts. Finally, a preconditioned network,
+$\dot z=-\eta(J^HJ+\mu I)^{-1}J^Hf$, keeps $\E$ as a Lyapunov function, and its $\mu\to0$ limit,
+the continuous Weierstrass (Durand--Kerner) network, has the exact solution
+$\E(t)=\E_0e^{-2\eta t}$ for every polynomial, however ill-conditioned. ``Always converges to a
+root'' is false as stated: we give the counterexamples and say precisely which part remains open.
+\end{abstract}
+
+\section{How to do Lyapunov theory on $\C^n$}\label{sec:recipe}
+
+There is no separate ``complex Lyapunov theory''. A complex ODE $\dot z=F(z)$ on $\C^n$ \emph{is} a
+real ODE on $\R^{2n}$ (write $z=x+iy$), and Lyapunov's theorems apply to it unchanged. Wirtinger
+calculus is only bookkeeping that lets you do the computation without splitting into real and
+imaginary parts.
+
+\paragraph{Wirtinger derivatives.} For $z_j=x_j+iy_j$ define
+\[
+\frac{\partial}{\partial z_j}=\tfrac12\Big(\frac{\partial}{\partial x_j}-i\frac{\partial}{\partial y_j}\Big),
+\qquad
+\frac{\partial}{\partial \bar z_j}=\tfrac12\Big(\frac{\partial}{\partial x_j}+i\frac{\partial}{\partial y_j}\Big).
+\]
+Rules: a holomorphic function $g$ (a polynomial in $z$, no $\bar z$) has $\partial g/\partial\bar z_j=0$
+and $\partial\bar g/\partial z_j=0$; $\partial \bar g/\partial \bar z_j=\overline{\partial g/\partial z_j}$;
+the product rule holds as usual. For a \emph{real-valued} $V$,
+\begin{equation}\label{eq:conj}
+\frac{\partial V}{\partial z_j}=\overline{\frac{\partial V}{\partial \bar z_j}},\qquad
+\nabla_{x}V+i\,\nabla_{y}V=2\,\frac{\partial V}{\partial \bar z}.
+\end{equation}
+So $2\,\partial V/\partial\bar z$ is the ordinary real gradient of $V$, written as a complex vector.
+
+\begin{lemma}[Chain rule for a real Lyapunov candidate]\label{lem:chain}
+Let $V:\C^n\to\R$ be continuously differentiable in $(x,y)$ and $z(t)$ a solution of $\dot z=F(z)$. Then
+\[
+\frac{d}{dt}V(z(t))=\sum_j\Big(\frac{\partial V}{\partial z_j}\dot z_j+\frac{\partial V}{\partial \bar z_j}\dot{\bar z}_j\Big)
+=2\Re\sum_j\frac{\partial V}{\partial z_j}\,\dot z_j .
+\]
+\end{lemma}
+\begin{proof}
+$\frac{dV}{dt}=\sum_j(\partial_{x_j}V\,\dot x_j+\partial_{y_j}V\,\dot y_j)$. Substitute
+$\partial_{x_j}=\partial_{z_j}+\partial_{\bar z_j}$, $\partial_{y_j}=i(\partial_{z_j}-\partial_{\bar z_j})$,
+$\dot z_j=\dot x_j+i\dot y_j$; collect terms. The two terms are complex conjugates by
+\eqref{eq:conj}, which gives the second form.
+\end{proof}
+
+\paragraph{Recipe.} (1) Pick a real-valued $V$ (an energy). (2) Compute $\partial V/\partial\bar z$
+with the Wirtinger rules. (3) Use Lemma~\ref{lem:chain}: $\dot V=2\Re\langle \partial V/\partial z,\dot z\rangle$.
+(4) Show $\dot V\le0$, and that $V$ has bounded sublevel sets. (5) Apply LaSalle and, for
+convergence to a single point, \L{}ojasiewicz (both are real-variable theorems on $\R^{2n}$).
+A common mistake is to write $\dot V=\frac{\partial V}{\partial z}\dot z$; this misses the
+$\bar z$ half of the chain rule and is not even real.
+
+\section{The networks}
+
+Let $f:\C^n\to\C^n$ be polynomial (holomorphic), $J=\partial f/\partial z$ its complex Jacobian, and
+\begin{equation}\label{eq:flow}
+\E(z)=\tfrac12\lVert f(z)\rVert^2=\tfrac12 f^Hf,\qquad \dot z=-\eta\,J(z)^H f(z),\quad \eta>0.
+\end{equation}
+With $f=A\varphi-b$ this is the paper's network: $\E=\tfrac12\varphi^HW\varphi-\Re(\varphi^H\theta)+c$,
+$W=A^HA$, $\theta=A^Hb$. The two cases studied in the simulation are:
+\begin{itemize}
+\item \textbf{one neuron}: $n=1$, $f=p$ a polynomial of degree $N\ge1$, $\dot z=-\eta\,\overline{p'(z)}\,p(z)$;
+\item \textbf{Vieta network}: $n=N$, $f(z)=e(z)-c$ with $e=(e_1,\dots,e_N)$ the elementary symmetric
+polynomials and $c_k=(-1)^ka_{N-k}/a_N$. Then $f(z)=0$ exactly when $z_1,\dots,z_N$ are the roots of
+$p$ (with multiplicity, in some order).
+\end{itemize}
+
+\section{The Lyapunov function}
+
+\begin{lemma}\label{lem:grad}
+$\dfrac{\partial\E}{\partial\bar z}=\tfrac12 J^Hf$. Hence \eqref{eq:flow} is
+$\dot z=-2\eta\,\partial\E/\partial\bar z=-\eta(\nabla_x\E+i\nabla_y\E)$: it is exactly the real
+gradient flow of $\E$ on $\R^{2n}$, with rate $\eta$.
+\end{lemma}
+\begin{proof}
+$\E=\tfrac12\sum_k f_k\bar f_k$. Since $f_k$ is holomorphic, $\partial f_k/\partial\bar z_j=0$ and
+$\partial\bar f_k/\partial\bar z_j=\overline{\partial f_k/\partial z_j}=\overline{J_{kj}}$. So
+$\partial\E/\partial\bar z_j=\tfrac12\sum_k f_k\overline{J_{kj}}=\tfrac12(J^Hf)_j$. The second statement
+is \eqref{eq:conj}.
+\end{proof}
+
+\begin{theorem}[Lyapunov]\label{thm:lyap}
+Along every solution of \eqref{eq:flow},
+\[
+\frac{d}{dt}\E(z(t))=-\eta\,\lVert J(z)^Hf(z)\rVert^2\;\le\;0,
+\]
+with equality exactly at the equilibria $\{J^Hf=0\}$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:chain} and \eqref{eq:conj},
+$\dot\E=2\Re\sum_j\overline{\partial\E/\partial\bar z_j}\,\dot z_j
+=2\Re\sum_j\overline{\tfrac12(J^Hf)_j}\,\big(-\eta(J^Hf)_j\big)=-\eta\lVert J^Hf\rVert^2$.
+\end{proof}
+
+For one neuron this reads $\dot\E=-\eta|p'(z)|^2|p(z)|^2$. (Checked numerically: a finite difference
+of $\E$ along the Vieta flow at a random point agrees with $-\lVert J^Hf\rVert^2$ to 10 digits.)
+
+\begin{lemma}[Bounded sublevel sets]\label{lem:coercive}
+In both cases $\E(z)\to\infty$ as $\lVert z\rVert\to\infty$, so $\{\E\le C\}$ is compact for every $C$.
+\end{lemma}
+\begin{proof}
+One neuron: $|p(z)|\ge|a_N||z|^N/2$ for $|z|$ large. Vieta: each $z_i$ is a root of
+$x^N-e_1x^{N-1}+\dots+(-1)^Ne_N$, so by Cauchy's bound $|z_i|\le1+\max_k|e_k(z)|\le1+\lVert c\rVert_\infty+\lVert f(z)\rVert$.
+Hence $\lVert z\rVert\to\infty$ forces $\lVert f(z)\rVert\to\infty$.
+\end{proof}
+
+\section{What always happens}
+
+\begin{theorem}[Global convergence to one equilibrium]\label{thm:conv}
+For one neuron and for the Vieta network, and for every start $z_0$:
+\begin{enumerate}
+\item the solution exists for all $t\ge0$ and stays in the compact set $\{\E\le\E(z_0)\}$;
+\item $\int_0^\infty\lVert J^Hf\rVert^2dt\le\E(z_0)/\eta<\infty$;
+\item $z(t)$ converges to a single equilibrium $z^*$, i.e.\ $J(z^*)^Hf(z^*)=0$, and the path has finite length.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The right-hand side is polynomial in $(x,y)$, hence locally Lipschitz, so a unique local solution
+exists. By Theorem~\ref{thm:lyap}, $\E$ is non-increasing, so $z(t)$ stays in the compact sublevel set
+(Lemma~\ref{lem:coercive}) and cannot blow up; the solution is global. Integrating
+Theorem~\ref{thm:lyap} gives 2. By LaSalle's invariance principle the $\omega$-limit set is nonempty,
+compact, connected and contained in $\{\dot\E=0\}=\{J^Hf=0\}$.
+
+For 3 we need more than LaSalle, because a connected set of equilibria could in principle be
+approached without settling. $\E$ is a real polynomial in $(x,y)$, hence real-analytic, and by
+Lemma~\ref{lem:grad} the flow is its gradient flow. \L{}ojasiewicz's theorem
+\cite{loj,absil-mahony} states that every bounded trajectory of the gradient flow of a real-analytic
+function has finite length and converges to a single critical point. (Sketch: near a limit point
+$z^*$, $|\E(z)-\E(z^*)|^{1-\theta}\le C\lVert\nabla\E\rVert$ for some $\theta\in(0,\tfrac12]$; then
+$-\frac{d}{dt}(\E-\E^*)^{\theta}\ge\frac{\theta}{C}\lVert\dot z\rVert$, so arc length is bounded.)
+\end{proof}
+
+So the network \emph{always converges}. The question is \emph{to what}. Equilibria are points with
+$J^Hf=0$. If $J(z^*)$ is invertible this forces $f(z^*)=0$, a root. The only other equilibria are
+\emph{ghosts}: points with $\det J(z^*)=0$ and $f(z^*)\ne0$.
+
+\section{Ghosts are never stable}
+
+\begin{proposition}[Local minima are roots]\label{prop:min}
+Suppose $f$ is an open map near $z^*$ (it maps open sets to open sets). If $z^*$ is a local minimum
+of $\E$, then $f(z^*)=0$.
+\end{proposition}
+\begin{proof}
+If $f(z^*)=w\ne0$, every neighbourhood $U$ of $z^*$ has $f(U)$ containing a disc around $w$, hence the
+point $(1-\varepsilon)w$, at which $\tfrac12\lVert\cdot\rVert^2$ is smaller than $\E(z^*)$. So $z^*$ is not a local minimum.
+\end{proof}
+
+\begin{lemma}\label{lem:open}
+Both maps are open: a nonconstant polynomial $p$ in one variable is open (open mapping theorem),
+and the Vieta map $e:\C^N\to\C^N$ is open because its fibres are finite (the fibre of $c$ is the set of
+orderings of the roots of $p$), and a holomorphic map $\C^N\to\C^N$ with finite fibres is open
+\cite{gunning}.
+\end{lemma}
+
+\begin{theorem}[Only roots are stable]\label{thm:stable}
+For one neuron and for the Vieta network, every local minimum of $\E$ is a root ($\E=0$). Every
+ghost equilibrium is unstable in the sense of Lyapunov: starts arbitrarily close to it leave a fixed
+neighbourhood of it.
+\end{theorem}
+\begin{proof}
+The first statement is Proposition~\ref{prop:min} with Lemma~\ref{lem:open}. For a real-analytic
+gradient flow, an equilibrium is Lyapunov-stable if and only if it is a local minimum
+(Absil--Kurdyka \cite{absil-kurdyka}). Ghosts are not local minima, so they are unstable.
+\end{proof}
+
+\begin{remark}[Where this fails: degenerate systems]
+Openness is essential. For a system in which $f$ depends only on $u=x+y$, the fibres are lines and
+$f$ is not open; the energy can then have a non-root minimum. This is the ``degenerate system''
+trap in the new section, which the simulation reproduces ($\E=0.5$).
+\end{remark}
+
+\section{One neuron: an exact solution and convergence from almost every start}\label{sec:one}
+
+\begin{theorem}[Exact formula]\label{thm:exact}
+Along every solution of $\dot z=-\eta\,\overline{p'(z)}\,p(z)$,
+\[
+p(z(t))=p(z_0)\,e^{-S(t)},\qquad S(t)=\eta\int_0^t|p'(z(\tau))|^2d\tau .
+\]
+So $\arg p(z(t))$ is constant and $|p(z(t))|$ is non-increasing.
+\end{theorem}
+\begin{proof}
+$p$ is holomorphic, so $\frac{d}{dt}p(z(t))=p'(z)\dot z=-\eta|p'(z)|^2p(z)$, a linear scalar ODE.
+\end{proof}
+
+(The same computation shows that the trajectories are those of the continuous Newton flow
+$dz/ds=-p/p'$, reparametrised by $ds=\eta|p'|^2dt$. The simulation confirms $p(z(t))/p(z_0)$ is real
+and positive along a trajectory to 10 digits.)
+
+\begin{theorem}[Convergence to a root from almost every start]\label{thm:ae}
+Let $c_1,\dots,c_m$ ($m\le N-1$) be the critical points of $p$ with $p(c_j)\ne0$, and
+\[
+B=\bigcup_{j=1}^m\big\{z_0:\ p(z_0)=p(c_j)\,e^{\sigma}\ \text{for some }\sigma\ge0\big\}.
+\]
+$B$ is a finite union of real-analytic curves, hence closed and of measure zero. For every start
+$z_0\notin B$, $z(t)$ converges to a root of $p$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:conv}, $z(t)\to z^*$ with $\overline{p'(z^*)}p(z^*)=0$. If $p(z^*)=0$ we are done.
+Otherwise $p'(z^*)=0$, so $z^*=c_j$ for some $j$. Then $S(t)$ increases to a finite limit
+$S_\infty$ (Theorem~\ref{thm:exact}, since $|p(z(t))|\to|p(c_j)|>0$), and
+$p(c_j)=p(z_0)e^{-S_\infty}$, i.e.\ $z_0\in B$. Each set in the union is the preimage, under the
+degree-$N$ polynomial $p$, of a ray; it is a finite union of analytic arcs.
+\end{proof}
+
+\begin{corollary}[Rates]\label{cor:rate}
+Near a simple root $r$, with $w=z-r$: $\dot w=-\eta|p'(r)|^2w+O(|w|^2)$, so $|w|\sim e^{-\eta|p'(r)|^2t}$
+and $\E\sim e^{-2\eta|p'(r)|^2t}$. Near a root of multiplicity $m\ge2$ ($p\approx a w^m$),
+$\dot w\approx-\eta m|a|^2|w|^{2m-2}w$, so $|w|\sim t^{-1/(2m-2)}$; for a double root $|w|\sim t^{-1/2}$.
+\end{corollary}
+These rates match the simulation: the measured exponent for the double root was $-0.503$, and the
+scaling study found integration times $t\approx30/\min_r|p'(r)|^2$ over 35 orders of magnitude.
+They also explain why clustered roots are so slow: $|p'(r)|$ is tiny there.
+
+\section{The Vieta network: where the ghosts are}
+
+\begin{proposition}\label{prop:vieta}
+For the Vieta network, $\det J(z)=\pm\prod_{i<j}(z_i-z_j)$. Hence ghost equilibria lie only on the
+diagonals $\{z_i=z_j\}$. Moreover each diagonal is invariant: if $z_i(0)=z_j(0)$ then $z_i(t)=z_j(t)$
+for all $t$.
+\end{proposition}
+\begin{proof}
+Up to the fixed sign map $\mathrm{diag}((-1)^k)$, column $i$ of $J$ is the coefficient vector of
+$\partial_{z_i}\prod_j(x-z_j)=-\prod_{j\ne i}(x-z_j)=-\ell_i(x)\prod_{j\ne i}(z_i-z_j)$, where $\ell_i$ is the
+Lagrange basis polynomial of the nodes $z_1,\dots,z_N$. The matrix whose columns are the coefficient
+vectors of $\ell_1,\dots,\ell_N$ is the inverse of the Vandermonde matrix $V$ (because $\ell_i(z_j)=\delta_{ij}$),
+so $\det J=\pm\det V^{-1}\prod_i\prod_{j\ne i}(z_i-z_j)=\pm(\det V)^{-1}(\det V)^2=\pm\det V=\pm\prod_{i<j}(z_i-z_j)$
+for distinct $z_i$, and by continuity everywhere. (Numerical check: $|\det J|/|\prod(z_i-z_j)|=1$ to 15 digits.) Invariance: the flow
+commutes with permuting the neurons, and if $z_i=z_j$ the swap leaves $z$ fixed, so it leaves
+$\dot z$ fixed and $\dot z_i=\dot z_j$. By uniqueness of solutions the coincidence persists.
+\end{proof}
+
+\begin{corollary}
+If $p$ has distinct roots and two neurons start equal, the Vieta network can never reach a root:
+it converges to a ghost. (Simulation: $N=6$, two equal starts, the two neurons are still equal at
+$t=20$ with $\E=0.104$; the new section's ``all neurons equal'' run stops at a saddle with
+$\E=5.58$.) From every other start the limit is either a root or a ghost on some diagonal, and
+Theorem~\ref{thm:stable} says every such ghost is unstable.
+\end{corollary}
+
+\section{The Vieta ghosts are strict saddles}\label{sec:strict}
+
+This section closes most of the gap left by Theorem~\ref{thm:stable}: there we showed that ghosts
+are unstable, but the ``almost every start'' argument needs a \emph{negative} Hessian eigenvalue.
+
+\paragraph{Cluster coordinates.} Let $z^*$ be a ghost. Group its entries into clusters: distinct
+values $u_1,\dots,u_K$ with multiplicities $m_1,\dots,m_K$, $\sum m_a=N$. Near $z^*$ write the
+neurons of cluster $a$ as $u_a+v_{a,i}$ with $\sum_iv_{a,i}=0$ (absorbing the mean into $u_a$), and
+\[
+Q_a(x)=\prod_i(x-u_a-v_{a,i})=\sum_{k=0}^{m_a}(-1)^ke_k(v_a)\,(x-u_a)^{m_a-k},\qquad e_1(v_a)=0 .
+\]
+Then $\prod_j(x-z_j)=\prod_aQ_a(x)$, so $f(z)=G(Q_1,\dots,Q_K)$, where $G$ multiplies the monic
+factors together, reads off the signed coefficients and subtracts $c$.
+
+\begin{lemma}\label{lem:resultant}
+At $z^*$, $G$ is a local diffeomorphism from the coefficients of the monic factors
+$(Q_1,\dots,Q_K)$ (written in the bases $(x-u_a)^{j}$) to $\C^N$.
+\end{lemma}
+\begin{proof}
+The Jacobian of polynomial multiplication $(A,B)\mapsto AB$ on monic polynomials is the Sylvester
+matrix, whose determinant is the resultant $\operatorname{Res}(A,B)$; for several factors it is
+$\prod_{a<b}\operatorname{Res}(Q_a,Q_b)=\prod_{a<b}(u_a-u_b)^{m_am_b}\ne0$, because the
+cluster values are distinct. The change to the bases $(x-u_a)^j$ is triangular with unit diagonal.
+\end{proof}
+
+Let $\beta^{(a)}_k=\big\langle f(z^*),\,\partial G/\partial q^{(a)}_k\big\rangle$ be the derivative of
+$\E$ along the coefficient of $(x-u_a)^{m_a-k}$ in $Q_a$ (a complex number; the energy changes to
+first order by $\Re(\overline{\beta}\,\delta q)$).
+
+\begin{theorem}[Strict saddles]\label{thm:strict}
+Let $z^*$ be a ghost of the Vieta network.
+\begin{enumerate}
+\item The Hessian of $\E$ is block diagonal: the directions that keep the coincidences (moving the
+$u_a$) are $\E$-orthogonal to the in-cluster directions $v_a$.
+\item On the in-cluster directions of cluster $a$ the Hessian is the real quadratic form of
+$\Re\big(\overline{\beta^{(a)}_2}\,e_2(v_a)\big)$, with $e_2(v_a)=-\tfrac12\sum_iv_{a,i}^2$. If
+$\beta^{(a)}_2\ne0$ it has $m_a-1$ negative and $m_a-1$ positive eigenvalues, all equal to $\pm|\beta^{(a)}_2|$
+(in the norm $\lVert v_a\rVert^2=\sum_i|v_{a,i}|^2$).
+\item Some $\beta^{(a)}_k$ with $k\ge2$ is nonzero. If the only coincidence is one pair
+($m_1=2$, all other $m_a=1$), then $\beta^{(1)}_2\ne0$ necessarily, and $z^*$ is a strict saddle
+with Hessian eigenvalues $\pm|\gamma|$ on the plane $\{(v,-v,0,\dots,0)\}$, where
+\[
+\gamma=f(z^*)^Hb,\qquad b_k=-(-1)^k[x^{N-k}]\,q(x),\qquad q(x)=\prod_{j\ge3}(x-z^*_j).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+1. $\E$ is invariant under permuting the neurons within a cluster. At $z^*$ these permutations fix
+the point, so the Hessian commutes with them. The directions moving the $u_a$ are fixed by the
+permutations; the directions $\sum_iv_{a,i}=0$ form a sum of nontrivial representations. By Schur's
+lemma the Hessian has no cross terms between them.
+
+2. Along in-cluster directions only, $Q_a$ changes by $\sum_{k\ge2}(-1)^ke_k(v_a)(x-u_a)^{m_a-k}$, which
+is $e_2(v_a)$ times a fixed polynomial plus $O(\lVert v_a\rVert^3)$. Hence
+$\E=\E^*+\Re(\overline{\beta^{(a)}_2}e_2(v_a))+O(\lVert v_a\rVert^3)$, and there is no first-order term
+because $z^*$ is an equilibrium. On $\{\sum_iv_i=0\}\cong\C^{m_a-1}$, $-\tfrac12\sum v_i^2$ is a
+nondegenerate complex quadratic form, and the real part of $\omega\cdot$(nondegenerate complex
+quadratic form in $d$ variables) has signature $(d,d)$: in an orthonormal basis of $\{\sum_iv_i=0\}$,
+$-\tfrac12\sum v_i^2=-\tfrac12\sum_jw_j^2$, and $\Re(\omega w^2)$ has Hessian eigenvalues $\pm2|\omega|$.
+With $\omega=-\tfrac12\overline{\beta^{(a)}_2}$ this gives $\pm|\beta^{(a)}_2|$, each $d=m_a-1$ times.
+
+3. $z^*$ is an equilibrium, so the derivatives of $\E$ along the $u_a$ (that is, along $k=1$ in each
+cluster) and along the simple neurons vanish. If also every $\beta^{(a)}_k$ with $k\ge2$ vanished,
+then the full gradient of $\tfrac12\lVert G\rVert^2$ in factor coordinates would be zero; since $G$ is a
+local diffeomorphism (Lemma~\ref{lem:resultant}), this forces $G=f(z^*)=0$, contradicting that
+$z^*$ is a ghost. For a single pair the only $k\ge2$ is $k=2$, so $\beta_2\ne0$. With $z_{1,2}=u\pm v$:
+$\prod_j(x-z_j)=((x-u)^2-v^2)q(x)$, so $f=f^*+v^2b+O(|v|^4)$ and
+$\E=\E^*+\Re(\gamma v^2)+O(|v|^4)$. The displacement $(v,-v,0,\dots)$ has squared norm $2|v|^2$, which
+gives eigenvalues $\pm|\gamma|$.
+\end{proof}
+
+\paragraph{Degenerate ghosts.} A ghost can fail to be a strict saddle only if $\beta^{(a)}_2=0$
+for \emph{every} cluster with $m_a\ge2$ (some higher $\beta^{(a)}_k$, $k\ge3$, is then nonzero, so
+$m_a\ge3$ for some $a$). The leading in-cluster term is then $\Re(\overline{\beta_k}e_k(v_a))$, a cubic or
+higher ``monkey saddle''. Such ghosts \emph{do exist}: Section~\ref{sec:ghostnum} builds explicit ones.
+The next theorem shows they only occur for a measure-zero set of polynomials.
+
+\begin{theorem}[Degenerate ghosts are non-generic]\label{thm:generic}
+Let $\mathcal B\subset\C^N$ be the set of coefficient vectors $c$ for which the Vieta energy has a
+ghost with $\beta^{(a)}_2=0$ for every cluster with $m_a\ge2$. Then $\mathcal B$ has Lebesgue measure zero.
+\end{theorem}
+\begin{proof}
+Fix a coincidence pattern $(m_1,\dots,m_K)$ with $s\ge1$ clusters of size $\ge2$ (a ghost has at least
+one, because off the diagonals $J$ is invertible). Up to the fixed sign map $\mathrm{diag}((-1)^k)$,
+which is unitary and so preserves orthogonality, the columns of $J$ and the vectors
+$\partial G/\partial q^{(a)}_k$ are coefficient vectors of polynomials of degree $<N$. Write
+$L=\prod_a(x-u_a)$ and $Q=\prod_a(x-u_a)^{m_a-1}$.
+\begin{itemize}
+\item Column $i$ of $J$ is (the coefficient vector of) $-\prod_{j\ne i}(x-z_j)$. For $i$ in cluster $a$
+this is $-QL/(x-u_a)$, and the $L/(x-u_a)$ form a (Lagrange) basis of the polynomials of degree $<K$.
+So $z^*$ is an equilibrium iff $f\perp V:=Q\cdot\mathcal P_{K-1}$, a $K$-dimensional space.
+\item $\partial G/\partial q^{(a)}_2=(x-u_a)^{m_a-2}\prod_{b\ne a}(x-u_b)^{m_b}=QL/(x-u_a)^2=:d_a$.
+\end{itemize}
+The $s$ vectors $d_a$ and $V$ are linearly independent: every element of $V$ vanishes to order
+$\ge m_a-1$ at $u_a$, $d_b$ ($b\ne a$) vanishes to order $\ge m_a$, and $d_a$ to order exactly $m_a-2$. In a
+relation $\sum_b\lambda_bd_b+Qg=0$, looking at the order at $u_a$ gives $\lambda_a=0$ for each $a$,
+and then $g=0$. (Numerical check: rank $K+s$ for patterns (3), (4), (2,2), (3,2), (2,2,2), (3,3,1), (4,2,1,1).)
+
+So the degenerate ghosts with this pattern are exactly the points
+\[
+c=e(z^*(u))-f,\qquad u\in\C^K\ \text{(distinct values)},\qquad f\in\big(V(u)+\mathrm{span}\{d_a(u)\}\big)^\perp ,
+\]
+and the orthogonal complement has complex dimension $N-K-s$ for every $u$. The pairs $(u,f)$ form a
+smooth vector bundle of complex dimension $K+(N-K-s)=N-s\le N-1$, and $(u,f)\mapsto c$ is smooth. The
+image of a manifold of real dimension $2N-2s<2N$ under a smooth map has measure zero. There are
+finitely many patterns, so $\mathcal B$ has measure zero.
+\end{proof}
+
+\begin{remark}[Why degenerate ghosts need a separate argument]
+A degenerate critical point of a gradient flow \emph{can} attract a set of positive measure: in one
+real variable, $\dot x=-3x^2$ (the flow of $E=x^3$) attracts every $x_0>0$. So the strict-saddle
+argument cannot simply be extended. What saves the Vieta network is that the leading term is the real
+part of a \emph{holomorphic} cubic.
+\end{remark}
+
+\begin{theorem}[Odd-cluster degenerate ghosts attract a null set]\label{thm:monkey}
+Let $z^*$ be a ghost whose coincidences are $s\ge1$ clusters of \emph{odd} sizes $m_1,\dots,m_s\ge3$, at
+values $u_1,\dots,u_s$, with $\beta^{(a)}_2=0$ and $\beta^{(a)}_3\ne0$ for every cluster, and suppose the
+Hessian of $\E$ restricted to the stratum (moving the $u_a$ and the simple neurons) is nonsingular.
+Then the set of starts $z_0\in\C^N$ from which the Vieta network converges to $z^*$ has Lebesgue
+measure zero. (For a single triple cluster, $\beta_3\ne0$ is automatic by Theorem~\ref{thm:strict}.)
+\end{theorem}
+\begin{proof}
+\emph{Step 0 (reduction).} By Theorem~\ref{thm:strict} the Hessian is block diagonal; each in-cluster
+block is the quadratic part of $\Re(\overline{\beta^{(a)}_2}e_2(v^{(a)}))=0$, so it vanishes. If the stratum
+block has a negative eigenvalue, $z^*$ is a strict saddle and Theorem~\ref{thm:ae-vieta}'s argument
+applies. So assume it is positive definite. Then the linearisation $-\eta H$ has a stable subspace
+(the stratum directions) and a centre subspace of real dimension $d=2\sum_a(m_a-1)$, the product of
+the in-cluster spaces $V_a=\{v^{(a)}\in\C^{m_a}:\sum_iv^{(a)}_i=0\}$. Write $v=(v^{(1)},\dots,v^{(s)})$.
+
+\emph{Step 1 (centre manifold and stable fibres).} Modify the vector field outside a small ball around
+$z^*$ (a cut-off) so that a global $C^k$ centre manifold $W^c=\{x=h(v)\}$, $h(v)=O(|v|^2)$, exists
+($k$ as large as we like), where $x$ denotes the stratum coordinates. In a small enough ball the
+contraction normal to $W^c$ dominates the tangential rates, so $W^c$ carries an invariant $C^1$
+foliation by stable fibres \cite{fenichel,hps}: in $C^1$ coordinates $(c,s)$, $c\in W^c$, the flow is
+$\dot c=R(c)$ (the flow on $W^c$, independent of $s$) and $s\to0$ exponentially. A trajectory that
+converges to $z^*$ is, from some integer time $n$ on, inside the ball, and its fibre base point
+$c(t)$ converges to $z^*$ as well. By Fubini in the $(c,s)$ chart it is enough to show that the set
+of base points $c\in W^c$ whose $R$-orbit converges to $z^*$ has measure zero in $W^c$; the basin is
+then a countable union over $n$ of preimages under the time-$n$ maps, which are diffeomorphisms onto
+their images.
+
+\emph{Step 2 (the flow on $W^c$).} Write $\E=H(y)$ with $y=(x,\sigma^{(a)}_2,\dots,\sigma^{(a)}_{m_a})_a$,
+$\sigma^{(a)}_k=e_k(v^{(a)})$; by Lemma~\ref{lem:resultant} $H$ is real-analytic near $y^*$ with complex
+gradient $g=2\partial H/\partial\bar y$, and $g^{(a)}_2(y^*)=0$, $g^{(a)}_3(y^*)=\beta_a:=\beta^{(a)}_3\ne0$. The
+in-cluster equation is $\dot v^{(a)}=-\eta P\sum_{k\ge2}\overline{\nabla e_k(v^{(a)})}\,g^{(a)}_k$, $P$ the projection
+onto $V_a$. On $W^c$, $y-y^*=O(|v|^2)$, so $g^{(a)}_2=O(|v|^2)$ and $g^{(a)}_3=\beta_a+O(|v|^2)$; also
+$\nabla e_2(v^{(a)})=-v^{(a)}$ and $\nabla e_k=O(|v|^{k-1})$. Hence, with $\eta=1$,
+\[
+\dot v=-\nabla F(v)+O(|v|^3),\qquad F(v)=\sum_a F_a(v^{(a)}),\quad F_a(w)=\Re\big(\overline{\beta_a}\,e_3(w)\big),
+\]
+where $\nabla$ is the real gradient on $\C^n\cong\R^{2n}$ (for holomorphic $q$, $\nabla\Re q=\overline{q'}$).
+
+\emph{Step 3 (the cubic on the sphere).} Let $S$ be the unit sphere of $\prod_aV_a$.
+\begin{itemize}
+\item \emph{No critical point of $F|_S$ has $F=0$.} At a critical point, $\nabla F(\theta)=\lambda\theta$ with $\lambda$
+real, and Euler's identity gives $3F(\theta)=\lambda$. So $F(\theta)=0$ forces $\nabla F(\theta)=0$, that is
+$P\nabla e_3(\theta^{(a)})=0$ for every $a$. Now $\partial e_3/\partial v_i=e_2(v\setminus v_i)=e_2(v)+v_i^2$ on $V_a$
+(because $e_1(v)=0$), so $P\nabla e_3(w)=0$ means that all $w_i^2$ are equal, $w_i=\pm\alpha$. With
+$\sum_iw_i=0$ and $m_a$ \emph{odd} this forces $\alpha=0$. So every block of $\theta$ vanishes, which is
+impossible on $S$.
+\item \emph{Every critical point with $F>0$ has an unstable direction.} The great circle
+$\varphi\mapsto e^{i\varphi}\theta^*$ (all clusters rotated together) gives $F(e^{i\varphi}\theta^*)=\Re(e^{3i\varphi}q)$ with
+$q=\sum_a\overline{\beta_a}e_3(\theta^{*(a)})$. The derivative at $\varphi=0$ vanishes, so $\Im q=0$, $q=F(\theta^*)$ and
+$F(e^{i\varphi}\theta^*)=F(\theta^*)\cos3\varphi$. So the spherical Hessian has an eigenvalue $\le-9F(\theta^*)<0$.
+\item $F|_S$ is real-analytic on a compact manifold, so it has finitely many critical values.
+\end{itemize}
+
+\emph{Step 4 (blow-up).} The blow-up is the idea of \cite{ahw}; their theorem needs the leading jet
+of $\E$ itself to show the saddle, which fails here because the Hessian is positive semidefinite, so we
+apply it to the flow on $W^c$. Put $v=r\theta$, $\theta\in S$, and $d\tau=r\,dt$. Then
+\[
+r'=-3rF(\theta)+O(r^2),\qquad\theta'=-\nabla_SF(\theta)+O(r),
+\]
+a $C^{k-3}$ system on $(-\epsilon,\epsilon)\times S$ for which $\{r=0\}$ is invariant and carries the
+gradient flow of $F|_S$. Take a base orbit with $v(t)\to0$, $v\ne0$. Since $|r'|\le Cr$, $r$ cannot
+reach $0$ in finite $\tau$, so $\tau\to\infty$. Its $\omega$-limit set $\Omega$ is compact, connected,
+invariant and internally chain transitive \cite{conley}, and lies in $\{r=0\}$. For a gradient flow
+whose critical values are finite the chain-recurrent set is the critical set, so $\Omega$ consists of
+critical points, and $F$ is constant on $\Omega$ (a connected set on which $F$ takes finitely many
+values). That value is not $0$ (Step 3), and it is not negative, because then $r'>0$ near $\Omega$
+and $r$ could not tend to $0$. So $F|_\Omega=F_\Omega>0$, and from some $\tau_0$ on, $r'\le-F_\Omega r$, so
+$r\le Ce^{-F_\Omega\tau}$. The $\theta$-equation is then the gradient flow of the analytic function $F|_S$
+plus a perturbation that decays exponentially in $\tau$; by the \L{}ojasiewicz inequality such an orbit
+converges to a single point \cite{chill}. So $(r,\theta)\to(0,\theta^*)$ with $\theta^*$ critical and
+$F(\theta^*)>0$.
+
+At $(0,\theta^*)$ the linearisation is block triangular with eigenvalues $-3F(\theta^*)$ and minus the
+eigenvalues of the spherical Hessian, one of which is $\ge9F(\theta^*)>0$. The set $C_+$ of such points is
+compact (it is a union of components of the critical set, on which $F$ is bounded below by a
+positive constant). Cover it by finitely many neighbourhoods $B_p$ given by the centre-stable manifold
+theorem \cite{shub}: every orbit that stays in $B_p$ forever lies in a $C^1$ submanifold
+$W^{cs}_p$ of dimension $\le d-1$. Our orbit converges to a point of some $B_p$, so it eventually stays
+in $B_p$. As in Theorem~\ref{thm:ae-vieta} (and \cite{panageas} for non-isolated critical points), the
+set of such base points is a countable union of diffeomorphic preimages of the finitely many $W^{cs}_p$,
+taken in $r>0$ where the blow-up is a diffeomorphism onto $W^c\setminus\{z^*\}$. It has measure zero in
+$W^c$. The base point $z^*$ itself contributes only its stable fibre, which has positive codimension.
+\end{proof}
+
+\begin{remark}[The triple cluster, explicitly]
+For one triple cluster, in the unitary coordinates $v_j=(w\omega^j+w'\omega^{-j})/\sqrt3$, $\omega=e^{2\pi i/3}$,
+$e_3(v)=(w^3+w'^3)/(3\sqrt3)$, and $F|_S$ has exactly 30 critical points: $w'=0,\ w^6=1$; $w=0,\ w'^6=1$; and
+$|w|=|w'|=2^{-1/2}$ with $w^3=w'^3$ real. 15 of them have $F>0$. A numerical search finds exactly these 30,
+and the smallest spherical Hessian eigenvalue at each $F>0$ point equals $-9F$
+(\texttt{proof/convergence\_checks.py}).
+\end{remark}
+
+\begin{remark}[What the theorem does not cover]
+Theorems~\ref{thm:strict}, \ref{thm:generic} and \ref{thm:monkey} leave out degenerate ghosts
+($\beta^{(a)}_2=0$ in every cluster) that (a) have a cluster of \emph{even} size $m\ge4$, (b) have a
+cluster with $\beta^{(a)}_2=\beta^{(a)}_3=0$ (for instance a pair at a degenerate ghost), or (c) have a
+singular stratum Hessian. All of them exist only for polynomials in the measure-zero set of
+Theorem~\ref{thm:generic}. In case (a), Step 3 fails exactly on the directions
+$v=\alpha(1,\dots,1,-1,\dots,-1)$ (half $+\alpha$, half $-\alpha$), where $\nabla F=0$ and the behaviour is decided by
+quartic terms that couple to the stratum. These directions lie in the diagonal where the cluster splits
+into two coincident halves, a set that the flow leaves invariant and that has measure zero. That is
+suggestive, but it is not a proof: a trajectory could approach the ghost tangentially to that set
+without lying in it.
+\end{remark}
+
+\begin{conjecture}[No ghost attracts a set of positive measure]\label{conj:ghost}
+For every coefficient vector $c$, the set of starts from which the Vieta gradient network converges
+to a ghost has Lebesgue measure zero. Equivalently, for every polynomial, almost every start
+reaches the roots.
+\end{conjecture}
+Proved: for almost every polynomial (Theorems~\ref{thm:generic} and~\ref{thm:ae-vieta}), and for every
+polynomial whose ghosts are strict saddles or odd-cluster degenerate ghosts with nonsingular stratum
+Hessian (Theorem~\ref{thm:monkey}). Evidence for the remaining cases is in Section~\ref{sec:ghostnum}.
+
+\begin{theorem}[Almost every start reaches the roots]\label{thm:ae-vieta}
+If every ghost of the Vieta energy is a strict saddle (by Theorem~\ref{thm:generic} this holds for
+almost every coefficient vector $c$; it also holds whenever the only ghosts are single-pair ghosts), then the set of starts $z_0\in\C^N$ from which the gradient network converges
+to a ghost has Lebesgue measure zero. Every other start converges to an ordering of the roots of $p$.
+\end{theorem}
+\begin{proof}
+At a strict saddle the linearisation $-\eta H$ has at least one positive eigenvalue. By the
+center-stable manifold theorem \cite{shub}, there is a neighbourhood $B$ of the saddle and a $C^1$
+submanifold $W\subset B$ of dimension at most $2N-1$ that contains every point whose forward orbit
+stays in $B$. The set of ghosts in a sublevel set is compact; cover it by such neighbourhoods and
+take a countable subcover (Lindel\"of), as in \cite{panageas}. A trajectory that converges to a
+ghost (Theorem~\ref{thm:conv}) eventually stays in one $B_i$, so $z(n)\in W_i$ for some integer $n$,
+that is $z_0\in\varphi_{-n}(W_i)$. This is a countable union of images of measure-zero sets under
+the diffeomorphisms $\varphi_{-n}$, so it has measure zero.
+\end{proof}
+
+\section{Numerical check of the ghost analysis}\label{sec:ghostnum}
+Ghosts are found by running the gradient flow \emph{restricted} to a stratum (integrating only the
+distinct cluster values) until $\lVert J^Hf\rVert<10^{-11}\lVert c\rVert$. In full coordinates this
+fails instructively: the ODE solver's rounding breaks the symmetry $z_1=z_2$ at the $10^{-16}$ level,
+and because the ghost is unstable the neurons separate and run to the roots. At each ghost we
+compute the full $2N\times2N$ real Hessian by central differences of the exact gradient.
+
+\begin{itemize}
+\item 324 ghosts: $N=3,4,5,6,8,10,12$, coincidence patterns (2), (3), (4), (5), (6), (2,2), (3,2),
+(2,2,2), random complex and random real coefficients, 6 random stratum starts each.
+\item All 324 are strict saddles. In every case the number of negative Hessian eigenvalues is
+exactly $\sum_a(m_a-1)$, as Theorem~\ref{thm:strict} predicts when every $\beta^{(a)}_2\ne0$. No degenerate
+saddle appeared.
+\item For the 84 single-pair ghosts, the Hessian on the plane $(v,-v,0,\dots)$ has eigenvalues
+$\pm|\gamma|$ to a relative error of $2\times10^{-10}$ (finite-difference accuracy), with $|\gamma|\ge0.036$.
+\item The ghosts are genuine: $\lVert f\rVert/\lVert c\rVert\ge0.045$ at every one of them, and
+$\lVert J^Hf\rVert\le10^{-11}\lVert c\rVert$.
+\end{itemize}
+Script: \texttt{cvhn\_ghosts.py}; data: \texttt{output/ghosts.json}.
+
+\paragraph{Degenerate ghosts, built on purpose.} The proof of Theorem~\ref{thm:generic} is also a
+recipe. Take $z^*=(u,u,u,z_4,\dots,z_N)$ with $u=0.3+0.4i$ and random $z_4,\dots,z_N$, pick $f$ of norm
+$0.05$ orthogonal to the stratum columns and to $d_1$, and set $c=e(z^*)-f$. For $N=5,6,8$:
+\begin{itemize}
+\item $\lVert J^Hf\rVert\le4\times10^{-15}$ and $|\beta_2|\le10^{-16}$, while $|\beta_3|=0.052,\ 0.066,\ 0.012$;
+\item the Hessian has exactly $4=2(m-1)$ zero eigenvalues and \emph{no} negative eigenvalue, so
+these are genuine degenerate (monkey) saddles, not strict saddles. The stratum Hessian is positive
+definite, so Theorem~\ref{thm:monkey} applies to all three;
+\item 150 starts at each distance $10^{-2},10^{-1},1$ from $z^*$ (1350 runs in all): every one
+converged to the roots of $p$, none to the ghost.
+\end{itemize}
+Script: \texttt{cvhn\_extras.py ghost}; data: \texttt{output/extras\_ghost.json}.
+
+\paragraph{Beyond Theorem~\ref{thm:monkey}.} The same recipe, with $f$ orthogonal to $d_a$ for every cluster,
+builds degenerate ghosts with a 4-neuron cluster ($N=6,8$), a 5-neuron cluster ($N=7$) and two triple
+clusters ($N=7,8$). In all five, $\lVert J^Hf\rVert\le10^{-13}$, $|\beta_2|\le10^{-16}$, every $\beta_3\ne0$, the
+Hessian has exactly $2\sum_a(m_a-1)$ zero eigenvalues and no negative one, and the stratum Hessian is
+positive definite. Theorem~\ref{thm:monkey} covers the 5-cluster and the two-triple cases; the
+4-cluster cases are the open case (a). From 150 starts at each distance $10^{-3},10^{-2},10^{-1},1$
+(3000 runs), every start reached the roots and none the ghost. For the 4-cluster ghost at $N=6$ we also
+started on the directions where the proof fails, $v=r\alpha(1,1,-1,-1)$ with $|\alpha|=1$, $r=0.01,0.1$, plus
+random perturbations of size $10^{-8}$ and $10^{-5}$: all 200 runs reached the roots. Scripts:
+\texttt{cvhn\_extras.py ghost2}, \texttt{proof/flat\_direction\_check.py}; data:
+\texttt{output/extras\_ghost2.json}, \texttt{output/extras\_ghost2\_flat.json}.
+
+
+\section{A preconditioned network}\label{sec:precond}
+
+The scaling study showed that the gradient network slows down like $1/\sigma_{\min}(J)^2$, and
+$\sigma_{\min}(J)$ collapses for clustered or Wilkinson-type roots. The standard cure is to
+precondition the gradient with a positive-definite matrix:
+\begin{equation}\label{eq:lm}
+\dot z=-\eta\,(J^HJ+\mu I)^{-1}J^Hf,\qquad \mu=\mu(z)\ge0 .
+\end{equation}
+
+\begin{theorem}[Lyapunov for the preconditioned network]\label{thm:lm}
+Let $\mu(z)>0$ wherever $f(z)\ne0$ (for example $\mu=\lVert f\rVert^2\lVert J\rVert_F^2/\lVert c\rVert^2$,
+the choice in the code). Then along \eqref{eq:lm}
+\[
+\dot\E=-\eta\,g^H(J^HJ+\mu I)^{-1}g\le0,\qquad g=J^Hf ,
+\]
+with equality only at equilibria of the original network. The equilibria are the same, and at each
+one the linearisation $-\eta(J^HJ+\mu I)^{-1}H$ has the same number of eigenvalues with positive real part as
+$-\eta H$. So Theorems~\ref{thm:conv} and~\ref{thm:ae-vieta} hold unchanged, and every
+strict-saddle ghost is unstable (Lyapunov's indirect method).
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:chain} gives $\dot\E=\Re(g^H\dot z)$ (since $\partial\E/\partial\bar z=\tfrac12g$), and
+$M=J^HJ+\mu I$ is Hermitian positive definite, so $g^HM^{-1}g>0$ for $g\ne0$. In real coordinates the
+flow is $-\eta\tilde M^{-1}\nabla\E$ with $\tilde M$ symmetric positive definite: a gradient flow in a
+Riemannian metric. $\tilde M$ is positive definite and bounded on compact sets except at roots
+where $J$ is singular (multiple roots of $p$), so the descent direction satisfies the angle
+condition there, and \L{}ojasiewicz's argument gives convergence to a single point \cite{absil-mahony}. $\tilde M^{-1}H$ is similar to $\tilde M^{-1/2}H\tilde M^{-1/2}$, which by
+Sylvester's law of inertia has the same inertia as $H$.
+\end{proof}
+
+\paragraph{The limit $\mu\to0$: continuous Weierstrass.} Where $J$ is invertible,
+$J^{-1}f$ has a closed form:
+\[
+(J^{-1}f)_i=\frac{p(z_i)}{a_N\prod_{j\ne i}(z_i-z_j)} .
+\]
+Proof: with the sign map, $Jw=f$ says $-\sum_iw_i\prod_{j\ne i}(x-z_j)=\prod_j(x-z_j)-p(x)/a_N$, an identity
+between polynomials of degree $<N$. Both sides agree as polynomials iff they agree at the $N$ distinct
+points $x=z_i$, where it reads $-w_i\prod_{j\ne i}(z_i-z_j)=-p(z_i)/a_N$. (Numerical check: $10^{-15}$.)
+so the $\mu=0$ network is
+\begin{equation}\label{eq:w}
+\dot z_i=-\eta\,\frac{p(z_i)}{a_N\prod_{j\ne i}(z_i-z_j)} ,
+\end{equation}
+the continuous-time version of the Weierstrass (Durand--Kerner) iteration. Each neuron needs only
+$p$ at its own state and its differences to the other neurons, which costs $O(N^2)$ per step with no
+linear solve.
+
+\begin{theorem}[Exact solution of the Weierstrass network]\label{thm:w}
+Along \eqref{eq:w}, $f(z(t))=f(z_0)e^{-\eta t}$, so $\E(t)=\E(z_0)e^{-2\eta t}$ exactly, for every
+polynomial, however ill-conditioned. Equivalently, the neurons are at every time the roots of
+\[
+P_t(x)=\hat p(x)+e^{-\eta t}\big(q_0(x)-\hat p(x)\big),\qquad \hat p=p/a_N,\quad q_0=\prod_i(x-z_{0,i}),
+\]
+a homotopy from the start polynomial to $p$. If $p$ has simple roots, then for almost every start
+$z_0$ the solution exists for all $t\ge0$ and converges to the roots of $p$.
+\end{theorem}
+\begin{proof}
+$\dot f=J\dot z=-\eta f$. The coefficients of $\prod(x-z_i(t))$ are $c+f(t)$, which gives $P_t$. The flow
+is defined as long as the neurons stay distinct, that is, as long as the discriminant
+$D(\varepsilon)$ of $\hat p+\varepsilon(q_0-\hat p)$ is nonzero for $\varepsilon=e^{-\eta t}\in(0,1]$.
+$D$ is a polynomial in $(\varepsilon,z_0)$ that is not identically zero (at $\varepsilon=0$ it is the
+discriminant of $\hat p$). Its zero set is a complex hypersurface of real dimension $2N$ in
+$\C\times\C^N$; intersected with $\varepsilon\in(0,1]$ real it has real dimension at most $2N-1$, so its
+projection to the $z_0$-space has measure zero. Off that set the roots of $P_t$ are distinct for all
+$t$ and depend continuously, indeed analytically, on $\varepsilon$, and at $\varepsilon=0$ they are the roots of $p$.
+\end{proof}
+
+So the Weierstrass network removes the conditioning bottleneck in \emph{network time}: reaching
+$\E\le\epsilon$ takes $t=\frac{1}{2\eta}\ln(\E_0/\epsilon)$, independent of $N$ and of $\sigma_{\min}(J)$.
+What it cannot remove is the sensitivity of the roots themselves: at $\varepsilon=e^{-t}$ the neurons are the
+roots of a polynomial whose coefficients are a relative $\varepsilon$ away from $p$'s, so each root is accurate
+to about $\kappa(r)\varepsilon$. Near-collisions along the homotopy make the right-hand side large and the
+\emph{simulation} stiff, but they do not change $t$.
+
+\begin{remark}[Starts on a circle]
+For $q_0=x^N-\rho^Ne^{iN\theta_0}$ (neurons equally spaced on $|z|=\rho$, the Aberth/Durand--Kerner
+start), $q_0$ has no roots near the origin. This avoids the flat region of the energy near $0$ that
+slowed the disc starts on $z^N-1$ in the scaling study.
+\end{remark}
+
+\section{Discrete time, analog noise and weight precision}\label{sec:hardware}
+These results concern a network built in hardware or run as an iteration. They use the
+linearisation at a simple root $r$, where $f(r)=0$: there $\partial(J^Hf)/\partial\bar z=(\partial J^H/\partial\bar z)f=0$, so
+the linearisation is \emph{complex}-linear.
+
+\begin{proposition}[Largest step]\label{prop:step}
+Near a simple root:
+\begin{enumerate}
+\item Gradient network, $z\leftarrow z-hJ^Hf$: the linearisation is $I-hJ^HJ$, so it is locally stable
+iff $0<h<2/\sigma_{\max}(J)^2$, and then contracts at best by $1-2\sigma_{\min}^2/\sigma_{\max}^2$ per step,
+about $\tfrac12\mathrm{cond}(J)^2\ln(1/\epsilon)$ steps.
+\item Weierstrass network, $z\leftarrow z-hW(z)$ with $W=J^{-1}f$: the linearisation is $(1-h)I$, for
+\emph{every} polynomial with simple roots. Stable iff $0<h<2$; at $h=1$ (Durand--Kerner) the
+convergence is quadratic.
+\item One neuron, $z\leftarrow z-h\,\overline{p'(z)}p(z)$: the linearisation at a root is
+$\delta\mapsto(1-h|p'(r)|^2)\delta$, so a fixed step must satisfy $h<2/\max_r|p'(r)|^2$ to make every
+root attracting.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+At a simple root $f=0$, so the derivative of $J^Hf$ is $J^HJ$ (the term $(\partial J^H)f$ vanishes),
+and the derivative of $W=J^{-1}f$ is $J^{-1}J=I$. The derivative of $\overline{p'}p$ at a root is
+$\delta\mapsto\overline{p'(r)}p'(r)\delta$. A linear iteration $\delta\leftarrow(I-hA)\delta$ with
+$A$ Hermitian positive definite is stable iff $|1-h\lambda|<1$ for every eigenvalue $\lambda$, that is
+$0<h<2/\lambda_{\max}$; the best rate is $(\lambda_{\max}-\lambda_{\min})/(\lambda_{\max}+\lambda_{\min})$, at
+$h=2/(\lambda_{\max}+\lambda_{\min})$. For $W$ the derivative of the Newton-type correction vanishes at
+$h=1$, which gives quadratic convergence.
+\end{proof}
+Checked on 42 polynomials: for the gradient network ($N\le10$) the bound is sharp in all 14 tested
+cases ($h=0.9\cdot2/\sigma_{\max}^2$ contracts, $1.1\cdot2/\sigma_{\max}^2$ does not); the discrete
+Weierstrass network converged from circle starts for $h=0.5$ in 42/42 cases, $h=1$ and $1.5$ in 41/42,
+$h=1.9$ in 39/42, $h=2.1$ in 0/42, with the fewest iterations at $h=1$. The one-neuron bound is
+useless at scale: $2/\max|p'|^2$ is as small as $10^{-150}$ for random $N=20$ to $100$ polynomials.
+The local result for the Weierstrass network does not give global convergence of the iteration,
+and none can be proved, because it is false: Reinke, Schleicher and Stoll \cite{rss} proved that
+the Weierstrass (Durand--Kerner) iteration is not generally convergent. For every degree $N\ge3$
+there are open sets of polynomials (for example all cubics near $z^3+z+180$) with attracting
+period-4 cycles, so an open set of starts never converges. For almost every polynomial of degree
+$\ge3$ there are also orbits that escape to infinity. In our runs, one random real $N=100$ case
+diverged in the first steps for $h\ge1$. The continuous network has neither problem
+(Theorem~\ref{thm:w}).
+
+\begin{proposition}[Noise floor]\label{prop:noise}
+Add white noise of strength $\sigma$ to the state, $dz=-F(z)\,dt+\sigma\,dB$ with $\mathbb E|dB_i|^2=dt$.
+Near a simple root the error is an Ornstein--Uhlenbeck process with drift matrix $A=F'(r)$, and its
+stationary covariance $\Sigma$ solves $A\Sigma+\Sigma A^H=\sigma^2I$. Hence the rms error is
+\[
+\text{Weierstrass: }\ \sigma\sqrt{N/2}\quad(A=I),\qquad\text{gradient: }\ \sigma\sqrt{\tfrac12\operatorname{tr}(J^HJ)^{-1}}\quad(A=J^HJ).
+\]
+\end{proposition}
+The Weierstrass floor does not depend on the polynomial; the gradient floor grows like
+$1/\sigma_{\min}(J)$, up to $10^{21}\sigma$ for the clustered $N=100$ polynomials. Euler--Maruyama runs
+agree with the prediction to within 10\%, except one cluster case at $\sigma=10^{-3}$, where the noise is
+as large as the root spacing and the linearisation no longer applies.
+\begin{proof}[Proof of Proposition~\ref{prop:noise}]
+For $dw=-Aw\,dt+\sigma dB$ with $A$ stable, $\Sigma(t)=\mathbb E\,ww^H$ satisfies
+$\dot\Sigma=-A\Sigma-\Sigma A^H+\sigma^2I$ (It\^o), whose stationary solution solves the Lyapunov
+equation above. For $A=I$, $\Sigma=\tfrac{\sigma^2}2I$; for Hermitian $A=J^HJ$, $\Sigma=\tfrac{\sigma^2}2A^{-1}$
+(check: $A\Sigma+\Sigma A=\sigma^2I$). The mean squared error is $\operatorname{tr}\Sigma$. This is the
+linearised (small-noise) result; it holds to first order in $\sigma$.
+\end{proof}
+
+\begin{proposition}[Weight precision]\label{prop:quant}
+If the coefficients (the network's weights) are stored with $b$ mantissa bits, every network above
+converges to the roots of the stored polynomial, whatever its dynamics. To first order each root moves
+by at most $\kappa(r)\,|r|\,2^{-b}$, with $\kappa(r)=\sum_k|a_k||r|^k/(|r||p'(r)|)$.
+\end{proposition}
+On the 138 scaling polynomials, the measured error divided by $\kappa_{\max}2^{-b}$ has median 0.14 and
+maximum 0.40 for random coefficients at every $b$. Random polynomials need about 24 bits for root
+errors below $10^{-6}$; Wilkinson $N\ge15$ and most clusters do not reach that even with 32 bits. So
+preconditioning removes the conditioning from the \emph{dynamics} and from state noise, but not from
+the weights: precision is the hardware limit.
+\begin{proof}[Proof of Proposition~\ref{prop:quant}]
+Every equilibrium analysis above applies verbatim to the stored coefficients, so the networks
+converge to the roots of the stored polynomial $\tilde p$. Rounding each real and imaginary part to
+$b$ bits gives $|\tilde a_k-a_k|\le2^{-b}|a_k|$. At a simple root, the implicit function theorem
+applied to $p(r)=0$ gives $\delta r=-\sum_k\delta a_k r^k/p'(r)+O(2^{-2b})$, so
+$|\delta r|\le2^{-b}\sum_k|a_k||r|^k/|p'(r)|=\kappa(r)|r|2^{-b}$ to first order.
+\end{proof}
+Script: \texttt{cvhn\_extras.py step|noise|quant}.
+
+\section{General square holomorphic systems}\label{sec:general}
+Everything above used one structural fact: $f$ is \emph{holomorphic}. This section proves the
+corresponding results for any square system. Let $F:\C^n\to\C^n$ be holomorphic with
+$\det J\not\equiv0$, $c\in\C^n$, $f=F(z)-c$, $\E_c=\tfrac12\lVert f\rVert^2$, and consider the flow
+$\dot z=-J^Hf$. A \emph{ghost} is an equilibrium with $f\ne0$. Ghosts lie on $\Sigma=\{\det J=0\}$,
+and at a ghost $f\in K(z):=(\operatorname{range}J)^\perp$. Write $T=D^2F(z)$ for the symmetric
+second derivative, so $T[v,w]\in\C^n$.
+
+\begin{theorem}[Hessian at a ghost]\label{thm:G1}
+At a ghost $z^*$, with $Q_f(w)=f^HT[w,w]$ (a complex quadratic form in $w$),
+\[
+\E_c(z^*+w)=\E_c(z^*)+\tfrac12\Re Q_f(w)+\tfrac12\lVert Jw\rVert^2+O(\lVert w\rVert^3).
+\]
+Consequently the real Hessian has at least $\rho$ negative eigenvalues, where $\rho$ is the complex
+rank of $Q_f$ restricted to $\ker J$. In particular $z^*$ is a strict saddle unless
+$f^HT[v,w]=0$ for all $v,w\in\ker J$.
+\end{theorem}
+\begin{proof}
+Taylor: $F(z^*+w)-c=f+Jw+\tfrac12T[w,w]+O(\lVert w\rVert^3)$, and $\Re(f^HJw)=\Re((J^Hf)^Hw)=0$.
+On $\ker J$ the Hessian is therefore the real quadratic form $\Re Q_f$. A complex symmetric $r\times r$
+matrix of rank $\rho$ can be written $U^T\mathrm{diag}(s_1,\dots,s_\rho,0,\dots)U$ with $U$ unitary and $s_i>0$
+(Takagi), and $\Re(s\,w^2)$ has eigenvalues $\pm s$; so $\Re Q_f|_{\ker J}$ has exactly $\rho$ negative
+eigenvalues. By Courant--Fischer, the full Hessian has at least as many.
+\end{proof}
+
+Theorem~\ref{thm:strict} is the special case $F=e$: for in-cluster directions, $Q_f$ is the form
+$\overline{\beta^{(a)}_2}e_2(v_a)$ up to a constant, of rank $m_a-1$.
+
+\paragraph{Degenerate ghosts and a tameness condition.} By Theorem~\ref{thm:G1}, a ghost that is not
+a strict saddle has $f\ne0$ in
+\[
+D(z):=K(z)\cap N(z)^\perp,\qquad N(z)=\operatorname{span}\{T[v,w]:v,w\in\ker J(z)\}.
+\]
+Let $\delta(z)=\dim_\C D(z)$; it is $r$ minus the rank of the intrinsic second derivative
+$\ker J\times\ker J\to\operatorname{coker}J$, where $r$ is the corank of $J(z)$.
+
+\begin{definition}
+$F$ is \emph{tame} if for every $j\ge1$ the set $\Sigma_{(j)}=\{z\in\Sigma:\delta(z)=j\}$ has complex
+dimension at most $n-1-j$ (it is constructible for polynomial $F$, analytic-constructible in general).
+\end{definition}
+
+\begin{theorem}[Generic right-hand sides]\label{thm:G2}
+If $F$ is tame, then for almost every $c\in\C^n$ every ghost of $\E_c$ is a strict saddle.
+\end{theorem}
+\begin{proof}
+If $\E_c$ has a ghost that is not a strict saddle at $z\in\Sigma_{(j)}$, then $c=F(z)-f$ with
+$0\ne f\in D(z)$. The pairs $(z,f)$ with $z\in\Sigma_{(j)}$, $f\in D(z)$ form a set of complex dimension at
+most $(n-1-j)+j=n-1$, a countable union of manifolds of real dimension $\le2n-2$; its image under the
+smooth map $(z,f)\mapsto F(z)-f$ has measure zero. Take the union over $j=1,\dots,n$.
+\end{proof}
+
+\begin{theorem}[Almost every start finds a solution]\label{thm:G3}
+If $F$ is tame and proper, then for almost every $c$, the flow $\dot z=-J^H(F(z)-c)$ converges from
+almost every start $z_0$ to a solution of $F(z)=c$.
+\end{theorem}
+\begin{proof}
+Properness makes the sublevel sets of $\E_c$ compact, so trajectories are bounded; $\E_c$ is
+real-analytic, so each trajectory converges to one equilibrium (\L{}ojasiewicz, as in
+Theorem~\ref{thm:conv}). By Theorem~\ref{thm:G2}, for almost every $c$ every ghost is a strict saddle.
+The set of starts converging to the (possibly non-isolated) strict saddles has measure zero by the
+centre-stable manifold theorem and a countable cover \cite{panageas}. All other limits are solutions.
+\end{proof}
+
+\begin{proposition}[Who is tame]\label{prop:G4}
+\begin{enumerate}
+\item The Vieta map $e$ is tame and proper. So Theorem~\ref{thm:generic} is the case $F=e$ of
+Theorem~\ref{thm:G2}.
+\item For polynomial maps of degree $d\ge2$, the maps whose coefficients lie outside a set of measure
+zero are tame and proper. Hence, for almost every square polynomial system $F(z)=0$ of degree $\ge2$
+(the constant term is part of the coefficients), the flow of $\tfrac12\lVert F\rVert^2$ reaches a solution
+from almost every start.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+1. On the stratum with $K$ distinct values and $s$ clusters of size $\ge2$, $r=n-K$. For in-cluster
+$v,w$ in different clusters, $T[v,w]=0$ (each column pair contributes the same polynomial and
+$\sum_iv_i=\sum_jw_j=0$); within cluster $a$, $T[v,w]$ is a multiple of $d_a$. So $N$ projects onto
+$\operatorname{span}\{d_a\}$, which has dimension $s$ modulo $\operatorname{range}J$ (proof of
+Theorem~\ref{thm:generic}); hence $\delta=r-s$, and the stratum has dimension $K=n-r\le n-1-\delta$ because
+$s\ge1$. Properness: the roots are bounded in terms of the coefficients.
+
+2. Adding all polynomials of degree $\le2$ to $F$ moves its 2-jet at any point onto every 2-jet, so
+the map (coefficients, $z$) $\mapsto j^2F(z)$ is a submersion. By the parametric transversality theorem
+(with Sard's theorem, the exceptional coefficients have measure zero), $j^2F$ is transverse to the
+Boardman strata of 2-jets: $\Sigma^r$ (corank $r$) has codimension $r^2$, and in $\Sigma^1$ the non-fold
+points $\Sigma^{1,1}$, where the intrinsic second derivative vanishes, have codimension 2. Corank 1 with
+$\delta=1$ is exactly $\Sigma^{1,1}$, of dimension $n-2$. Corank $r\ge2$ has dimension $n-r^2\le n-1-r\le
+n-1-\delta$. So $F$ is tame. Properness holds when the top-degree parts have no common zero besides
+$0$, which fails only on the zero set of a resultant.
+\end{proof}
+
+\begin{example}[Why tameness is needed, and why it is probably not needed]
+For $F(z_1,z_2)=(z_1,z_2^3)$, $\Sigma=\{z_2=0\}$ and $\delta=1$ on all of $\Sigma$, so $F$ is not tame,
+and for every $c$ with $c_2\ne0$ the point $(c_1,0)$ is a ghost that is not a strict saddle (a
+monkey saddle of $\tfrac12\lvert z_2^3-c_2\rvert^2$). Its basin is still null: in $z_2$ it is the
+one-variable case, where only three rays converge to the ghost. Theorem~\ref{thm:monkey} is the
+same phenomenon in several variables.
+\end{example}
+
+\begin{conjecture}[Holomorphic least squares has no bad basins]\label{conj:general}
+Let $F:\C^n\to\C^n$ be holomorphic and proper with $\det J\not\equiv0$. For every $c$, the set of starts
+from which $\dot z=-J^H(F(z)-c)$ converges to a ghost has measure zero.
+\end{conjecture}
+Proved: for almost every $c$ when $F$ is tame (Theorem~\ref{thm:G3}); for $n=1$ (Section~\ref{sec:one}
+argument: a ghost is a $k$-fold monkey saddle whose basin is a finite union of curves); and for the
+Vieta map at odd-cluster ghosts (Theorem~\ref{thm:monkey}). Conjecture~\ref{conj:ghost} is the case
+$F=e$.
+
+The contrast with real variables is sharp: for real polynomial systems in real variables, the
+gradient flow of $\tfrac12\lVert F\rVert^2$ routinely stops at spurious local minima (numerics below).
+Theorem~\ref{thm:G1} is the reason the complex flow does not: at a complex ghost, the second-order term
+along $\ker J$ is the real part of a holomorphic quadratic, which always takes both signs. A related
+observation for complex quadratic networks is in \cite{liu}.
+
+\paragraph{Numerical check.} Random square polynomial systems with complex coefficients, $n=2,3,4$,
+degree 2 and 3, 30 systems: Newton's method on $\nabla\E_c=0$ from 300 starts each found 670 ghosts.
+All have corank 1, $Q_f\ne0$ on $\ker J$, and at least one negative Hessian eigenvalue, as
+Theorem~\ref{thm:G1} predicts. Gradient flow from 40 random starts on 16 systems: 640 of 640 complex
+runs reached a solution. On the same systems with real coefficients, in real variables, with a
+right-hand side chosen so that a real solution exists, only 414 of 640 runs reached a solution, and
+154 stopped at a spurious local minimum. Script: \texttt{cvhn\_general.py}; data:
+\texttt{output/general.json}.
+
+\section{What is proved, and what is not}
+
+\begin{center}
+\begin{tabular}{p{6.2cm}p{3.4cm}p{4.6cm}}
+\hline
+Statement & One neuron & Vieta network\\\hline
+$\E$ is a Lyapunov function, $\dot\E=-\eta\lVert J^Hf\rVert^2$ & proved & proved\\
+Bounded, global, converges to one equilibrium & proved & proved\\
+Every stable equilibrium is a root; ghosts unstable & proved & proved\\
+Converges to a root from every start & \textbf{false} (start at a critical point) & \textbf{false} (two equal neurons)\\
+Ghosts are strict saddles & yes if $p''(c)\ne0$ (a simple critical point; the exceptional set is explicit anyway) & proved for single-pair ghosts; in general iff some $\beta_2^{(a)}\ne0$; all 324 ghosts found numerically are\\
+Converges to a root from almost every start & proved, exceptional set = finitely many curves & proved for almost every $p$ (Theorem~\ref{thm:generic}); for the exceptional $p$ the ghost can be a degenerate saddle\\
+Degenerate (monkey-saddle) ghosts & --- & exist (explicit examples); only for a measure-zero set of $p$; odd-size clusters attract a null set (Theorem~\ref{thm:monkey}); even-size clusters open (Conjecture~\ref{conj:ghost}); none of 4550 starts reached one\\
+Discrete Weierstrass from every start & --- & \textbf{false} in general \cite{rss}; locally stable for $0<h<2$\\
+\multicolumn{3}{p{14.6cm}}{\emph{General square holomorphic systems (Section~\ref{sec:general}):} ghosts are strict saddles unless $f^HD^2F[\ker J,\ker J]=0$ (proved); for tame proper $F$ and almost every $c$, almost every start reaches a solution (proved); this covers almost every square polynomial system of degree $\ge2$ and the Vieta map (proved); every $c$, every proper $F$: Conjecture~\ref{conj:general}.}\\
+Largest stable step, noise floor & $2/\max|p'|^2$ & $2/\sigma_{\max}^2$; floor $\propto1/\sigma_{\min}$\\
+Exponential rate near simple roots & $|p'(r)|^2$ & $\sigma_{\min}(J)^2$\\
+Preconditioned network \eqref{eq:lm} & --- & same Lyapunov and convergence results\\
+Weierstrass limit \eqref{eq:w} & --- & exact: $\E=\E_0e^{-2\eta t}$; roots reached from almost every start; discrete step $0<h<2$; noise floor $\sigma\sqrt{N/2}$\\\hline
+\end{tabular}
+\end{center}
+
+Everything in the table is proved, except the following, which is open (Conjecture~\ref{conj:ghost}):
+a degenerate ghost with a cluster of even size $\ge4$, a cluster with $\beta_2=\beta_3=0$, or a singular
+stratum Hessian
+(Remark after Theorem~\ref{thm:monkey}). Such ghosts only exist for polynomials in a set of measure zero
+(Theorem~\ref{thm:generic}); for those polynomials we have not proved that the ghost's basin has
+measure zero. Two statements one might hope to prove are false: convergence to a root from
+\emph{every} start (a start at a critical point of $p$, or two equal neurons), and global convergence of
+the discrete Weierstrass iteration \cite{rss}.
+
+\begin{remark}[Hopfield form with a leak]
+This note treats the gradient form \eqref{eq:flow} that the simulation integrates. If the network is
+written in Hopfield form with internal state $u$, activation $z=g(u)$ and a leak term $-u/R$, the
+Lyapunov function must include the leak contribution $\frac1R\sum_j\int^{z_j}g^{-1}$ (and $g$ must be
+monotone in the appropriate complex sense); without it $\dot\E\le0$ does not follow. That is the
+missing leak term flagged in the reading guide.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{loj} S.~\L{}ojasiewicz, \emph{Sur les trajectoires du gradient d'une fonction analytique},
+Seminari di Geometria, Bologna, 1984, 115--117.
+\bibitem{absil-mahony} P.-A.~Absil, R.~Mahony, B.~Andrews, Convergence of the iterates of descent
+methods for analytic cost functions, \emph{SIAM J.\ Optim.} 16 (2005) 531--547.
+\bibitem{absil-kurdyka} P.-A.~Absil, K.~Kurdyka, On the stable equilibrium points of gradient
+systems, \emph{Systems \& Control Letters} 55 (2006) 573--577.
+\bibitem{liu} X.~Liu, Neural networks with complex-valued weights have no spurious local minima,
+arXiv:2103.07287 (2021).
+\bibitem{ahw} E.~M.~Achour, U.~L.~Hryniewicz, M.~Westdickenberg, Avoidance of non-strict saddle points by
+blow-up, arXiv:2511.23268 (2025).
+\bibitem{rss} B.~Reinke, D.~Schleicher, M.~Stoll, The Weierstrass--Durand--Kerner root finder is not
+generally convergent, \emph{Math.\ Comp.} 92 (2023); arXiv:2004.04777.
+\bibitem{fenichel} N.~Fenichel, Asymptotic stability with rate conditions, \emph{Indiana Univ.\ Math.\ J.}
+23 (1974) 1109--1137.
+\bibitem{hps} M.~W.~Hirsch, C.~C.~Pugh, M.~Shub, \emph{Invariant Manifolds}, Lecture Notes in Math.\ 583,
+Springer, 1977.
+\bibitem{chill} R.~Chill, M.~A.~Jendoubi, Convergence to steady states in asymptotically autonomous
+semilinear evolution equations, \emph{Nonlinear Anal.} 53 (2003) 1017--1039.
+\bibitem{conley} C.~Conley, \emph{Isolated Invariant Sets and the Morse Index}, CBMS 38, AMS, 1978.
+\bibitem{shub} M.~Shub, \emph{Global Stability of Dynamical Systems}, Springer, 1987
+.
+\bibitem{panageas} I.~Panageas, G.~Piliouras, Gradient descent only converges to minimizers:
+non-isolated critical points and invariant regions, \emph{ITCS} 2017.
+\bibitem{gunning} R.~C.~Gunning, \emph{Introduction to Holomorphic Functions of Several Variables},
+Vol.~II: Local Theory, Wadsworth \& Brooks/Cole, 1990.
+\end{thebibliography}
+\end{document}

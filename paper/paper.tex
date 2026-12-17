@@ -1,0 +1,886 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathcal{E}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\coker}{coker}
+
+\title{Gradient Descent on Complex Polynomial Systems:\\
+Why Complex-Valued Hopfield Networks Find the Roots}
+\author{Prem K. Kalra\\ {\small Director, Dayalbagh Educational Institute, Agra, India}\\ {\small Former Director, Indian Institute of Technology Jodhpur}\\ {\small Professor, Indian Institute of Technology Kanpur}
+\and Saumya Roy\\ {\small KTH Royal Institute of Technology, Stockholm, Sweden}
+\and Deepak Mishra\\ {\small Indian Institute of Space Science and Technology, Thiruvananthapuram, India}}
+\date{Draft, December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A complex-valued Hopfield network can solve a system of equations $F(z)=c$ by gradient descent on the
+energy $\E_c=\tfrac12\lVert F(z)-c\rVert^2$, that is, by following $\dot z=-J(z)^H(F(z)-c)$, where $J$ is the
+Jacobian and $F:\C^n\to\C^n$ is complex-differentiable (holomorphic). We ask when this network can stop
+at a point that is not a solution. Every trajectory settles at one equilibrium, every local minimum
+is a solution, and the other equilibria, which we call \emph{spurious equilibria}, are unstable. We
+give a formula for the Hessian of the energy at a spurious equilibrium and show that it always has a
+direction of descent unless a certain complex quadratic form vanishes. For almost every polynomial
+system of degree at least two and almost every right-hand side, this holds at every spurious
+equilibrium, and the network reaches a solution from almost every starting point. In real variables
+the same systems often get stuck: on random test systems, 640 of 640 complex runs reached a solution,
+against 414 of 640 real runs. The solution found also depends smoothly on the starting point: the
+boundaries between the regions that lead to different solutions are smooth curves and surfaces for the
+network, but fractal for Newton's method and the Durand--Kerner iteration. We then study in detail the
+Vieta network, which finds all roots of a polynomial at once. Its spurious equilibria are the points
+where two or more neurons take the same value. We describe their Hessians, show that equilibria
+without a direction of descent exist but only for a measure-zero set of polynomials, and prove that
+when the equal neurons come in groups of odd size, such equilibria still attract only a measure-zero
+set of starting points. We conjecture that this is true in general.
+\end{abstract}
+
+\section{Introduction}
+
+Hopfield-type networks solve equations by decreasing an energy. For a system $F(z)=c$ the natural
+energy is the squared error $\E_c(z)=\tfrac12\lVert F(z)-c\rVert^2$, and the network follows the steepest
+descent direction of this energy. For a linear system $F(z)=Az$ the energy is
+$\tfrac12z^HWz-\Re(z^H\theta)+\text{const}$ with $W=A^HA$ and $\theta=A^Hc$, the classical Hopfield form. For
+a nonlinear $F$, and in particular for finding the roots of polynomials, the main question is whether
+the network can stop at an equilibrium that is not a solution.
+
+In real variables it can, and often does: for a real polynomial system, $\tfrac12\lVert F\rVert^2$ usually
+has local minima that are not solutions. This paper explains why complex variables behave differently,
+and how much. The reason is simple. At an equilibrium $z^*$ that is not a solution, the Jacobian $J$
+is singular, and if $w$ is a direction with $Jw=0$, the energy changes to second order by
+$\tfrac12\Re Q_f(w)$, where $Q_f$ is a quadratic form with complex coefficients. Rotating $w$ by a phase,
+$Q_f(e^{i\varphi}w)=e^{2i\varphi}Q_f(w)$, so the real part of a nonzero $Q_f$ is positive in some directions and
+negative in others. Hence such an equilibrium is a saddle point, with a direction in which the energy
+decreases, and the network does not stay there.
+
+\paragraph{Terminology.} An \emph{equilibrium} is a point where $J^H(F-c)=0$. A \emph{solution} is a point
+where $F=c$. A \emph{spurious equilibrium} is an equilibrium that is not a solution. A \emph{strict saddle}
+is an equilibrium at which the Hessian of the energy has at least one negative eigenvalue; gradient
+descent leaves a strict saddle from almost every nearby starting point. \emph{Almost every} means
+``outside a set of measure zero''.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A formula for the Hessian at a spurious equilibrium of any square complex system, and a lower bound
+on the number of its negative eigenvalues (Theorem~\ref{thm:hess}).
+\item A condition on the dimension of the set where $J$ is singular (Condition~(D)) under which, for
+almost every $c$, every spurious equilibrium is a strict saddle and the network reaches a solution from
+almost every start (Theorems~\ref{thm:generic-c} and~\ref{thm:ae}). Almost every square polynomial
+system of degree $\ge2$ satisfies Condition~(D) (Proposition~\ref{prop:tame}).
+\item A detailed study of the \emph{Vieta network}, which finds all roots of a polynomial in one variable
+at once. We locate its spurious equilibria, describe their Hessians (Theorem~\ref{thm:vieta-hess}),
+construct spurious equilibria with no direction of descent and show that they are exceptional
+(Theorem~\ref{thm:vieta-generic}), and prove that when they consist of groups of equal neurons of odd
+size they attract only a measure-zero set of starts (Theorem~\ref{thm:odd}).
+\item Sensitivity to the starting point: the boundaries between the regions leading to different
+solutions are smooth for the network (uncertainty exponent $\alpha\approx1$, proved for one unknown) and
+fractal for Newton's method and Durand--Kerner ($\alpha\approx0.5$--$0.74$) (Section~\ref{sec:sens}).
+\item An application to matrix inversion: a complex Hopfield network that finds the eigenvalues of a
+matrix from the traces $\operatorname{tr}(A^k)$, decides whether the matrix is invertible, and gives the
+inverse through the Vieta map and the Cayley--Hamilton theorem (Section~\ref{sec:inv}).
+\item A conjecture that no spurious equilibrium attracts a set of starts of positive measure
+(Conjecture~\ref{conj:main}), with the cases we can prove and numerical evidence for the rest.
+\end{enumerate}
+
+\paragraph{Related work.}
+That gradient descent on a real-analytic function settles at a single equilibrium is due to
+\L{}ojasiewicz \cite{loj}; that its stable equilibria are local minima is due to Absil and Kurdyka
+\cite{absil-kurdyka}. That gradient descent avoids strict saddles from almost every start follows from
+the stable manifold theorem \cite{shub}; see Lee et al.\ \cite{lee} and, for saddles that are not
+isolated, Panageas and Piliouras \cite{panageas}. For saddles without a direction of descent, Achour,
+Hryniewicz and Westdickenberg \cite{ahw} gave a criterion based on a change of coordinates around the
+saddle; we use their idea in Section~\ref{sec:odd}, where their theorem does not apply directly. Liu
+\cite{liu} showed that shallow networks with complex weights and quadratic activations have no spurious
+local minima, a special case of what we study here. In one variable the network follows the same paths
+as the continuous Newton method, which is well understood \cite{stw}. Newton's method applied to the
+Vieta system gives the Weierstrass (Durand--Kerner) iteration \cite{kerner}, which does not converge for
+every polynomial \cite{rss}. Neural root finders of a related kind were studied by Huang and coauthors
+\cite{huang}.
+
+\section{The network and what always happens}\label{sec:basic}
+
+Let $F:\C^n\to\C^n$ be holomorphic, $J=\partial F/\partial z$, $c\in\C^n$, $f(z)=F(z)-c$ and
+\begin{equation}\label{eq:flow}
+\E_c(z)=\tfrac12\lVert f(z)\rVert^2,\qquad \dot z=-J(z)^Hf(z).
+\end{equation}
+Writing $z=x+iy$ and using the Wirtinger derivative $\partial_{\bar z}=\tfrac12(\partial_x+i\partial_y)$, we get
+$\partial\E_c/\partial\bar z=\tfrac12J^Hf$, and $2\,\partial\E_c/\partial\bar z$ is the ordinary gradient of
+$\E_c$ in the real variables $(x,y)$. So \eqref{eq:flow} is ordinary gradient descent on $\E_c$, and
+\[
+\frac{d}{dt}\E_c(z(t))=2\Re\Big\langle\frac{\partial\E_c}{\partial\bar z},\dot z\Big\rangle=-\lVert J^Hf\rVert^2\le0 .
+\]
+(A common mistake is to write $\dot\E=\frac{\partial\E}{\partial z}\dot z$; this leaves out the $\bar z$ part of the
+chain rule and is not even real.)
+
+\begin{theorem}[Every trajectory settles at one equilibrium]\label{thm:conv}
+Suppose $\lVert F(z)\rVert\to\infty$ as $\lVert z\rVert\to\infty$. Then for every start the solution of
+\eqref{eq:flow} exists for all $t\ge0$, has finite length, and converges to a single equilibrium $z^*$, that
+is, $J(z^*)^Hf(z^*)=0$.
+\end{theorem}
+\begin{proof}
+The growth condition makes the sets $\{\E_c\le C\}$ bounded and closed, and $\E_c$ never increases, so the
+trajectory exists for all time and stays bounded. $\E_c$ is real-analytic, so \L{}ojasiewicz's theorem
+\cite{loj,absil-mahony} gives finite length and a single limit.
+\end{proof}
+
+If $J(z^*)$ is invertible, $J^Hf=0$ forces $f=0$, so $z^*$ is a solution. The spurious equilibria are
+therefore the points with $\det J(z^*)=0$ and $f(z^*)\ne0$; there $f(z^*)$ is orthogonal to the range of
+$J(z^*)$. We write $K(z^*)=(\range J(z^*))^\perp$.
+
+\begin{proposition}[Only solutions are stable]\label{prop:stable}
+Suppose no other point near $z^*$ has the same value $F(z^*)$. Then $z^*$ is a local minimum of $\E_c$ only if
+$f(z^*)=0$. So a spurious equilibrium with this property is unstable.
+\end{proposition}
+\begin{proof}
+A holomorphic map with this property maps every neighbourhood of $z^*$ onto a neighbourhood of $F(z^*)$
+\cite{gunning}. If $f(z^*)=w\ne0$, the image of any neighbourhood therefore contains $(1-\varepsilon)w$, so $\E_c$
+takes smaller values arbitrarily close to $z^*$. For gradient descent on a real-analytic function, stable
+equilibria are local minima \cite{absil-kurdyka}.
+\end{proof}
+
+The assumption matters: for $F(z_1,z_2)=(z_1+z_2,(z_1+z_2)^2)$, $F$ is constant along lines, and local minima
+that are not solutions do occur. Proposition~\ref{prop:stable} says that spurious equilibria are unstable;
+it does not say that few starts end there. That is the subject of the rest of the paper.
+
+\section{The Hessian at a spurious equilibrium}\label{sec:hess}
+
+\begin{theorem}[Hessian at a spurious equilibrium]\label{thm:hess}
+Let $z^*$ be a spurious equilibrium, $f=f(z^*)$, $T=D^2F(z^*)$ the second derivative of $F$, and
+$Q_f(w)=f^HT[w,w]$. Then
+\[
+\E_c(z^*+w)=\E_c(z^*)+\tfrac12\Re Q_f(w)+\tfrac12\lVert J w\rVert^2+O(\lVert w\rVert^3).
+\]
+The Hessian of $\E_c$ has at least $\rho$ negative eigenvalues, where $\rho$ is the rank of $Q_f$ on the null
+space $\ker J$. In particular $z^*$ is a strict saddle unless $f^HT[v,w]=0$ for all $v,w\in\ker J$.
+\end{theorem}
+\begin{proof}
+By Taylor's theorem $f(z^*+w)=f+Jw+\tfrac12T[w,w]+O(\lVert w\rVert^3)$, and the linear term of the energy,
+$\Re(f^HJw)=\Re((J^Hf)^Hw)$, is zero. On $\ker J$ the quadratic part is $\tfrac12\Re Q_f$. A complex symmetric
+matrix of rank $\rho$ can be written as $U^T\operatorname{diag}(s_1,\dots,s_\rho,0,\dots)U$ with $U$ unitary and
+$s_i>0$ (Takagi factorisation), and $\Re(s\,w^2)$ has eigenvalues $+s$ and $-s$ on $\C\cong\R^2$. So
+$\Re Q_f$ on $\ker J$ has exactly $\rho$ negative eigenvalues, and by the min-max (Courant--Fischer)
+principle the full Hessian has at least as many.
+\end{proof}
+
+\begin{remark}
+In real variables the corresponding form $f^TT[w,w]$ on $\ker J$ is a real quadratic form, which can be
+positive definite; then the equilibrium is a local minimum that is not a solution. Complex
+differentiability is exactly what rules this out.
+\end{remark}
+
+\section{Convergence for almost every system}\label{sec:generic}
+
+By Theorem~\ref{thm:hess}, a spurious equilibrium that is not a strict saddle has $f\ne0$ in
+$D(z):=K(z)\cap N(z)^\perp$, where $N(z)=\operatorname{span}\{T[v,w]:v,w\in\ker J(z)\}$. Let $\delta(z)=\dim_\C D(z)$.
+If $J(z)$ has rank $n-r$, then $\delta(z)=r-\operatorname{rank}\sigma_z$, where
+$\sigma_z:\ker J\times\ker J\to\C^n/\range J$ is the second derivative of $F$ taken along $\ker J$ and
+modulo the range of $J$.
+
+\begin{definition}[Condition (D)]
+$F$ satisfies \emph{Condition~(D)} if $\det J$ is not identically zero and, for every $j\ge1$, the set
+$\Sigma_{(j)}=\{z:\det J(z)=0,\ \delta(z)=j\}$ has complex dimension at most $n-1-j$.
+\end{definition}
+
+In words: the points where many directions are ``flat to second order'' form a small set, and the more
+such directions, the smaller the set.
+
+\begin{theorem}[Almost every right-hand side]\label{thm:generic-c}
+If $F$ satisfies Condition~(D), then for almost every $c\in\C^n$ every spurious equilibrium of $\E_c$ is a
+strict saddle.
+\end{theorem}
+\begin{proof}
+If $\E_c$ has a spurious equilibrium at $z\in\Sigma_{(j)}$ that is not a strict saddle, then $c=F(z)-f$ with
+$0\ne f\in D(z)$. The pairs $(z,f)$ with $z\in\Sigma_{(j)}$ and $f\in D(z)$ form a set of complex dimension at
+most $(n-1-j)+j=n-1$, that is, real dimension at most $2n-2$. Its image under the smooth map
+$(z,f)\mapsto F(z)-f$ therefore has measure zero in $\C^n\cong\R^{2n}$. Take the union over $j=1,\dots,n$.
+\end{proof}
+
+\begin{theorem}[Almost every start reaches a solution]\label{thm:ae}
+Suppose $F$ satisfies Condition~(D) and $\lVert F(z)\rVert\to\infty$ as $\lVert z\rVert\to\infty$. Then for almost
+every $c$, the network \eqref{eq:flow} converges to a solution of $F(z)=c$ from every start outside a set of
+measure zero.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:conv} every trajectory converges to an equilibrium, and by Theorem~\ref{thm:generic-c}
+every spurious equilibrium is a strict saddle for almost every $c$. The starts whose trajectory converges
+to a strict saddle form a set of measure zero: near each strict saddle $p$, the trajectories that stay near
+$p$ lie on a smooth surface of lower dimension (stable manifold theorem \cite{shub}). Countably many such
+neighbourhoods cover the spurious equilibria, and following the flow backwards in time maps sets of
+measure zero to sets of measure zero \cite{panageas}.
+\end{proof}
+
+\begin{proposition}[Almost every polynomial system satisfies Condition (D)]\label{prop:tame}
+For polynomial maps $F:\C^n\to\C^n$ of degree $d\ge2$, all coefficient vectors outside a set of measure zero
+give maps that satisfy Condition~(D) and grow at infinity. Hence for almost every square polynomial system
+$F(z)=0$ of degree $\ge2$ (the constant term being one of the coefficients), gradient descent on
+$\tfrac12\lVert F\rVert^2$ reaches a solution from almost every start.
+\end{proposition}
+\begin{proof}
+Adding polynomials of degree $\le2$ can move the value, first and second derivatives of $F$ at any point to
+any prescribed values. A transversality argument (with Sard's theorem, so that the exceptional
+coefficients have measure zero) then shows that, for almost every choice of coefficients, the sets where
+$J$ loses rank behave as expected from counting equations \cite{golubitsky}: the set where $J$ loses
+rank by $r$ has codimension $r^2$, and inside the set where $J$ loses rank by one, the points with
+$\sigma_z=0$ have codimension $2$ in $\C^n$. Where $J$ loses rank by one, $\delta=1$ exactly when $\sigma_z=0$,
+on a set of dimension $n-2$. Where it loses rank by $r\ge2$, $\delta\le r$ and the dimension is
+$n-r^2\le n-1-r$. So Condition~(D) holds. $F$ grows at infinity when its highest-degree parts have no
+common zero other than $0$, which fails only when a resultant vanishes. Integrating over the constant term
+(Fubini) gives the last statement.
+\end{proof}
+
+\begin{example}[Condition (D) is needed in Theorem~\ref{thm:generic-c}]\label{ex:cube}
+For $F(z_1,z_2)=(z_1,z_2^3)$, $\det J=3z_2^2$ vanishes on $\{z_2=0\}$ and $\delta=1$ there, so Condition~(D)
+fails. For every $c$ with $c_2\ne0$, $(c_1,0)$ is a spurious equilibrium that is not a strict saddle: in $z_2$
+the energy is $\tfrac12\lvert z_2^3-c_2\rvert^2=\tfrac12|c_2|^2-\Re(\bar c_2z_2^3)+O(|z_2|^6)$, a ``monkey saddle''
+with three downhill and three uphill directions and a flat Hessian. Yet only three half-lines in the
+$z_2$-plane flow into it, a set of measure zero. Conjecture~\ref{conj:main} below says this is what always
+happens.
+\end{example}
+
+\section{One unknown}\label{sec:one}
+
+For $n=1$ and $F=p$ a polynomial of degree $N\ge1$, the network is $\dot z=-\overline{p'(z)}\,p(z)$ and
+\[
+\frac{d}{dt}p(z(t))=-|p'(z)|^2p(z),\qquad p(z(t))=p(z_0)e^{-S(t)},\quad S(t)=\int_0^t|p'|^2 .
+\]
+So $\arg p$ stays constant along each trajectory; the trajectories are those of the continuous Newton
+method, run at a different speed \cite{stw}.
+
+\begin{proposition}\label{prop:one}
+Let $c_1,\dots,c_m$ be the critical points of $p$ (zeros of $p'$) with $p(c_j)\ne0$. The starts that do not
+converge to a root are exactly those with $p(z_0)\in p(c_j)[1,\infty)$ for some $j$, a finite union of smooth
+curves.
+\end{proposition}
+\begin{proof}
+If $z(t)\to c_j$, then $S(t)\to S_\infty<\infty$ and $p(c_j)=p(z_0)e^{-S_\infty}$. Conversely such $z_0$ lie on the
+preimages of half-lines under $p$.
+\end{proof}
+A holomorphic $F:\C\to\C$ that grows at infinity is a polynomial, so Conjecture~\ref{conj:main} holds for $n=1$.
+
+\section{The Vieta network}\label{sec:vieta}
+
+Let $p(x)=a_N\prod(x-r_i)$ and $c_k=(-1)^ka_{N-k}/a_N$. The \emph{Vieta network} is \eqref{eq:flow} with
+$F=e=(e_1,\dots,e_N)$, the elementary symmetric polynomials ($e_1=\sum z_i$, $e_2=\sum_{i<j}z_iz_j$, \dots), so
+$f(z)=0$ exactly when $z_1,\dots,z_N$ are the roots of $p$ in some order. Each neuron converges to one root,
+and the network finds all roots at once.
+
+\begin{proposition}\label{prop:vieta-basic}
+\begin{enumerate}
+\item $\det J=\pm\prod_{i<j}(z_i-z_j)$, so the spurious equilibria are points where two or more neurons are
+equal. If two neurons start equal, they stay equal.
+\item $e$ grows at infinity, and only finitely many points share each value, so Theorem~\ref{thm:conv} and
+Proposition~\ref{prop:stable} apply.
+\item Where $J$ is invertible, $(J^{-1}f)_i=p(z_i)/(a_N\prod_{j\ne i}(z_i-z_j))$, the Weierstrass correction.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Up to the signs $\operatorname{diag}((-1)^k)$, column $i$ of $J$ is the coefficient vector of
+$-\prod_{j\ne i}(x-z_j)=-\ell_i(x)\prod_{j\ne i}(z_i-z_j)$, where $\ell_i$ are the Lagrange basis polynomials, whose
+coefficient matrix is $V^{-1}$ ($V$ the Vandermonde matrix). Hence $\det J=\pm(\det V)^{-1}(\det V)^2$. Equal
+neurons stay equal because the network treats all neurons the same way: swapping two equal neurons
+changes neither $z$ nor $\dot z$. Growth: Cauchy's bound on the roots. For part 3, $Jw=f$ reads
+$-\sum_iw_i\prod_{j\ne i}(x-z_j)=\prod_j(x-z_j)-p(x)/a_N$; evaluate at $x=z_i$.
+\end{proof}
+
+\paragraph{Groups of equal neurons.} At a spurious equilibrium $z^*$, collect equal neurons into groups,
+with common values $u_1,\dots,u_K$ and sizes $m_a$. Near $z^*$, write the neurons of group $a$ as
+$u_a+v_{a,i}$ with $\sum_iv_{a,i}=0$, so that $u_a$ is the group's average and $v_a$ describes how the group spreads
+out. Then $\prod_j(x-z_j)=\prod_aQ_a(x)$ with $Q_a=\sum_k(-1)^ke_k(v_a)(x-u_a)^{m_a-k}$. The coefficients of the
+factors $Q_a$ are good local coordinates near $z^*$: the Jacobian of the change of coordinates is
+$\prod_{a<b}(u_a-u_b)^{m_am_b}\ne0$. Let $\beta^{(a)}_k$ be the derivative of $\E_c$ with respect to the coefficient of
+$(x-u_a)^{m_a-k}$ in $Q_a$, so that $\E_c$ changes to first order by $\Re(\overline{\beta}\,\delta q)$. At a spurious
+equilibrium $\beta^{(a)}_1=0$, and some $\beta^{(a)}_k$ with $k\ge2$ is nonzero (otherwise $f$ would be $0$).
+We call the directions that move the $u_a$ (and the single neurons) the \emph{diagonal directions}, and
+the directions $v_a$ that spread a group apart the \emph{splitting directions}.
+
+\begin{theorem}[Hessians at spurious equilibria of the Vieta network]\label{thm:vieta-hess}
+At a spurious equilibrium, the Hessian has no cross terms between the diagonal directions and the
+splitting directions. On the splitting directions of group $a$ it is the real quadratic form
+$\Re(\overline{\beta^{(a)}_2}e_2(v_a))$, with eigenvalues $+|\beta^{(a)}_2|$ and $-|\beta^{(a)}_2|$, each $m_a-1$ times. In
+particular:
+\begin{enumerate}
+\item if some $\beta^{(a)}_2\ne0$, the equilibrium is a strict saddle with at least $m_a-1$ negative eigenvalues;
+\item if exactly two neurons are equal and all others are distinct, the equilibrium is always a strict
+saddle, with eigenvalues $\pm|\gamma|$ in the directions $(v,-v,0,\dots)$, where $\gamma=f^Hb$ and
+$b_k=-(-1)^k[x^{N-k}]\prod_{j\ge3}(x-z^*_j)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+No cross terms: $\E_c$ does not change when equal neurons are swapped. These swaps leave the diagonal
+directions unchanged and act nontrivially on the splitting directions, so by Schur's lemma the Hessian
+has no terms mixing the two. Along splitting directions, $Q_a$ changes by $e_2(v_a)(x-u_a)^{m_a-2}$ plus
+cubic terms, and $e_2(v)=-\tfrac12\sum v_i^2$ on $\{\sum v_i=0\}$ is a nondegenerate complex quadratic form; the
+real part of $\bar\omega$ times such a form has eigenvalues $\pm|\omega|$. For a pair, $\beta_2$ is the only
+coefficient with $k\ge2$, so it is nonzero. This is Theorem~\ref{thm:hess} with $\rho=\sum_a(m_a-1)$ when all
+$\beta^{(a)}_2\ne0$.
+\end{proof}
+
+\begin{theorem}[Flat spurious equilibria are exceptional]\label{thm:vieta-generic}
+Spurious equilibria with $\beta^{(a)}_2=0$ for every group of size $\ge2$ (so that the Hessian is flat in all
+splitting directions) exist, but the set of $c$ for which $\E_c$ has one has measure zero. Equivalently,
+$e$ satisfies Condition~(D). Hence, for almost every polynomial $p$, the Vieta network finds the roots
+from almost every start.
+\end{theorem}
+\begin{proof}
+Fix a pattern with $K$ distinct values and $s\ge1$ groups of size $\ge2$; write $L=\prod_a(x-u_a)$ and
+$Q=\prod_a(x-u_a)^{m_a-1}$. Up to signs, the columns of $J$ span $V=Q\cdot\mathcal P_{K-1}$ (as $-QL/(x-u_a)$,
+$a=1,\dots,K$), and $\partial/\partial q^{(a)}_2$ is $d_a=QL/(x-u_a)^2$. The $d_a$ are linearly independent modulo
+$V$: elements of $V$ vanish to order $\ge m_a-1$ at $u_a$, $d_b$ ($b\ne a$) to order $\ge m_a$, and $d_a$ to order
+exactly $m_a-2$. So the flat spurious equilibria with this pattern are exactly $c=e(z^*(u))-f$ with
+$u\in\C^K$ and $f\perp V+\operatorname{span}\{d_a\}$, a family of complex dimension $K+(N-K-s)=N-s\le N-1$, whose
+image has measure zero. In the language of Section~\ref{sec:generic}: $\ker J$ is spanned by the splitting
+directions, $T[v,w]=0$ for $v,w$ in different groups and is a multiple of $d_a$ within group $a$, so
+$\delta=r-s$ on a set of dimension $N-r$, and $N-r\le N-1-\delta$. For an explicit example, choose
+$z^*=(u,u,u,z_4,\dots)$ and $f$ in the orthogonal complement above, and set $c=e(z^*)-f$.
+\end{proof}
+
+\section{Flat spurious equilibria with groups of odd size}\label{sec:odd}
+
+\begin{theorem}[Odd-size groups attract a set of measure zero]\label{thm:odd}
+Let $z^*$ be a spurious equilibrium of the Vieta network whose equal neurons form groups of odd sizes
+$m_1,\dots,m_s\ge3$, with $\beta^{(a)}_2=0$ and $\beta^{(a)}_3\ne0$ for every group, and with a nonsingular Hessian in
+the diagonal directions. Then the set of starts from which the network converges to $z^*$ has measure zero.
+\end{theorem}
+\begin{proof}
+\emph{Setting up.} The Hessian is zero in the splitting directions. If it has a negative eigenvalue in
+the diagonal directions, $z^*$ is a strict saddle and we are done; so assume it is positive definite
+there. Then the diagonal directions are attracting, and the behaviour near $z^*$ is decided by the
+splitting directions $V_a=\{v\in\C^{m_a}:\sum v_i=0\}$, of total real dimension $d=2\sum_a(m_a-1)$.
+
+\emph{Reducing to the splitting directions.} By centre manifold theory there is a smooth invariant surface
+$W^c=\{x=h(v)\}$, $h=O(|v|^2)$, parametrised by the splitting directions, and every nearby trajectory follows
+a trajectory on $W^c$ while approaching it along an attracting fibre; the fibres depend smoothly on their
+base point \cite{fenichel,hps}. A trajectory converging to $z^*$ has its base point converging to $z^*$, so by
+Fubini it is enough to show that these base points form a set of measure zero in $W^c$.
+
+\emph{The network on $W^c$.} Writing $\E_c$ in the factor coordinates and using that these differ from
+their values at $z^*$ by $O(|v|^2)$ on $W^c$,
+\[
+\dot v=-\nabla G(v)+O(|v|^3),\qquad G(v)=\sum_a\Re\big(\overline{\beta^{(a)}_3}\,e_3(v_a)\big).
+\]
+So near $z^*$ the energy looks like the cubic $G$, and the question is which directions on the unit sphere
+$S\subset\prod V_a$ lead into $z^*$.
+
+\emph{The cubic on the sphere.} (i) No critical point of $G$ on $S$ has $G=0$: at a critical point
+$\nabla G=\lambda\theta$, and since $G$ is cubic, $3G=\lambda$, so $G=0$ would force $\nabla G(\theta)=0$. On $V_a$,
+$\partial e_3/\partial v_i=e_2(v)+v_i^2$, so the gradient (projected onto $V_a$) vanishes only if all $v_i^2$ are
+equal, i.e.\ $v_i=\pm\alpha$; with $\sum v_i=0$ and $m_a$ odd, this forces $\alpha=0$. (ii) At a critical point with
+$G>0$, the circle $e^{i\varphi}\theta$ gives $G=G(\theta)\cos3\varphi$, so moving along it decreases $G$: the Hessian of
+$G$ on $S$ has an eigenvalue $\le-9G(\theta)<0$. (iii) $G$ takes only finitely many critical values on $S$.
+
+\emph{Polar coordinates} \cite{ahw}. Write $v=r\theta$ with $r=|v|$ and $\theta\in S$, and slow down time near
+$z^*$ by $d\tau=r\,dt$:
+$r'=-3rG(\theta)+O(r^2)$, $\theta'=-\nabla_SG(\theta)+O(r)$. A trajectory with $v\to0$ has $\tau\to\infty$. Its limit
+points lie on $\{r=0\}$, consist of critical points of $G$ on $S$ and share one critical value of $G$
+\cite{conley}. That value is not $0$ by (i), and not negative (otherwise $r$ would grow), so it is positive.
+Then $r$ decays exponentially in $\tau$, the $\theta$-equation is gradient descent on $G$ plus an exponentially
+small term, and $\theta$ converges \cite{chill}. By (ii) the limit direction has a direction of descent, so it
+is a saddle of the reduced system. By the stable manifold theorem, applied at finitely many such limit
+points, the trajectory eventually lies on one of finitely many smooth surfaces of lower dimension;
+following the flow backwards gives a set of measure zero in $W^c$.
+\end{proof}
+
+\begin{remark}
+For a single group of three equal neurons, $G$ has exactly $30$ critical points on $S$ ($15$ with $G>0$),
+which can be computed explicitly in the coordinates $v_j=(w\omega^j+w'\omega^{-j})/\sqrt3$, where
+$e_3=(w^3+w'^3)/(3\sqrt3)$. For groups of even size $m\ge4$, step (i) fails on $v=\alpha(1,\dots,1,-1,\dots,-1)$,
+the directions in which the group splits into two equal halves; this case is open.
+\end{remark}
+
+\begin{conjecture}\label{conj:main}
+Let $F:\C^n\to\C^n$ be holomorphic, with $\lVert F(z)\rVert\to\infty$ as $\lVert z\rVert\to\infty$ and $\det J$ not
+identically zero. For every $c$, the set of starts from which \eqref{eq:flow} converges to a spurious
+equilibrium has measure zero.
+\end{conjecture}
+Proved: for $n=1$ (Section~\ref{sec:one}); under Condition~(D) for almost every $c$ (Theorem~\ref{thm:ae});
+for the Vieta network at spurious equilibria that are strict saddles, and at flat ones made of odd-size
+groups with a nonsingular Hessian in the diagonal directions (Theorems~\ref{thm:vieta-hess}
+and~\ref{thm:odd}).
+
+\section{Numerical experiments}\label{sec:num}
+
+All code and data are public \cite{repo}. Trajectories are integrated with LSODA (relative tolerance
+$10^{-8}$ to $10^{-10}$).
+
+\paragraph{Spurious equilibria of random systems.} For 30 random square polynomial systems with complex
+coefficients ($n=2,3,4$; degree 2 and 3), Newton's method on $\nabla\E_c=0$ from 300 starts each found 670
+spurious equilibria. At all of them $J$ loses rank by exactly one and $Q_f\ne0$ on $\ker J$, and all are strict
+saddles, with $-\lambda_{\min}\ge|Q_f(v)|$ as Theorem~\ref{thm:hess} predicts (Figure~\ref{fig:hess}).
+
+\paragraph{Complex against real variables.} For 16 systems we ran the network from 40 random starts, and ran
+the same systems with real coefficients in real variables, with right-hand side $c=F(x_{\rm true})$ for a
+random real $x_{\rm true}$, so that a real solution exists. All 640 complex runs reached a solution. Of the
+640 real runs, 414 reached a solution and 154 stopped at a local minimum that is not a solution; the rest
+had not converged by $t=200$ (Figure~\ref{fig:cr}). Appendix~\ref{app:examples} works through six concrete examples in both settings, and
+Appendix~\ref{app:fail} examines what makes the network fail, oscillate or slow down.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig_complex_vs_real.pdf}
+\caption{Gradient descent on $\tfrac12\lVert F-c\rVert^2$ from 40 random starts on 16 random polynomial systems,
+in complex variables and, for the same systems with real coefficients, in real variables.}\label{fig:cr}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.55\textwidth]{fig_ghost_hessian.pdf}
+\caption{At each of 670 spurious equilibria of random systems, the most negative Hessian eigenvalue
+against the bound $|Q_f(v)|$ of Theorem~\ref{thm:hess}. All points lie on or above the diagonal.}\label{fig:hess}
+\end{figure}
+
+\paragraph{Spurious equilibria of the Vieta network.} In ordinary runs the network never stays at a point
+with equal neurons: rounding errors separate them. To find these equilibria we therefore ran the network
+with the equal neurons tied together. This gave 324 spurious equilibria for $N=3,\dots,12$ and eight
+patterns of equal neurons. All are strict saddles with exactly $\sum_a(m_a-1)$ negative eigenvalues; for the 84
+with a single equal pair, the eigenvalues equal $\pm|\gamma|$ to relative accuracy $2\times10^{-10}$.
+
+\paragraph{Flat spurious equilibria of the Vieta network.} Using the construction in
+Theorem~\ref{thm:vieta-generic} we built flat spurious equilibria with one group of three ($N=5,6,8$), two
+groups of three ($N=7,8$), a group of five ($N=7$) and a group of four ($N=6,8$). In each case
+$\lVert J^Hf\rVert\le10^{-13}$, $|\beta_2|\le10^{-16}$, the Hessian has exactly $2\sum(m_a-1)$ zero eigenvalues and no
+negative one, and the Hessian in the diagonal directions is positive definite. From 150 starts at each of
+several distances between $10^{-3}$ and $1$ (4,350 runs), and 200 further starts placed on the directions
+$v=r\alpha(1,1,-1,-1)$ where the group of four splits into two pairs, with perturbations of size $10^{-8}$ and
+$10^{-5}$, every run reached the roots; none converged to the spurious equilibrium.
+
+\paragraph{The Vieta network in practice.} On 138 test polynomials of degree 5 to 100 the network converges
+in time $t\approx30/\sigma_{\min}(J)^2$, where $\sigma_{\min}(J)$ is the smallest singular value of $J$ at the roots.
+So its speed is limited by how close the roots are to each other, not by spurious equilibria: within the
+time budget it fails on Wilkinson polynomials from degree 10 and on polynomials with closely spaced roots.
+Multiplying the right-hand side by $J^{-1}$ gives the continuous Weierstrass method, with $f(t)=f_0e^{-t}$ for
+every polynomial \cite{kerner,mpt}; in our tests it solved every random polynomial up to degree 100.
+
+\section{Sensitivity to the starting point}\label{sec:sens}
+
+A root finder should not only converge; the root it returns should not jump around when the start
+changes slightly. Gradient descent cannot be chaotic (every trajectory converges), but the boundaries
+between the regions leading to different roots can still be complicated. We measure this with the
+\emph{uncertainty exponent} \cite{grebogi}: pick a random start $x$ and a random unit vector $u$, and call $x$
+$\varepsilon$-uncertain if $x$ and $x+\varepsilon u$ lead to different results. If the fraction of uncertain starts
+behaves like $f(\varepsilon)\sim\varepsilon^\alpha$, then $\alpha=1$ when the boundaries are smooth and $\alpha<1$ when they
+are fractal (the boundary then has dimension $2n-\alpha$).
+
+\begin{proposition}\label{prop:sens}
+\begin{enumerate}
+\item Near a simple solution the network pulls trajectories together: two starts in its region of
+attraction satisfy $\lVert z_1(t)-z_2(t)\rVert=O(e^{-\sigma_{\min}(J)^2t})$, so a small change of the start does not
+change the answer and is forgotten exponentially fast.
+\item For one unknown, the starts at which the returned root changes lie on the finitely many smooth
+curves of Proposition~\ref{prop:one}. Hence, for starts drawn from any density that is bounded on bounded
+sets, $f(\varepsilon)=O(\varepsilon)$: the uncertainty exponent is $1$.
+\item If $F$ satisfies Condition~(D) and grows at infinity, then for almost every $c$ the starts at which the
+returned solution changes lie in the set of starts that converge to spurious equilibria, which has
+measure zero (Theorem~\ref{thm:ae}).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+1. At a simple solution the linearised network is $\dot w=-J^HJw$, and $J^HJ$ is positive definite. 2. Call
+the set of curves $B$. If $z_0\notin B$, the trajectory enters any small neighbourhood of its root $r$ and stays
+there ($r$ is a strict local minimum, hence stable); by continuous dependence on the start, so does every
+nearby trajectory, so the returned root does not change near $z_0$. If $x$ is $\varepsilon$-uncertain, the segment
+$[x,x+\varepsilon u]$ meets $B$, so $x$ lies within $\varepsilon$ of $B$. In a disc, $B$ has finite length $\ell$, and the
+points within $\varepsilon$ of it have area at most $2\varepsilon\ell+O(\varepsilon^2)$. 3. The same argument, using that the
+region of attraction of each solution is open.
+\end{proof}
+
+Part 3 does not give $\alpha=1$ in general: that would need the set of starts converging to spurious
+equilibria to have finite $(2n-1)$-dimensional area on bounded sets, which we have not proved. Discrete root
+finders behave differently: the regions of attraction of Newton's method for polynomials are bounded by
+Julia sets, which are fractal \cite{hss}.
+
+\paragraph{Numerics.} We measured $f(\varepsilon)$ for $\varepsilon=10^{-1},\dots,10^{-3}$ on three systems: one unknown
+(a random polynomial of degree 6, 8000 starts), the Vieta network ($N=4$; the result is which neuron goes to
+which root; 2000 starts) and a random $2\times2$ system of degree 3 (3000 starts). In each case we compare the
+network with the corresponding discrete method (Newton, or Durand--Kerner for the Vieta system). The
+exponent is fitted only where at least five starts changed result (Figure~\ref{fig:sens}).
+\begin{center}\small
+\begin{tabular}{lcc}\toprule
+system & network (continuous) & discrete method\\\midrule
+one unknown, degree 6 & $\alpha=1.19$ & Newton: $\alpha=0.49$\\
+Vieta network, $N=4$ & $\alpha=1.09$ & Durand--Kerner: $\alpha=0.74$\\
+$2\times2$ system, degree 3 & $\alpha=1.10$ & Newton: $\alpha=0.58$\\\bottomrule
+\end{tabular}
+\end{center}
+The networks are consistent with $\alpha=1$, that is, smooth boundaries (the small excess comes from the low
+counts at small $\varepsilon$), and at $\varepsilon=10^{-3}$ only about $0.1\%$ of starts change their answer. The
+discrete methods have fractal boundaries: at $\varepsilon=10^{-3}$, $0.5$--$1.6\%$ of starts change their answer,
+5 to 30 times more. Every start reached a solution with every method.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig_sensitivity.png}
+\caption{Fraction of starts whose result changes when the start is moved by $\varepsilon$, for the networks
+(circles) and the discrete methods (squares). Dotted: slope 1.}\label{fig:sens}
+\end{figure}
+
+\section{Application: inverting a matrix through its eigenvalues}\label{sec:inv}
+
+The Vieta map also connects eigenvalues to matrix inversion. Let $A\in\C^{n\times n}$ have eigenvalues
+$\lambda_1,\dots,\lambda_n$ (with multiplicity). The characteristic polynomial is
+$\prod_i(x-\lambda_i)=x^n+a_1x^{n-1}+\dots+a_n$ with $a_k=(-1)^ke_k(\lambda)$, the same elementary symmetric
+polynomials that define the Vieta network.
+
+\begin{proposition}[Inverse from eigenvalues]\label{prop:inv}
+$A$ is invertible if and only if no eigenvalue is zero, since $\det A=\lambda_1\cdots\lambda_n=(-1)^na_n$. In
+that case
+\[
+A^{-1}=-\frac{1}{a_n}\big(A^{n-1}+a_1A^{n-2}+\dots+a_{n-1}I\big).
+\]
+\end{proposition}
+\begin{proof}
+By the Cayley--Hamilton theorem $A^n+a_1A^{n-1}+\dots+a_nI=0$. Multiply by $A^{-1}$ and divide by $a_n\ne0$.
+\end{proof}
+
+The formula uses only the eigenvalues, not the eigenvectors, and it holds also for matrices that cannot
+be diagonalised. The usual eigenvector formula $A^{-1}=V\Lambda^{-1}V^{-1}$ needs $V^{-1}$, which is itself a
+matrix inversion, and fails when $A$ has too few eigenvectors. For a Hermitian matrix,
+$A^{-1}=\sum_i v_iv_i^H/\lambda_i$ with orthonormal eigenvectors $v_i$, and no inversion is needed.
+
+\paragraph{Accuracy.} Table~\ref{tab:inv} gives the residual $\lVert XA-I\rVert$ (median over 10 random complex
+matrices; script \texttt{matrix\_inverse\_eig.py} in \cite{repo}). The Cayley--Hamilton formula is exact in
+exact arithmetic, but in floating point it adds powers of $A$ that largely cancel, and its error grows
+quickly with $n$: it is accurate to about $10^{-11}$ up to $n=15$ and loses most digits by $n=40$, although
+these matrices are well conditioned. On a $3\times3$ Jordan block, which cannot be diagonalised, it is exact,
+while $V\Lambda^{-1}V^{-1}$ has error $0.71$.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rcccc}\toprule
+$n$ & Cayley--Hamilton & $V\Lambda^{-1}V^{-1}$ & Hermitian $\sum v_iv_i^H/\lambda_i$ & LU (standard)\\\midrule
+5 & $4\times10^{-14}$ & $6\times10^{-15}$ & $6\times10^{-15}$ & $1\times10^{-15}$\\
+10 & $2\times10^{-12}$ & $2\times10^{-14}$ & $2\times10^{-14}$ & $6\times10^{-15}$\\
+15 & $5\times10^{-11}$ & $3\times10^{-14}$ & $3\times10^{-14}$ & $7\times10^{-15}$\\
+20 & $2\times10^{-9}$ & $5\times10^{-14}$ & $5\times10^{-14}$ & $2\times10^{-14}$\\
+30 & $4\times10^{-7}$ & $8\times10^{-14}$ & $9\times10^{-14}$ & $3\times10^{-14}$\\
+40 & $2\times10^{-3}$ & $2\times10^{-13}$ & $2\times10^{-13}$ & $9\times10^{-14}$\\\bottomrule
+\end{tabular}
+\caption{Residual $\lVert XA-I\rVert$ of four ways to compute $X=A^{-1}$ (Hermitian column: $A=BB^H+I$).}\label{tab:inv}
+\end{table}
+
+\paragraph{Computing the eigenvalues with a complex Hopfield network.} The eigenvalues can themselves be
+found by a network of the kind studied in this paper. Let $c_k=\operatorname{tr}(A^k)$, $k=1,\dots,n$, and
+$p_k(z)=\sum_iz_i^k$. By Newton's identities, $p(z)=c$ holds exactly when $z_1,\dots,z_n$ are the eigenvalues
+of $A$ in some order. The \emph{eigenvalue network} is \eqref{eq:flow} with $F=p$:
+\[
+\dot z=-J(z)^H\big(p(z)-c\big),\qquad J_{ki}=k\,z_i^{k-1},\qquad \det J=n!\prod_{i<j}(z_j-z_i).
+\]
+Like the Vieta network, it has $n$ neurons, one per eigenvalue; its spurious equilibria lie where two
+neurons are equal; and $p$ grows at infinity with finitely many points per value, so
+Theorem~\ref{thm:conv} and Proposition~\ref{prop:stable} apply. (Since $p$ and $e$ are related by an
+invertible polynomial change of coordinates, the two networks have the same solutions but different
+energies.) The resulting procedure for inverting $A$ is: run the eigenvalue network; declare $A$ singular if
+an eigenvalue is zero (to within a tolerance); otherwise form $a_k$ by the Vieta map and apply
+Proposition~\ref{prop:inv}.
+
+\paragraph{A direct inversion network.} For comparison, the network with matrix of neurons $X$ and energy
+$\tfrac12\lVert AX-I\rVert_F^2$ is $\dot X=-A^H(AX-I)$. It is linear; from $X(0)=0$ its solution is
+$X(t)=\sum_j\frac{1-e^{-s_j^2t}}{s_j^2}\,u_ju_j^HA^H$ in terms of the eigenpairs $(s_j^2,u_j)$ of $A^HA$, so it
+converges to $A^{-1}$ with error $O(e^{-\sigma_{\min}(A)^2t})$, and to the Moore--Penrose pseudoinverse
+$A^+$ when $A$ is singular.
+
+\paragraph{Results} (script \texttt{cvhn\_matrix\_inverse.py} in \cite{repo}). We used 30 random complex matrices
+($n=3,4,5,6,8,10$; five of each, entries scaled so that the eigenvalues are of order one) and ran the
+eigenvalue network from 10 random starts each, with time budget $t=2000$.
+\begin{itemize}
+\item The eigenvalue network found all eigenvalues in 270 of 300 runs. For $n\le6$ it succeeded in all 200
+runs, in median time $t\approx30$--$460$. The 30 unfinished runs came from three matrices ($n=8,10$) whose
+eigenvalues are relatively close together, with $\sigma_{\min}(J)=0.03$--$0.08$ at the solution, so that the
+convergence time $t\approx30/\sigma_{\min}(J)^2$ observed for the Vieta network
+(Section~\ref{sec:num}) exceeds the budget. A few Newton steps from the network's final state gave the
+eigenvalues in 24 of these 30 runs.
+\item From the network's eigenvalues, the Cayley--Hamilton inverse had residual $\lVert XA-I\rVert$ between
+$10^{-15}$ and $3\times10^{-13}$ for all 30 matrices, close to the standard method (below $2\times10^{-14}$).
+\item On a singular $4\times4$ matrix the network returned an eigenvalue of size $2\times10^{-15}$, so the matrix
+is correctly reported as singular. The direct network returned $A^+$ to within $2\times10^{-10}$.
+\item A matrix with a repeated eigenvalue (a Jordan block) is the hard case for the eigenvalue network:
+the solution then lies where two neurons are equal and $J$ is singular, convergence becomes slow, and the
+eigenvalues were accurate only to $7\times10^{-3}$, giving an inverse with residual $2\times10^{-4}$. The direct
+network had no difficulty (residual $10^{-10}$).
+\item The direct network reached residual $10^{-10}$ in time $t=\ln(10^{10})/\sigma_{\min}(A)^2$, between $200$ and
+$62{,}000$ on these matrices: its speed depends on how close $A$ is to singular, while the speed of the
+eigenvalue network depends on how close the eigenvalues are to each other.
+\end{itemize}
+
+In short, a complex Hopfield network can invert a nonsingular matrix through its eigenvalues, and it also
+tells whether the matrix is singular. Because of the Cayley--Hamilton step and the traces
+$\operatorname{tr}(A^k)$, this is accurate for small matrices (here $n\le10$); for larger matrices the direct
+network $\dot X=-A^H(AX-I)$ is the more reliable choice.
+
+\section{Conclusion}
+
+For square systems of complex-differentiable equations, the squared-error energy has no local minima
+other than the solutions, and its other equilibria are saddle points with a direction of descent, except
+in rare special cases. For almost every polynomial system and almost every right-hand side, gradient
+descent in complex variables reaches a solution from almost every start, unlike gradient descent in real
+variables. The answer also depends on the start in a well-behaved way: the boundaries between the regions
+leading to different solutions are smooth (uncertainty exponent $1$), unlike the fractal boundaries of
+Newton's method and the Durand--Kerner iteration. The rare special cases do occur; we settled them for
+the Vieta network when the equal neurons form groups of odd size, and conjecture the general statement.
+The natural next step is groups of even size, where the leading cubic term is flat in the directions in
+which a group splits into two halves; this will need a finer change of coordinates.
+
+\paragraph{Acknowledgements.} [To be completed.] The analysis and code were developed with the
+assistance of an AI system (Claude, Anthropic) and verified numerically by the authors.
+
+\appendix
+
+\section{Six worked examples in complex and in real variables}\label{app:examples}
+
+This appendix compares the two cases of Section~\ref{sec:num} on six concrete systems. Each system has real
+coefficients and a real right-hand side for which at least one real solution exists, so both networks have
+something to find. The same energy $\E_c=\tfrac12\lVert F-c\rVert^2$ is minimised by
+\begin{align*}
+\text{complex network:}&\quad \dot z=-J(z)^H(F(z)-c),\quad z\in\C^n,\\
+\text{real network:}&\quad \dot x=-J(x)^T(F(x)-c),\quad x\in\R^n .
+\end{align*}
+For each example and each network we used 100 random starts (Gaussian, standard deviation $1.5$ per real
+coordinate; $2$ for E6) and integrated with LSODA (relative tolerance $10^{-9}$) up to $t=200$. A run that
+had not finished by then was continued to $t=5000$. A run is counted as \emph{solved} when
+$\lVert F-c\rVert<10^{-6}$, as \emph{slow} when it was solved only after $t=200$, and as a \emph{spurious
+minimum} when the gradient is below $10^{-6}$, the residual is above $10^{-3}$ and the Hessian of $\E_c$ is
+positive semidefinite. The code is \texttt{simulation/cvhn\_appendix.py} in \cite{repo}; the raw results are in
+\texttt{output/appendix.json}.
+
+\begin{itemize}\itemsep0pt
+\item[E1] One neuron, $p(z)=z^3-2z+2$: one real root $-1.769$ and two complex roots.
+\item[E2] One neuron, $p(z)=z^5-5z^3+4z+3$: three real roots and two complex roots.
+\item[E3--E5] Random square systems with real coefficients from the family of Section~\ref{sec:num}
+($n=2$, degree $2$; $n=2$, degree $3$; $n=3$, degree $2$), with $c=F(x_{\rm true})$ for a random real
+$x_{\rm true}$.
+\item[E6] The Vieta network for the quintic with roots $-2,-1,\tfrac12,\tfrac32,3$ (all real).
+\end{itemize}
+
+\begin{table}[h]\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l l rrrr rrrr@{}}
+\toprule
+&& \multicolumn{4}{c}{complex network} & \multicolumn{4}{c}{real network}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+& system & solved & slow & trapped & median $t$ & solved & slow & trapped & median $t$\\
+\midrule
+E1 & cubic, $n=1$            & 100 & 0  & 0 & 2.1  & 27 & 0  & 73 & 0.39\\
+E2 & quintic, $n=1$          & 100 & 0  & 0 & 0.42 & 55 & 0  & 45 & 0.29\\
+E3 & random $n=2$, $d=2$     & 100 & 0  & 0 & 52   & 100& 0  & 0  & 50\\
+E4 & random $n=2$, $d=3$     & 100 & 0  & 0 & 17   & 100& 0  & 0  & 31\\
+E5 & random $n=3$, $d=2$     & 79  & 20 & 0 & 86   & 40 & 16 & 44 & 31\\
+E6 & Vieta, $N=5$            & 100 & 0  & 0 & 35   & 100& 0  & 0  & 34\\
+\midrule
+& total (of 600)             & 579 & 20 & 0 &      & 422& 16 & 162 & \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}l c c c l@{}}
+\toprule
+& \multicolumn{2}{c}{distinct solutions found} & real traps & \\
+\cmidrule(lr){2-3}
+& complex & real & (distinct) & energy $\E_c$ at the trap\\
+\midrule
+E1 & 3 (all roots) & 1 & 1 & $0.415$ at $x=\sqrt{2/3}$, where $p'=0$, $p=0.911$\\
+E2 & 5 (all roots) & 3 & 1 & $1.250$ at $x=-0.544$, where $p'=0$, $p=1.581$\\
+E3 & 4             & 4 & 0 & --\\
+E4 & 9 (B\'ezout number) & 3 & 0 & --\\
+E5 & 8             & 4 & 2 & $0.0040$ and $0.0096$ (residual $0.09$ and $0.14$)\\
+E6 & 1 (up to order) & 1 & 0 & --\\
+\bottomrule
+\end{tabular}
+\caption{Six examples, 100 starts per example and network. ``Slow'' runs reached a solution between $t=200$
+and $t=5000$. ``Trapped'' means stopped at a spurious local minimum. Median times are over the runs solved by $t=200$. One complex run of E5 had still not met
+the stopping test at $t=5000$; it is not counted in the table.}\label{tab:app-examples}
+\end{table}
+
+\paragraph{What the table shows.}
+\begin{itemize}\itemsep0pt
+\item The complex network never stopped at a spurious minimum (0 of 600), as Proposition~\ref{prop:stable}
+predicts. The real network stopped at one in 162 of 600 runs, on three of the six systems.
+\item In one variable the reason is plain. If $p'(x_0)=0$ and $p(x_0)\ne0$ at a local minimum of $|p|$ on the
+real line, then $\E=\tfrac12p^2$ has a local minimum there: $\E''=p'^2+pp''=pp''>0$. In the complex plane the
+same point is a saddle (Hessian eigenvalues $\pm4.46$ for E1), because by the open mapping property $|p|$ has
+no local minimum other than a root.
+\item The real network is not always worse. On E3, E4 and E6 it solved every run, and on E3 and E6 every
+solution is real. Its traps appear only when the real energy landscape has a valley that does not reach a
+real root; whether that happens depends on the system.
+\item The complex network finds more solutions (all 9 B\'ezout solutions of E4, against 3 real ones),
+because it can also reach the complex ones. If only real solutions are wanted, the complex network may
+return a complex one: in E1, about three quarters of the complex runs (150 of 200 in a separate check) ended at one of the two
+complex roots.
+\item Real traps can look nearly solved. In E5 the trapped real runs end with residual $0.09$ or $0.14$, so a
+loose stopping test would report them as solutions.
+\item The complex network is sometimes slower (E1, E5). This is not a trap: in a separate check of 60 starts, all 15 slow complex
+runs of E5 were heading to a solution where $J$ is nearly singular ($\sigma_{\min}(J)$ between $0.06$ and $0.10$),
+so the local rate $\sigma_{\min}^2$ is below $0.01$, and all reached it by $t=5000$ (Section~\ref{app:fail}, item~5).
+\end{itemize}
+
+\section{When the network fails, oscillates or gets stuck}\label{app:fail}
+
+The continuous network cannot oscillate. Along every trajectory $\dot\E_c=-\lVert J^Hf\rVert^2\le0$, and by
+Theorem~\ref{thm:conv} the trajectory has finite length and converges to one point; a periodic orbit
+would need $\E_c$ to return to an earlier value. So every failure is of one of four kinds: the energy has
+a minimum that is not a solution; the network is run with a discrete step and the step is too large; the
+network converges, but too slowly for the time budget; or the start lies on a measure-zero set from which a
+saddle is reached. Table~\ref{tab:app-fail} lists the cases we tested; the items below give the numbers.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}p{0.2\textwidth}p{0.25\textwidth}p{0.47\textwidth}@{}}
+\toprule
+cause & test case & what happens\\
+\midrule
+1.\ real variables & E1, E2, E5 & stops at a local minimum with $F\ne c$ in 27\% of all real runs
+(Table~\ref{tab:app-examples})\\
+2.\ $F$ not finite-to-one & $F=(z_1+z_2,(z_1+z_2)^2)$, $c=(1,2)$ & true local minima with $F\ne c$ also in
+complex variables; 39 of 100 runs stop at the worse one\\
+3.\ step size too large & E1, Euler step $h$ & period-2 oscillation just above $h^*=2/|p'(r)|^2$, divergence
+further up\\
+4.\ start near a spurious equilibrium & E1, start at distance $\delta$ & delay grows like
+$\ln(1/\delta)/4.46$; the run still succeeds\\
+5.\ repeated or close roots & $(z-1)^2(z+2)$; Wilkinson; E5 & error $\sim t^{-1/2}$ at a double root; time
+$\sim1/\sigma_{\min}(J)^2$\\
+6.\ start on an invariant set & E1 from the real axis; E6 with two equal neurons & ends at the saddle; any
+perturbation in an unstable direction escapes\\
+\bottomrule
+\end{tabular}
+\caption{Ways in which gradient descent on $\E_c$ fails or slows down.}\label{tab:app-fail}
+\end{table}
+
+\paragraph{1. Real variables.} See Appendix~\ref{app:examples}. The trap is a local minimum of the energy in
+$\R^n$ that is a saddle in $\C^n$. A real network cannot leave it, since the descent direction is imaginary.
+
+\paragraph{2. A map that is constant along curves.} Proposition~\ref{prop:stable} assumes that no other point
+near $z^*$ has the same value $F(z^*)$. For $F(z_1,z_2)=(s,s^2)$ with $s=z_1+z_2$ this fails, and the energy
+depends only on $s$. With $c=(1,2)$ there is no exact solution, and $\tfrac12(|s-1|^2+|s^2-2|^2)$ has two
+local minima: $s=1.366$ (energy $0.076$, the least-squares solution) and $s=-1$ (energy $2.5$). From 100
+complex starts, 61 runs reached the first and 39 stopped at the second. So for singular systems the
+complex network can be trapped as well.
+
+\paragraph{3. Discrete steps: oscillation and divergence.} Consider the discrete network
+$z_{k+1}=z_k-hJ(z_k)^Hf(z_k)$. Near a simple root $r$ of $p$, each step multiplies the error by
+$1-h|p'(r)|^2$.
+It is stable for $h<h^*=2/|p'(r)|^2$ and oscillates beyond. For E1, $h^*=0.0366$ for the real root and
+$0.195$ for the complex roots. Over 100 starts in $[-1.5,1.5]^2$:
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$h/h^*$ & 0.5 & 0.9 & 1.1 & 1.5 & 2.5 & 4.0\\
+\midrule
+converged to a root & 100 & 100 & 82 & 78 & 64 & 46\\
+period-2 oscillation & 0 & 0 & 13 & 0 & 0 & 0\\
+diverged & 0 & 0 & 5 & 22 & 36 & 54\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $h=1.1h^*$ the iterates near the real root jump between $-1.853$ and $-1.633$ forever, a stable 2-cycle
+around the root $-1.769$. For larger $h$ no 2-cycle survives and the runs drawn to the real root diverge; every run counted as
+converged for $h>h^*$ reached a complex root, whose limit $0.195$ is larger. So oscillation is a
+property of the discretisation, not of the network: the step must respect the stiffest root, and
+divergence also occurs from starts where $\lVert J^Hf\rVert$ is large. A step size $h<2/\sigma_{\max}(J)^2$
+at the solution, or an adaptive step, removes it.
+
+\paragraph{4. Slowdown near a spurious equilibrium.} The spurious equilibrium of E1 is $z=\sqrt{2/3}$, with
+Hessian eigenvalues $\pm4.46$. Starting at $\sqrt{2/3}+i\delta$, the time to reach $|p|<10^{-9}$ was
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$\delta$ & $10^{-1}$ & $10^{-2}$ & $10^{-4}$ & $10^{-6}$ & $10^{-8}$ & $10^{-10}$\\
+\midrule
+time & 2.41 & 2.92 & 3.96 & 4.99 & 6.02 & 7.05\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each factor of 10 adds $0.516=\ln10/4.46$ to the time, exactly the escape rate along the unstable direction.
+A strict saddle delays the run only logarithmically; it does not trap it.
+
+\paragraph{5. Repeated and nearly repeated roots.} At a double root $J$ is singular and the energy is flat
+to fourth order, so convergence is algebraic. For $p=(z-1)^2(z+2)$, the distance to the root at
+$t=10,10^2,10^3,10^4$ was $0.051$, $0.016$, $0.0052$, $0.0017$, falling by $\sqrt{10}$ per decade
+($\sim t^{-1/2}$). For the simple root of $(z-1)(z+2)(z-3)$ it was below $10^{-15}$ by $t=10$. Nearly
+repeated roots give exponential convergence at the small rate $\sigma_{\min}(J)^2$. For the Vieta network
+on Wilkinson polynomials $\prod_{k=1}^N(z-k)$, $\sigma_{\min}(J)$ at the roots is $0.15$, $0.054$, $0.018$ and
+$0.0058$ for $N=3,\dots,6$, so the estimate $t\approx30/\sigma_{\min}^2$ of Section~\ref{sec:num} gives
+$1.3\times10^3$ to $9\times10^5$. With a budget of $t=1000$, $N=3$ was solved ($t=774$), and for $N=4,5,6$ the
+error in the roots was still $0.02$, $0.5$ and $0.6$. These runs are not stuck; they would need a longer
+time, a preconditioned flow, or the Weierstrass form of Section~\ref{sec:num}. The slow complex runs of
+E5 are the same effect.
+
+\paragraph{6. Starts on an invariant set.} Some sets of measure zero are invariant under the flow, and a
+start on them stays on them.
+\begin{itemize}\itemsep0pt
+\item \emph{The real axis.} When the coefficients are real, a real start keeps $\Im z=0$, so the complex
+network then behaves like the real one. From $z_0=1.2$, E1 converged to the spurious equilibrium
+$\sqrt{2/3}$ (residual $0.911$). From $1.2+i\varepsilon$ with $\varepsilon=10^{-12}$, $10^{-6}$, $10^{-2}$ it
+reached the complex root $0.885+0.590i$ at $t=8.0$, $4.9$, $2.9$. Complex starts should therefore have a
+nonzero imaginary part.
+\item \emph{Equal neurons in the Vieta network.} The set $z_1=z_2$ is invariant. With the two neurons tied,
+E6 converged to a spurious equilibrium with $z_1=z_2=-0.257$ (residual $5.42$; the Hessian has one negative
+eigenvalue, $-64.4$, along the real splitting direction). Splitting the pair by $\pm\varepsilon/2$ along the
+real axis, with $\varepsilon=10^{-12}$ or $10^{-8}$, the run reached the roots. Splitting along the imaginary
+axis ($\varepsilon=10^{-12}i$ or $10^{-4}i$), the pair became a complex-conjugate pair, merged back onto the
+real axis and stopped at the same saddle: that direction is stable. Once two neurons are equal to the last
+bit, floating point arithmetic computes the same update for both and cannot separate them. In practice,
+the network should therefore be started from distinct, non-symmetric values, as in all our other runs,
+where this never happened.
+\end{itemize}
+
+\paragraph{Summary.} In complex variables, with generic data and a generic start, the only failures we
+observed are slowness (nearly repeated roots, starts near a saddle) and oscillation from too large a
+discrete step. Real local minima (Appendix~\ref{app:examples}), singular maps $F$, and exactly symmetric
+starts are the ways in which gradient descent on $\E_c$ is actually trapped.
+
+\begin{thebibliography}{99}\small
+\bibitem{absil-kurdyka} P.-A.~Absil, K.~Kurdyka, On the stable equilibrium points of gradient systems,
+\emph{Systems Control Lett.} 55 (2006) 573--577.
+\bibitem{absil-mahony} P.-A.~Absil, R.~Mahony, B.~Andrews, Convergence of the iterates of descent methods
+for analytic cost functions, \emph{SIAM J. Optim.} 16 (2005) 531--547.
+\bibitem{ahw} E.~M.~Achour, U.~L.~Hryniewicz, M.~Westdickenberg, Avoidance of non-strict saddle points by
+blow-up, arXiv:2511.23268 (2025).
+\bibitem{chill} R.~Chill, M.~A.~Jendoubi, Convergence to steady states in asymptotically autonomous
+semilinear evolution equations, \emph{Nonlinear Anal.} 53 (2003) 1017--1039.
+\bibitem{conley} C.~Conley, \emph{Isolated Invariant Sets and the Morse Index}, CBMS 38, AMS, 1978.
+\bibitem{fenichel} N.~Fenichel, Asymptotic stability with rate conditions, \emph{Indiana Univ. Math. J.}
+23 (1974) 1109--1137.
+\bibitem{golubitsky} M.~Golubitsky, V.~Guillemin, \emph{Stable Mappings and Their Singularities},
+Springer GTM 14, 1973.
+\bibitem{gunning} R.~C.~Gunning, \emph{Introduction to Holomorphic Functions of Several Variables},
+Vol.~II, Wadsworth, 1990.
+\bibitem{hps} M.~W.~Hirsch, C.~C.~Pugh, M.~Shub, \emph{Invariant Manifolds}, LNM 583, Springer, 1977.
+\bibitem{grebogi} C.~Grebogi, S.~W.~McDonald, E.~Ott, J.~A.~Yorke, Final state sensitivity: an obstruction
+to predictability, \emph{Phys. Lett. A} 99 (1983) 415--418.
+\bibitem{hss} J.~Hubbard, D.~Schleicher, S.~Sutherland, How to find all roots of complex polynomials by
+Newton's method, \emph{Invent. Math.} 146 (2001) 1--33.
+\bibitem{huang} D.-S.~Huang, A constructive approach for finding arbitrary roots of polynomials by neural
+networks, \emph{IEEE Trans. Neural Netw.} 15 (2004) 477--491.
+\bibitem{kerner} I.~O.~Kerner, Ein Gesamtschrittverfahren zur Berechnung der Nullstellen von Polynomen,
+\emph{Numer. Math.} 8 (1966) 290--294.
+\bibitem{lee} J.~D.~Lee, M.~Simchowitz, M.~I.~Jordan, B.~Recht, Gradient descent only converges to
+minimizers, \emph{COLT} (2016).
+\bibitem{liu} X.~Liu, Neural networks with complex-valued weights have no spurious local minima,
+arXiv:2103.07287 (2021).
+\bibitem{loj} S.~\L{}ojasiewicz, Sur les trajectoires du gradient d'une fonction analytique,
+\emph{Seminari di Geometria} (1983) 115--117.
+\bibitem{mpt} L.~Menini, C.~Possieri, A.~Tornamb\`e, A locally convergent continuous-time algorithm to
+find all the roots of a time-varying polynomial, \emph{Automatica} 131 (2021) 109681.
+\bibitem{panageas} I.~Panageas, G.~Piliouras, Gradient descent only converges to minimizers:
+non-isolated critical points and invariant regions, \emph{ITCS} (2017).
+\bibitem{rss} B.~Reinke, D.~Schleicher, M.~Stoll, The Weierstrass--Durand--Kerner root finder is not
+generally convergent, \emph{Math. Comp.} 92 (2023); arXiv:2004.04777.
+\bibitem{shub} M.~Shub, \emph{Global Stability of Dynamical Systems}, Springer, 1987.
+\bibitem{stw} M.~Shub, D.~Tischler, R.~F.~Williams, The Newtonian graph of a complex polynomial,
+\emph{SIAM J. Math. Anal.} 19 (1988) 246--256.
+\bibitem{repo} Code and data: \url{https://codeberg.org/Nanometer3281/cvhn-hopfield-rootfinding}.
+\end{thebibliography}
+
+\end{document}

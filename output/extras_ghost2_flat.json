@@ -1,0 +1,26 @@
+{
+ "r=0.01,eps=1e-08": {
+  "starts": 50,
+  "to_roots": 50,
+  "to_ghost": 0,
+  "budget": 0
+ },
+ "r=0.01,eps=1e-05": {
+  "starts": 50,
+  "to_roots": 50,
+  "to_ghost": 0,
+  "budget": 0
+ },
+ "r=0.1,eps=1e-08": {
+  "starts": 50,
+  "to_roots": 50,
+  "to_ghost": 0,
+  "budget": 0
+ },
+ "r=0.1,eps=1e-05": {
+  "starts": 50,
+  "to_roots": 50,
+  "to_ghost": 0,
+  "budget": 0
+ }
+}
